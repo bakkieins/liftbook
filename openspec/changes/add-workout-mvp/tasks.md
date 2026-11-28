@@ -54,13 +54,13 @@
 ## 8. Deploy
 
 - [x] 8.1 Add the GitHub Actions workflow for GitHub Pages (build, upload, deploy on push to main); verify it is valid YAML and the build step runs locally
-- [ ] 8.2 Run the privacy-review agent on the repository; verify it reports no secrets or personal data
+- [x] 8.2 Run the privacy-review agent on the repository; verify it reports no secrets or personal data
 - [ ] 8.3 After the user's explicit go: create the public repo `pumpen`, push, enable Pages; verify the app loads from the Pages URL on the iPhone
 
 ## 9. Device verification on iPhone Safari (integration)
 
 - [ ] 9.1 Manual checklist from the home-screen install, each item ticked with its outcome: "Add to home screen", "Gym without reception", "Long rest", "Re-acquire after returning", "Rest over" (sound with silent switch off/on, with YouTube Music playing), "Opened in a browser tab", "Backup after a workout" via share sheet to Files, "Machine taken" drag gesture, "Update available mid-workout"; record the audio outcome in design D7
-- [ ] 9.2 Run `npm test`, `npm run typecheck` and `openspec validate add-workout-mvp --strict`; verify all green
+- [x] 9.2 Run `npm test`, `npm run typecheck` and `openspec validate add-workout-mvp --strict`; verify all green
 
 ## Workflow follow-up
 

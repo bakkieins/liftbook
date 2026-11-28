@@ -26,3 +26,6 @@ dist/
 build/
 .cache/
 coverage/
+
+# Real backups exported by the app (personal data)
+pumpen-backup*.json

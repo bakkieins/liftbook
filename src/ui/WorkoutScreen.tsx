@@ -1,7 +1,7 @@
 // Workout screen (specs: workout-session, rest-timer).
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { canReopen, finishedSessions, renameSessionExercise, reopenSession } from '../domain/history';
-import { formatWeightKg } from '../domain/parse';
+import { formatVolume, formatWeight } from '../domain/units';
 import { dayPreview, weekSummary } from '../domain/progress';
 import { adjustRest, restView, skipRest } from '../domain/rest';
 import {
@@ -27,7 +27,7 @@ import { beep, unlockAudio } from '../platform/audio';
 import { vibrateRestOver } from '../platform/vibrate';
 import { saveBackup } from './backup-action';
 import type { ConfirmRequest } from './common';
-import { formatClock, formatDate, formatDuration, formatTime, formatVolume } from './format';
+import { formatClock, formatDate, formatDuration, formatTime } from './format';
 import { SetRows } from './SetRows';
 import { DragHandle, SortableList } from './SortableList';
 import { type Store, useNow } from './store';
@@ -69,6 +69,7 @@ function StartView({
   onOpenWorkout: (sessionId: string) => void;
 }) {
   const { state, run } = store;
+  const unit = state.settings.weight_unit;
   const suggestion = suggestedDayId(state);
   const [dayId, setDayId] = useState(suggestion ?? '');
   useEffect(() => setDayId(suggestion ?? ''), [suggestion]);
@@ -103,7 +104,7 @@ function StartView({
           <ul class="preview">
             {preview.map((e) => {
               const target = W.target(e.target_sets, e.target_reps_min, e.target_reps_max);
-              const lastText = e.last ? W.lastTime(`${e.last.reps ?? '–'} × ${formatWeightKg(e.last.weight_kg)} kg`) : null;
+              const lastText = e.last ? W.lastTime(`${e.last.reps ?? '–'} × ${formatWeight(e.last.weight_kg, unit)} ${unit}`) : null;
               return (
                 <li key={e.id}>
                   <span class="preview-name">{e.name}</span>
@@ -120,7 +121,7 @@ function StartView({
           <div class="card week-row">
             <span class="stat-label">{W.thisWeek}</span>
             <span>
-              <strong>{W.workouts(week.workouts)}</strong> <span class="muted">· {formatVolume(week.volume_kg)}</span>
+              <strong>{W.workouts(week.workouts)}</strong> <span class="muted">· {formatVolume(week.volume_kg, unit)}</span>
             </span>
           </div>
           <button class="card history-item" onClick={() => onOpenWorkout(last.id)}>
@@ -130,7 +131,7 @@ function StartView({
               <span class="muted">{formatDuration(lastSummary.duration_ms)} ›</span>
             </span>
             <span class="muted">
-              {formatDate(last.started_at)} · {strings.history.sets(lastSummary.completed_sets)} · {formatVolume(lastSummary.volume_kg)}
+              {formatDate(last.started_at)} · {strings.history.sets(lastSummary.completed_sets)} · {formatVolume(lastSummary.volume_kg, unit)}
             </span>
           </button>
         </>
@@ -298,6 +299,7 @@ function ExerciseCard({
       </div>
       <SetRows
         exercise={exercise}
+        unit={store.state.settings.weight_unit}
         currentSetId={currentSetId}
         on={{
           update: (setId, input) => run((s) => updateSet(s, id, setId, input)) === null,
@@ -386,7 +388,7 @@ function Summary({ store, session }: { store: Store; session: Session }) {
         </div>
         <div>
           <span class="stat-label">{S.volume}</span>
-          <span class="stat-value">{formatVolume(summary.volume_kg)}</span>
+          <span class="stat-value">{formatVolume(summary.volume_kg, store.state.settings.weight_unit)}</span>
         </div>
       </div>
       {canReopen(session, Date.now()) && (

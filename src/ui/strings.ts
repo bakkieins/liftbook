@@ -14,7 +14,6 @@ export const strings = {
     finish: 'Finish workout',
     addSet: '+ Set',
     rest: 'Rest',
-    kg: 'kg',
     reps: 'reps',
     /** "3 × 6–10 reps", "3 sets", "8 reps" or null when nothing is planned. */
     target: (sets: number | null, min: number | null, max: number | null): string | null => {
@@ -72,7 +71,7 @@ export const strings = {
     targetReps: 'Target reps',
     repsFrom: 'from',
     repsTo: 'to',
-    startWeight: 'Start weight (kg)',
+    startWeight: (unit: string) => `Start weight (${unit})`,
     rename: 'Rename',
     delete: 'Delete',
     deleteDayTitle: 'Delete training day?',
@@ -123,6 +122,9 @@ export const strings = {
     restoreConfirm: 'Replace',
     restored: 'Backup restored',
     invalidBackup: 'This file is not a valid Liftbook backup. Nothing was changed.',
+    settingsTitle: 'Settings',
+    weightUnit: 'Weight unit',
+    unitNames: { kg: 'Kilograms (kg)', lb: 'Pounds (lb)' },
     storageTitle: 'Storage',
     storageUsed: (kb: number) => `About ${kb} KB used on this device`,
     installed: 'Running from the home screen',

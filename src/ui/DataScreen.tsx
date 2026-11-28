@@ -2,6 +2,7 @@
 import { useState } from 'preact/hooks';
 import { parseBackup } from '../domain/backup';
 import { dismissSession } from '../domain/session';
+import { WEIGHT_UNITS, setWeightUnit } from '../domain/units';
 import type { StorageStatus } from '../platform/environment';
 import { readTextFile } from '../platform/files';
 import { storageNotice } from '../platform/storage-notice';
@@ -67,6 +68,24 @@ export function DataScreen({
           </label>
         </div>
         {message && <p class={message.kind === 'error' ? 'error-text' : 'ok-text'}>{message.text}</p>}
+      </div>
+
+      <div class="card">
+        <h2>{D.settingsTitle}</h2>
+        <p class="muted">{D.weightUnit}</p>
+        <div class="segmented" role="radiogroup" aria-label={D.weightUnit}>
+          {WEIGHT_UNITS.map((unit) => (
+            <button
+              key={unit}
+              role="radio"
+              aria-checked={state.settings.weight_unit === unit}
+              class={state.settings.weight_unit === unit ? 'active' : ''}
+              onClick={() => run((s) => setWeightUnit(s, unit))}
+            >
+              {D.unitNames[unit]}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div class="card">

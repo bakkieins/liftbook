@@ -13,7 +13,7 @@ Each milestone is one OpenSpec change (`openspec/changes/<name>`). It is done wh
 | 3 | `add-progress-charts` | progress | Weight per exercise and volume per day over time; tapping an exercise opens its chart (feedback 18) | doing |
 | 3a | `improve-start-screen` | workout-session | Start screen shows the day preview (targets, last top set), this week and the last workout, which opens in History | doing |
 | 4 | `add-android-support` | app-shell | App installs and works on Android Chrome; platform-specific texts, maskable icon, vibration at rest end | doing |
-| 5 | `add-weight-units` | training-plan, workout-session | kg/lbs switch with conversion (feedback 16) | todo |
+| 5 | `add-weight-units` | weight-units | kg/lb setting; all weights and volumes shown and entered in the unit, stored in kg (schema 4) (feedback 16) | doing |
 | 6 | `add-user-profiles` | profiles | Choose a user at start; per-user data and theme (feedback 17) | todo |
 | 7 | `add-notes-export` | workout-export | Finished session opens the share sheet with a summary that renders cleanly in Apple Notes; copy fallback works | todo |
 | 8 | `add-exercise-swap` | exercise-swap | Replace an exercise in two taps during a session, choice: this session or plan too | todo |

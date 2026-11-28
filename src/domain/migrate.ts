@@ -47,10 +47,16 @@ function v2ToV3(doc: Obj): Obj {
   return { ...doc, schema_version: 3, sessions };
 }
 
+/** Schema 4 adds the settings object with the weight unit (default kilograms). */
+function v3ToV4(doc: Obj): Obj {
+  return { ...doc, schema_version: 4, settings: { weight_unit: 'kg' } };
+}
+
 /** Returns the document in the current schema; unknown input is returned unchanged for validation to reject. */
 export function migrateState(raw: unknown): unknown {
   let doc = raw;
   if (isObject(doc) && doc.schema_version === 1) doc = v1ToV2(doc);
   if (isObject(doc) && doc.schema_version === 2) doc = v2ToV3(doc);
+  if (isObject(doc) && doc.schema_version === 3) doc = v3ToV4(doc);
   return doc;
 }

@@ -1,6 +1,6 @@
-// Set rows "reps × weight kg" with check and remove, plus "+ Set". Shared by live workouts and the history.
-import { formatWeightKg } from '../domain/parse';
-import type { SessionExercise } from '../domain/types';
+// Set rows "reps × weight unit" with check and remove, plus "+ Set". Shared by live workouts and the history.
+import type { SessionExercise, WeightUnit } from '../domain/types';
+import { formatWeight, weightInput } from '../domain/units';
 import { Field } from './common';
 import { strings } from './strings';
 
@@ -8,7 +8,7 @@ const W = strings.workout;
 
 export interface SetHandlers {
   /** Return true when the value was accepted. */
-  update: (setId: string, input: { reps?: string; weight_kg?: string }) => boolean;
+  update: (setId: string, input: { reps?: string; weight_kg?: string | number | null }) => boolean;
   toggle: (setId: string, done: boolean) => void;
   remove: (setId: string) => void;
   add: () => void;
@@ -16,11 +16,13 @@ export interface SetHandlers {
 
 export function SetRows({
   exercise,
+  unit,
   currentSetId,
   on,
   readOnly = false,
 }: {
   exercise: SessionExercise;
+  unit: WeightUnit;
   currentSetId?: string | null;
   on: SetHandlers;
   readOnly?: boolean;
@@ -33,8 +35,8 @@ export function SetRows({
             <span class="set-index">{index + 1}</span>
             <span class="value reps">{set.reps ?? '–'}</span>
             <span class="times">×</span>
-            <span class="value weight">{set.weight_kg === null ? '–' : formatWeightKg(set.weight_kg)}</span>
-            <span class="unit">{W.kg}</span>
+            <span class="value weight">{set.weight_kg === null ? '–' : formatWeight(set.weight_kg, unit)}</span>
+            <span class="unit">{unit}</span>
             <span class={`check ${set.completed_at ? 'checked' : ''}`} aria-label={set.completed_at ? W.done : W.notDone}>
               ✓
             </span>
@@ -63,11 +65,11 @@ export function SetRows({
               <Field
                 class="weight"
                 inputMode="decimal"
-                ariaLabel={W.kg}
-                value={formatWeightKg(set.weight_kg)}
-                onCommit={(text) => on.update(set.id, { weight_kg: text })}
+                ariaLabel={unit}
+                value={formatWeight(set.weight_kg, unit)}
+                onCommit={(text) => on.update(set.id, { weight_kg: weightInput(text, unit) })}
               />
-              <span class="unit">{W.kg}</span>
+              <span class="unit">{unit}</span>
               <button class={`check ${done ? 'checked' : ''}`} aria-pressed={done} onClick={() => on.toggle(set.id, done)}>
                 ✓
               </button>

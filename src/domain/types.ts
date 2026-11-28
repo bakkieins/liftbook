@@ -1,4 +1,4 @@
-// App state document (schema_version 3). See openspec design D4.
+// App state document (schema_version 4). See openspec design D4.
 // Timestamps are ISO 8601 strings; durations carry their unit in the key.
 
 export type Id = string;
@@ -60,7 +60,16 @@ export interface RestState {
   duration_s: number;
 }
 
-export const SCHEMA_VERSION = 3;
+export type WeightUnit = 'kg' | 'lb';
+
+/** User preferences (design U2); moves into each profile's document with profiles. */
+export interface Settings {
+  weight_unit: WeightUnit;
+}
+
+export const DEFAULT_SETTINGS: Settings = { weight_unit: 'kg' };
+
+export const SCHEMA_VERSION = 4;
 
 export interface AppState {
   schema_version: typeof SCHEMA_VERSION;
@@ -70,6 +79,7 @@ export interface AppState {
   active_session_id: Id | null;
   rest: RestState | null;
   last_backup_at: string | null;
+  settings: Settings;
 }
 
 export type ErrorCode =
@@ -107,6 +117,7 @@ export function emptyState(): AppState {
     active_session_id: null,
     rest: null,
     last_backup_at: null,
+    settings: { ...DEFAULT_SETTINGS },
   };
 }
 

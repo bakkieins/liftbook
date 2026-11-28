@@ -106,6 +106,8 @@ const isSession = (v: unknown): boolean =>
 const isRest = (v: unknown): boolean =>
   v === null || (isObject(v) && isTimestamp(v.started_at) && typeof v.duration_s === 'number' && v.duration_s >= 0);
 
+const isSettings = (v: unknown): boolean => isObject(v) && (v.weight_unit === 'kg' || v.weight_unit === 'lb');
+
 export function isAppState(v: unknown): v is AppState {
   return (
     isObject(v) &&
@@ -115,6 +117,7 @@ export function isAppState(v: unknown): v is AppState {
     isArrayOf(v.sessions, isSession) &&
     (v.active_session_id === null || isString(v.active_session_id)) &&
     isRest(v.rest) &&
-    isNullableTimestamp(v.last_backup_at)
+    isNullableTimestamp(v.last_backup_at) &&
+    isSettings(v.settings)
   );
 }

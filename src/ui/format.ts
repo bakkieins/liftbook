@@ -31,7 +31,3 @@ export function formatShortDate(iso: string): string {
 export function formatTime(iso: string): string {
   return new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 }
-
-export function formatVolume(kg: number): string {
-  return `${Math.round(kg).toLocaleString('en-US')} kg`;
-}

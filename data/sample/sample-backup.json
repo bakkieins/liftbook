@@ -1,9 +1,9 @@
 {
   "format": "liftbook-backup",
-  "schema_version": 3,
+  "schema_version": 4,
   "exported_at": "2026-01-15T20:00:00.000Z",
   "data": {
-    "schema_version": 3,
+    "schema_version": 4,
     "plan": {
       "days": [
         {
@@ -117,6 +117,9 @@
     ],
     "active_session_id": null,
     "rest": null,
-    "last_backup_at": null
+    "last_backup_at": null,
+    "settings": {
+      "weight_unit": "kg"
+    }
   }
 }

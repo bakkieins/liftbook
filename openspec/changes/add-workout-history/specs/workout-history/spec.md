@@ -32,6 +32,28 @@ The user SHALL be able to open a finished workout and change reps and weight of 
 - **WHEN** the user enters "-3" as reps of a past set
 - **THEN** the previous value stays and the input is marked invalid
 
+### Requirement: Explicit edit mode
+A finished workout SHALL open read-only. After the user chooses "Edit", changes to its sets and times SHALL be stored only when the user saves; cancelling SHALL discard all of them. Leaving an edited workout without saving SHALL ask for confirmation first.
+
+#### Scenario: Read-only by default
+- **WHEN** the user opens a finished workout
+- **THEN** its values are shown but cannot be changed until the user chooses "Edit"
+
+#### Scenario: Save applies all changes
+- **GIVEN** a workout in edit mode
+- **WHEN** the user changes a weight and the end time and taps "Save"
+- **THEN** both changes are stored and the workout is read-only again
+
+#### Scenario: Cancel discards all changes
+- **GIVEN** a workout in edit mode with a changed weight and an added set
+- **WHEN** the user taps "Cancel"
+- **THEN** the workout is unchanged
+
+#### Scenario: Leaving with unsaved changes
+- **GIVEN** a workout in edit mode with a changed weight
+- **WHEN** the user taps back to the history
+- **THEN** the system asks whether to discard the changes, and keeps editing if the user declines
+
 ### Requirement: Estimated time for sets completed afterwards
 When the user completes a set of a past workout, the system SHALL estimate its completion time from the previous completion and the usual interval between sets of that exercise in this workout, falling back to the rest time plus 45 seconds. If the estimate lies after the workout's end time, the end time SHALL move to the estimate.
 

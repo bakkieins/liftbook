@@ -40,6 +40,13 @@ Start and end are edited as `HH:MM` on the workout's local date (`<input type="t
 - Summary: "Continue workout" button while allowed.
 - Running workout: tapping the exercise name turns it into a field (`Field`, commits on blur/Enter).
 
+### H8 Edit mode with a draft (gym feedback: missing confirm button)
+The detail view opens read-only. "Edit" copies the session into a component-level draft; every edit runs the same pure functions (H1, H2, H3) against `replaceSession(state, draft)` and keeps only the resulting session, so validation and estimates are identical. "Save" stores the draft with `saveSessionEdit(state, draft)` (session must still exist and be finished, end after start). "Cancel" drops the draft. The History screen stays mounted when switching tabs (hidden), so a draft is not silently lost; the back button asks before discarding a changed draft. "Delete workout" is only offered in read mode and keeps its own confirmation.
+
+### H9 Layout fixes from device screenshots
+- iOS time inputs have an intrinsic minimum width that overflowed the summary card: time fields sit in a two-column grid with `min-width: 0` and `appearance: none`.
+- With the translucent status bar, content scrolled visibly behind the clock: a fixed backdrop of the safe-area height covers it on all screens.
+
 ### H7 Platform limits
 Nothing in this change needs the network, background execution or notifications. Editing is local and saved synchronously like all other changes; the backup format is unchanged.
 

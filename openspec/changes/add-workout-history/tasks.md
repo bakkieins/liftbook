@@ -20,6 +20,12 @@
 - [x] 3.2 Add the workout detail: set editing, time fields, stats, delete with confirmation; verify in the browser that a forgotten last set extends the end time and that a deleted workout disappears (done: forgotten set estimated 18:25+3:00, end 18:00 rejected and field reset, end 20:05 gives 1 h 05 min, delete with dialog empties the list)
 - [x] 3.3 Add "Continue workout" to the summary and tap-to-rename for exercises in a running workout; verify in the browser (done: summary 1 min after finishing offers "Continue workout" and resumes; rename changes the session name only)
 
+## 5. Device feedback (edit mode, layout)
+
+- [ ] 5.1 Write failing tests for `saveSessionEdit` ("Save applies all changes", rejects a missing or running session and end before start), then implement it; verify tests pass
+- [ ] 5.2 Read-only detail with "Edit", draft editing, "Save"/"Cancel", confirm on back with unsaved changes, History kept mounted across tabs ("Read-only by default", "Cancel discards all changes", "Leaving with unsaved changes"); verify in the browser at 390 px
+- [ ] 5.3 Fix the time field overflow and add the status-bar backdrop (design H9); verify at 390 px and on the iPhone screenshot spots
+
 ## 4. Verification
 
 - [x] 4.1 Run `npm test`, `npm run typecheck` and `openspec validate add-workout-history --strict`; verify all green

@@ -1,0 +1,103 @@
+// App state document (schema_version 1). See openspec design D4.
+// Timestamps are ISO 8601 strings; durations carry their unit in the key.
+
+export type Id = string;
+
+export interface PlannedExercise {
+  id: Id;
+  name: string;
+  rest_s: number;
+  start_sets: number;
+  target_reps: number | null;
+  start_weight_kg: number | null;
+}
+
+export interface TrainingDay {
+  id: Id;
+  name: string;
+  exercises: PlannedExercise[];
+}
+
+export interface Plan {
+  days: TrainingDay[];
+}
+
+export interface SetEntry {
+  id: Id;
+  weight_kg: number | null;
+  reps: number | null;
+  completed_at: string | null;
+}
+
+export interface SessionExercise {
+  exercise_id: Id;
+  name: string;
+  rest_s: number;
+  sets: SetEntry[];
+}
+
+export type EndReason = 'user' | 'auto';
+
+export interface Session {
+  id: Id;
+  day_id: Id;
+  day_name: string;
+  started_at: string;
+  ended_at: string | null;
+  end_reason: EndReason | null;
+  exercises: SessionExercise[];
+}
+
+export interface RestState {
+  started_at: string;
+  duration_s: number;
+}
+
+export interface AppState {
+  schema_version: 1;
+  plan: Plan;
+  sessions: Session[];
+  /** Session shown on the workout screen: running, or just ended (summary). */
+  active_session_id: Id | null;
+  rest: RestState | null;
+  last_backup_at: string | null;
+}
+
+export type ErrorCode =
+  | 'name_required'
+  | 'invalid_rest'
+  | 'invalid_sets'
+  | 'invalid_reps'
+  | 'invalid_weight'
+  | 'not_found'
+  | 'no_days'
+  | 'session_running'
+  | 'no_running_session'
+  | 'confirm_required'
+  | 'invalid_backup';
+
+export type Result<T = AppState> = { ok: true; value: T } | { ok: false; error: ErrorCode };
+
+export const ok = <T>(value: T): Result<T> => ({ ok: true, value });
+export const fail = <T = AppState>(error: ErrorCode): Result<T> => ({ ok: false, error });
+
+export type NewId = () => Id;
+export const defaultNewId: NewId = () => crypto.randomUUID();
+
+export const DEFAULT_REST_S = 90;
+export const DEFAULT_START_SETS = 3;
+export const AUTO_END_AFTER_MS = 10 * 60 * 1000;
+
+export function emptyState(): AppState {
+  return {
+    schema_version: 1,
+    plan: { days: [] },
+    sessions: [],
+    active_session_id: null,
+    rest: null,
+    last_backup_at: null,
+  };
+}
+
+export const iso = (ms: number): string => new Date(ms).toISOString();
+export const ms = (isoString: string): number => Date.parse(isoString);

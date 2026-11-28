@@ -8,26 +8,26 @@
 
 ## 2. Training plan domain (spec: training-plan)
 
-- [ ] 2.1 Define the AppState types from design D4 and an empty initial state; verify typecheck passes
-- [ ] 2.2 Implement day operations (create, rename, delete, reorder) with tests for "Six-day split" and "Reorder days"; verify tests pass
-- [ ] 2.3 Implement exercise operations with defaults and validation, with tests for "Add exercises in order", "Empty name rejected", "Individual rest times", "Defaults for a new exercise", "Invalid rest time rejected"; verify tests pass
-- [ ] 2.4 Implement rename with stable id, with the test "Rename keeps history" (completed together with 3.2); verify test passes
+- [x] 2.1 Define the AppState types from design D4 and an empty initial state; verify typecheck passes
+- [x] 2.2 Implement day operations (create, rename, delete, reorder) with tests for "Six-day split" and "Reorder days"; verify tests pass
+- [x] 2.3 Implement exercise operations with defaults and validation, with tests for "Add exercises in order", "Empty name rejected", "Individual rest times", "Defaults for a new exercise", "Invalid rest time rejected"; verify tests pass
+- [x] 2.4 Implement rename with stable id, with the test "Rename keeps history" (completed together with 3.2); verify test passes
 
 ## 3. Workout session domain (spec: workout-session)
 
-- [ ] 3.1 Implement the day suggestion with tests "Next day in rotation", "Wrap around", "First use", "Deleted day"; verify tests pass
-- [ ] 3.2 Implement session start with pre-fill and snapshots, with tests "Values from last session", "No history", "Last session of another day is ignored", "Edit during workout", "Rename keeps history"; verify tests pass
-- [ ] 3.3 Implement day switching with tests "Switch before logging", "Switch after logging needs confirmation" (confirmation as an explicit input); verify tests pass
-- [ ] 3.4 Implement set operations (edit, complete, undo, add, remove, validation) with tests "Complete a set", "Undo completion", "Decimal comma input", "Invalid reps rejected", "Add a fourth set", "Add a set to an empty exercise"; verify tests pass
-- [ ] 3.5 Implement session reorder with the test "Machine taken"; verify test passes
-- [ ] 3.6 Implement elapsed time, finish and discard with tests "Correct after background", "Finish", "Discard empty session"; verify tests pass
-- [ ] 3.7 Implement auto-end and resume with tests "Average interval", "Single set", "Evaluated on reopen", "Waiting for a machine"; verify tests pass
-- [ ] 3.8 Implement the summary (duration, sets, volume) with the test "Summary values"; verify test passes
+- [x] 3.1 Implement the day suggestion with tests "Next day in rotation", "Wrap around", "First use", "Deleted day"; verify tests pass
+- [x] 3.2 Implement session start with pre-fill and snapshots, with tests "Values from last session", "No history", "Last session of another day is ignored", "Edit during workout", "Rename keeps history"; verify tests pass
+- [x] 3.3 Implement day switching with tests "Switch before logging", "Switch after logging needs confirmation" (confirmation as an explicit input); verify tests pass
+- [x] 3.4 Implement set operations (edit, complete, undo, add, remove, validation) with tests "Complete a set", "Undo completion", "Decimal comma input", "Invalid reps rejected", "Add a fourth set", "Add a set to an empty exercise"; verify tests pass
+- [x] 3.5 Implement session reorder with the test "Machine taken"; verify test passes
+- [x] 3.6 Implement elapsed time, finish and discard with tests "Correct after background", "Finish", "Discard empty session"; verify tests pass
+- [x] 3.7 Implement auto-end and resume with tests "Average interval", "Single set", "Evaluated on reopen", "Waiting for a machine"; verify tests pass
+- [x] 3.8 Implement the summary (duration, sets, volume) with the test "Summary values"; verify test passes
 
 ## 4. Rest timer domain (spec: rest-timer)
 
-- [ ] 4.1 Implement rest start, replace and the last-row rule with tests "Different rest per exercise", "No rest after the last set", "Set added after the last row", "New set replaces running countdown"; verify tests pass
-- [ ] 4.2 Implement adjust, skip and the derived remaining/overrun state with tests "Extend", "Skip", "Rest over" (state level), "Returning after background"; verify tests pass
+- [x] 4.1 Implement rest start, replace and the last-row rule with tests "Different rest per exercise", "No rest after the last set", "Set added after the last row", "New set replaces running countdown"; verify tests pass
+- [x] 4.2 Implement adjust, skip and the derived remaining/overrun state with tests "Extend", "Skip", "Rest over" (state level), "Returning after background"; verify tests pass
 
 ## 5. Backup and storage (spec: data-safety)
 

@@ -1,3 +1,61 @@
+// App frame: tabs, banners, confirm dialog, wake lock and update wiring.
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { runningSession } from '../domain/session';
+import { requestPersistence, type StorageStatus } from '../platform/environment';
+import { setupUpdates } from '../platform/updates';
+import { setWakeLockWanted } from '../platform/wake-lock';
+import { Banner, ConfirmDialog, type ConfirmRequest } from './common';
+import { DataScreen } from './DataScreen';
+import { PlanScreen } from './PlanScreen';
+import { useStore } from './store';
+import { strings } from './strings';
+import { WorkoutScreen } from './WorkoutScreen';
+
+type Tab = 'workout' | 'plan' | 'data';
+
 export function App() {
-  return <main>Pumpen</main>;
+  const store = useStore();
+  const [tab, setTab] = useState<Tab>('workout');
+  const [request, setRequest] = useState<ConfirmRequest | null>(null);
+  const [status, setStatus] = useState<StorageStatus | null>(null);
+  const running = runningSession(store.state) !== null;
+  const runningRef = useRef(running);
+  runningRef.current = running;
+
+  useEffect(() => {
+    void requestPersistence().then(setStatus);
+    if (import.meta.env.PROD) setupUpdates(() => runningRef.current);
+  }, []);
+
+  useEffect(() => setWakeLockWanted(running), [running]);
+
+  const B = strings.banners;
+  return (
+    <div class="app">
+      <div class="banners">
+        {store.saveFailed && <Banner kind="error">{B.saveFailed}</Banner>}
+        {store.corrupt && <Banner kind="error">{B.corrupt}</Banner>}
+        {store.nearLimit && <Banner kind="warning">{B.nearLimit}</Banner>}
+        {status && !status.standalone && <Banner kind="warning">{B.notInstalled}</Banner>}
+        {status && status.standalone && !status.persisted && <Banner kind="warning">{B.notPersisted}</Banner>}
+      </div>
+
+      <main class="content">
+        {tab === 'workout' && <WorkoutScreen store={store} confirm={setRequest} goToPlan={() => setTab('plan')} />}
+        {tab === 'plan' && <PlanScreen store={store} confirm={setRequest} />}
+        {tab === 'data' && <DataScreen store={store} status={status} confirm={setRequest} />}
+      </main>
+
+      <nav class="tabs">
+        {(['workout', 'plan', 'data'] as const).map((t) => (
+          <button key={t} class={`tab ${tab === t ? 'active' : ''}`} onClick={() => setTab(t)}>
+            {strings.tabs[t]}
+            {t === 'workout' && running && <span class="dot" />}
+          </button>
+        ))}
+      </nav>
+
+      <ConfirmDialog request={request} onClose={() => setRequest(null)} />
+    </div>
+  );
 }

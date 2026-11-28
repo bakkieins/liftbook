@@ -37,19 +37,19 @@
 
 ## 6. User interface
 
-- [ ] 6.1 Build the app frame with three tabs (Workout, Plan, Data) and `strings.ts`; verify in the dev server that all tabs render on a 390 px wide viewport
-- [ ] 6.2 Build the Plan screen (days and exercises: add, edit, delete, drag to reorder, rest and set fields) with SortableJS per design D6; verify a six-day plan can be entered in the dev server and survives reload
-- [ ] 6.3 Build the Workout screen (suggested day, day picker, start, exercise cards with set rows, add/remove set, drag handle, total timer, finish) and the empty-plan state; verify a full workout can be logged in the dev server
-- [ ] 6.4 Build the rest bar (countdown, +15, -15, skip, "Rest over" with overrun); verify in the dev server with a 10-second rest
-- [ ] 6.5 Build the summary view with the save-backup action, and the Data screen (backup, restore with confirmation, last backup date, warnings, error banner); verify backup and restore round trip in the dev server
+- [x] 6.1 Build the app frame with three tabs (Workout, Plan, Data) and `strings.ts`; verify in the dev server that all tabs render on a 390 px wide viewport
+- [x] 6.2 Build the Plan screen (days and exercises: add, edit, delete, drag to reorder, rest and set fields) with SortableJS per design D6; verify a six-day plan can be entered in the dev server and survives reload
+- [x] 6.3 Build the Workout screen (suggested day, day picker, start, exercise cards with set rows, add/remove set, drag handle, total timer, finish) and the empty-plan state; verify a full workout can be logged in the dev server
+- [x] 6.4 Build the rest bar (countdown, +15, -15, skip, "Rest over" with overrun); verify in the dev server with a 10-second rest
+- [x] 6.5 Build the summary view with the save-backup action, and the Data screen (backup, restore with confirmation, last backup date, warnings, error banner); verify backup and restore round trip in the dev server
 
 ## 7. Platform adapters (spec: app-shell, rest-timer, data-safety)
 
-- [ ] 7.1 Implement the audio beep (Web Audio, unlocked on tap, audioSession "transient" when available); verify the beep plays in desktop Safari
-- [ ] 7.2 Implement wake lock acquire/release/re-acquire tied to the running session; verify via console log in the dev server
-- [ ] 7.3 Implement share-or-download for the backup file; verify the download fallback in a desktop browser
-- [ ] 7.4 Implement the persistence request and the standalone/persistence warning banner; verify the banner shows in a normal browser tab
-- [ ] 7.5 Configure vite-plugin-pwa (manifest, icons 180/192/512, precache, prompt updates applied only without a running session); verify `npm run build && npm run preview` works offline in the browser after first load
+- [x] 7.1 Implement the audio beep (Web Audio, unlocked on tap, audioSession "transient" when available); verify the beep plays in desktop Safari (done in Chrome: three tones scheduled at rest end; Safari/iPhone audibility moves to 9.1)
+- [x] 7.2 Implement wake lock acquire/release/re-acquire tied to the running session; verify via console log in the dev server
+- [x] 7.3 Implement share-or-download for the backup file; verify the download fallback in a desktop browser
+- [x] 7.4 Implement the persistence request and the standalone/persistence warning banner; verify the banner shows in a normal browser tab
+- [x] 7.5 Configure vite-plugin-pwa (manifest, icons 180/192/512, precache, prompt updates applied only without a running session); verify `npm run build && npm run preview` works offline in the browser after first load
 
 ## 8. Deploy
 

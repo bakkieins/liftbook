@@ -1,0 +1,220 @@
+// Plan editor (spec: training-plan): days in rotation order, exercises with rest and start sets.
+import { useState } from 'preact/hooks';
+import { formatWeightKg } from '../domain/parse';
+import {
+  addDay,
+  addExercise,
+  deleteDay,
+  deleteExercise,
+  moveDay,
+  moveExercise,
+  renameDay,
+  updateExercise,
+} from '../domain/plan';
+import type { PlannedExercise, TrainingDay } from '../domain/types';
+import { type ConfirmRequest, Field } from './common';
+import { DragHandle, SortableList } from './SortableList';
+import type { Store } from './store';
+import { strings } from './strings';
+
+const S = strings.plan;
+
+interface Props {
+  store: Store;
+  confirm: (request: ConfirmRequest) => void;
+}
+
+export function PlanScreen({ store, confirm }: Props) {
+  const { state, run } = store;
+  const [openDayId, setOpenDayId] = useState<string | null>(null);
+  const [newDay, setNewDay] = useState('');
+  const [error, setError] = useState<string | null>(null);
+
+  const submitDay = (e: Event) => {
+    e.preventDefault();
+    const code = run((s) => addDay(s, newDay));
+    setError(code ? strings.errors[code] : null);
+    if (!code) setNewDay('');
+  };
+
+  return (
+    <section class="screen">
+      <SortableList class="day-list" handle="day-handle" onMove={(from, to) => run((s) => moveDay(s, from, to))}>
+        {state.plan.days.map((day) => (
+          <DayCard
+            key={day.id}
+            day={day}
+            open={openDayId === day.id}
+            onToggle={() => setOpenDayId(openDayId === day.id ? null : day.id)}
+            store={store}
+            confirm={confirm}
+          />
+        ))}
+      </SortableList>
+
+      <form class="inline-form" onSubmit={submitDay}>
+        <input
+          class="field grow"
+          placeholder={S.dayNamePlaceholder}
+          value={newDay}
+          onInput={(e) => setNewDay((e.target as HTMLInputElement).value)}
+        />
+        <button class="btn btn-primary" type="submit">
+          {S.addDay}
+        </button>
+      </form>
+      {error && <p class="error-text">{error}</p>}
+    </section>
+  );
+}
+
+function DayCard({
+  day,
+  open,
+  onToggle,
+  store,
+  confirm,
+}: {
+  day: TrainingDay;
+  open: boolean;
+  onToggle: () => void;
+  store: Store;
+  confirm: (request: ConfirmRequest) => void;
+}) {
+  const { run } = store;
+  const [newExercise, setNewExercise] = useState('');
+  const [error, setError] = useState<string | null>(null);
+
+  const report = (code: ReturnType<Store['run']>) => {
+    setError(code ? strings.errors[code] : null);
+    return code === null;
+  };
+
+  const submitExercise = (e: Event) => {
+    e.preventDefault();
+    if (report(run((s) => addExercise(s, day.id, { name: newExercise })))) setNewExercise('');
+  };
+
+  return (
+    <div class="card">
+      <div class="card-header">
+        <DragHandle label={strings.workout.dragHandle} handle="day-handle" />
+        <button class="card-title" onClick={onToggle}>
+          <span>{day.name}</span>
+          <span class="muted">{S.exercises(day.exercises.length)}</span>
+        </button>
+      </div>
+
+      {open && (
+        <div class="card-body">
+          <div class="row">
+            <Field
+              class="grow"
+              value={day.name}
+              ariaLabel={S.rename}
+              onCommit={(text) => report(run((s) => renameDay(s, day.id, text)))}
+            />
+            <button
+              class="btn btn-danger-outline"
+              onClick={() =>
+                confirm({
+                  title: S.deleteDayTitle,
+                  text: `${day.name}. ${S.deleteText}`,
+                  confirmLabel: S.delete,
+                  onConfirm: () => run((s) => deleteDay(s, day.id)),
+                })
+              }
+            >
+              {S.delete}
+            </button>
+          </div>
+
+          <SortableList class="exercise-list" handle="exercise-handle" onMove={(from, to) => run((s) => moveExercise(s, day.id, from, to))}>
+            {day.exercises.map((exercise) => (
+              <ExerciseEditor key={exercise.id} dayId={day.id} exercise={exercise} store={store} confirm={confirm} report={report} />
+            ))}
+          </SortableList>
+
+          <form class="inline-form" onSubmit={submitExercise}>
+            <input
+              class="field grow"
+              placeholder={S.exerciseNamePlaceholder}
+              value={newExercise}
+              onInput={(e) => setNewExercise((e.target as HTMLInputElement).value)}
+            />
+            <button class="btn btn-primary" type="submit">
+              {S.addExercise}
+            </button>
+          </form>
+          {error && <p class="error-text">{error}</p>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ExerciseEditor({
+  dayId,
+  exercise,
+  store,
+  confirm,
+  report,
+}: {
+  dayId: string;
+  exercise: PlannedExercise;
+  store: Store;
+  confirm: (request: ConfirmRequest) => void;
+  report: (code: ReturnType<Store['run']>) => boolean;
+}) {
+  const { run } = store;
+  const update = (input: Parameters<typeof updateExercise>[3]) => report(run((s) => updateExercise(s, dayId, exercise.id, input)));
+
+  return (
+    <div class="exercise-editor">
+      <div class="row">
+        <DragHandle label={strings.workout.dragHandle} handle="exercise-handle" />
+        <Field class="grow" value={exercise.name} ariaLabel={S.exerciseNamePlaceholder} onCommit={(name) => update({ name })} />
+        <button
+          class="icon-btn"
+          aria-label={S.delete}
+          onClick={() =>
+            confirm({
+              title: S.deleteExerciseTitle,
+              text: `${exercise.name}. ${S.deleteText}`,
+              confirmLabel: S.delete,
+              onConfirm: () => run((s) => deleteExercise(s, dayId, exercise.id)),
+            })
+          }
+        >
+          ✕
+        </button>
+      </div>
+      <div class="grid-4">
+        <label>
+          <span>{S.rest}</span>
+          <Field inputMode="numeric" value={String(exercise.rest_s)} onCommit={(rest_s) => update({ rest_s })} />
+        </label>
+        <label>
+          <span>{S.sets}</span>
+          <Field inputMode="numeric" value={String(exercise.start_sets)} onCommit={(start_sets) => update({ start_sets })} />
+        </label>
+        <label>
+          <span>{S.targetReps}</span>
+          <Field
+            inputMode="numeric"
+            value={exercise.target_reps === null ? '' : String(exercise.target_reps)}
+            onCommit={(target_reps) => update({ target_reps })}
+          />
+        </label>
+        <label>
+          <span>{S.startWeight}</span>
+          <Field
+            inputMode="decimal"
+            value={formatWeightKg(exercise.start_weight_kg)}
+            onCommit={(start_weight_kg) => update({ start_weight_kg })}
+          />
+        </label>
+      </div>
+    </div>
+  );
+}

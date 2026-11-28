@@ -179,3 +179,10 @@ h2 { font-size: 18px; }
 .exercise-name.link { background: none; border: 0; padding: 0; text-align: left; font-weight: 700; min-height: var(--tap); }
 .set-list { display: flex; flex-direction: column; gap: 8px; }
 .set-list-row { display: flex; flex-direction: column; gap: 2px; font-variant-numeric: tabular-nums; }
+
+/* start screen */
+.preview { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+.preview li { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.preview li:last-child { border-bottom: 0; padding-bottom: 0; }
+.preview-name { font-weight: 600; }
+.week-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }

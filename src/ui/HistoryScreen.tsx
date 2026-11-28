@@ -1,5 +1,5 @@
 // History tab: finished workouts and editing them (spec: workout-history, design H6).
-import { useRef, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import {
   addPastSet,
   completePastSet,
@@ -29,12 +29,17 @@ const P = strings.progress;
 interface Props {
   store: Store;
   confirm: (request: ConfirmRequest) => void;
+  /** Open this workout (from the start screen); a new nonce re-opens. */
+  request?: { id: string; nonce: number } | null;
 }
 
 type View = { kind: 'list' } | { kind: 'workout'; id: string } | { kind: 'exercise'; id: string; back: View };
 
-export function HistoryScreen({ store, confirm }: Props) {
+export function HistoryScreen({ store, confirm, request }: Props) {
   const [view, setView] = useState<View>({ kind: 'list' });
+  useEffect(() => {
+    if (request) setView({ kind: 'workout', id: request.id });
+  }, [request?.nonce]);
   const [tab, setTab] = useState<'workouts' | 'exercises'>('workouts');
   const sessions = finishedSessions(store.state);
 

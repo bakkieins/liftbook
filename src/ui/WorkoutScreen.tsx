@@ -1,6 +1,8 @@
 // Workout screen (specs: workout-session, rest-timer).
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { canReopen, renameSessionExercise, reopenSession } from '../domain/history';
+import { canReopen, finishedSessions, renameSessionExercise, reopenSession } from '../domain/history';
+import { formatWeightKg } from '../domain/parse';
+import { dayPreview, weekSummary } from '../domain/progress';
 import { adjustRest, restView, skipRest } from '../domain/rest';
 import {
   activeSession,
@@ -37,9 +39,10 @@ interface Props {
   confirm: (request: ConfirmRequest) => void;
   goToPlan: () => void;
   onWorkoutStart: () => void;
+  onOpenWorkout: (sessionId: string) => void;
 }
 
-export function WorkoutScreen({ store, confirm, goToPlan, onWorkoutStart }: Props) {
+export function WorkoutScreen({ store, confirm, goToPlan, onWorkoutStart, onOpenWorkout }: Props) {
   const session = activeSession(store.state);
   if (store.state.plan.days.length === 0 && !session) {
     return (
@@ -51,15 +54,27 @@ export function WorkoutScreen({ store, confirm, goToPlan, onWorkoutStart }: Prop
       </section>
     );
   }
-  if (!session) return <StartView store={store} onWorkoutStart={onWorkoutStart} />;
+  if (!session) return <StartView store={store} onWorkoutStart={onWorkoutStart} onOpenWorkout={onOpenWorkout} />;
   return <SessionView store={store} session={session} confirm={confirm} />;
 }
 
-function StartView({ store, onWorkoutStart }: { store: Store; onWorkoutStart: () => void }) {
+function StartView({
+  store,
+  onWorkoutStart,
+  onOpenWorkout,
+}: {
+  store: Store;
+  onWorkoutStart: () => void;
+  onOpenWorkout: (sessionId: string) => void;
+}) {
   const { state, run } = store;
   const suggestion = suggestedDayId(state);
   const [dayId, setDayId] = useState(suggestion ?? '');
   useEffect(() => setDayId(suggestion ?? ''), [suggestion]);
+  const preview = dayPreview(state, dayId);
+  const week = weekSummary(state, Date.now());
+  const last = finishedSessions(state)[0];
+  const lastSummary = last ? summarize(last, Date.now()) : null;
 
   return (
     <section class="screen">
@@ -83,7 +98,42 @@ function StartView({ store, onWorkoutStart }: { store: Store; onWorkoutStart: ()
         >
           {W.start}
         </button>
+        {preview.length > 0 && (
+          <ul class="preview">
+            {preview.map((e) => {
+              const target = W.target(e.target_sets, e.target_reps_min, e.target_reps_max);
+              const lastText = e.last ? W.lastTime(`${e.last.reps ?? '–'} × ${formatWeightKg(e.last.weight_kg)} kg`) : null;
+              return (
+                <li key={e.id}>
+                  <span class="preview-name">{e.name}</span>
+                  <span class="muted">{[target, lastText].filter(Boolean).join(' · ')}</span>
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </div>
+
+      {last && lastSummary && (
+        <>
+          <div class="card week-row">
+            <span class="stat-label">{W.thisWeek}</span>
+            <span>
+              <strong>{W.workouts(week.workouts)}</strong> <span class="muted">· {formatVolume(week.volume_kg)}</span>
+            </span>
+          </div>
+          <button class="card history-item" onClick={() => onOpenWorkout(last.id)}>
+            <span class="stat-label">{W.lastWorkout}</span>
+            <span class="history-title">
+              <strong>{last.day_name}</strong>
+              <span class="muted">{formatDuration(lastSummary.duration_ms)} ›</span>
+            </span>
+            <span class="muted">
+              {formatDate(last.started_at)} · {strings.history.sets(lastSummary.completed_sets)} · {formatVolume(lastSummary.volume_kg)}
+            </span>
+          </button>
+        </>
+      )}
     </section>
   );
 }

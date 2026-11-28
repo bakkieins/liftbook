@@ -18,6 +18,8 @@ type Tab = 'workout' | 'plan' | 'history' | 'data';
 export function App() {
   const store = useStore();
   const [tab, setTab] = useState<Tab>('workout');
+  // Opening a workout in History from another tab (design S3 of improve-start-screen).
+  const [historyRequest, setHistoryRequest] = useState<{ id: string; nonce: number } | null>(null);
   const [request, setRequest] = useState<ConfirmRequest | null>(null);
   const [status, setStatus] = useState<StorageStatus | null>(null);
   const running = runningSession(store.state) !== null;
@@ -53,11 +55,15 @@ export function App() {
             confirm={setRequest}
             goToPlan={() => setTab('plan')}
             onWorkoutStart={() => void requestPersistence().then(setStatus)}
+            onOpenWorkout={(id) => {
+              setHistoryRequest({ id, nonce: Date.now() });
+              setTab('history');
+            }}
           />}
         {tab === 'plan' && <PlanScreen store={store} confirm={setRequest} />}
         {/* Kept mounted so an unsaved edit survives a tab switch (design H8). */}
         <div hidden={tab !== 'history'}>
-          <HistoryScreen store={store} confirm={setRequest} />
+          <HistoryScreen store={store} confirm={setRequest} request={historyRequest} />
         </div>
         {tab === 'data' && <DataScreen store={store} status={status} confirm={setRequest} />}
       </main>

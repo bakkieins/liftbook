@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'vitest';
 import { renameSessionExercise } from './history';
-import { exercisesByDay, exerciseProgress, workoutVolumes } from './progress';
+import { dayPreview, exercisesByDay, exerciseProgress, weekSummary, workoutVolumes } from './progress';
 import { activeSession, completeSet, dismissSession, finishSession, startSession, updateSet } from './session';
+import { updateExercise } from './plan';
 import { buildPlan, logWorkout, t, unwrap } from './test-helpers';
 import type { AppState } from './types';
 
@@ -119,5 +120,58 @@ describe('Requirement: Opening progress', () => {
       ['Push A', ['Bench press', 'Fly']],
       ['Pull A', ['Row']],
     ]);
+  });
+});
+
+describe('Requirement: Day preview on the start screen', () => {
+  const setup = () => {
+    let state = buildPlan({ 'Push A': [{ name: 'Bench press', start_sets: 3 }, { name: 'Dips', start_sets: 4 }], 'Pull A': [{ name: 'Row' }] });
+    const push = state.plan.days[0]!;
+    state = unwrap(updateExercise(state, push.id, push.exercises[0]!.id, { target_reps_min: '6' }));
+    state = unwrap(updateExercise(state, push.id, push.exercises[0]!.id, { target_reps_max: '10' }));
+    return state;
+  };
+
+  test('Scenario: Preview with last values', () => {
+    let state = setup();
+    state = logWorkout(state, 'Push A', { 'Bench press': [[40, 10, '18:03'], [80, 8, '18:06'], [80, 6, null]] }, t('18:00'), t('18:40'));
+    const [bench] = dayPreview(state, state.plan.days[0]!.id);
+    expect(bench).toMatchObject({ name: 'Bench press', target_sets: 3, target_reps_min: 6, target_reps_max: 10, last: { reps: 8, weight_kg: 80 } });
+  });
+
+  test('The most recent workout with the exercise counts; ties take the later set', () => {
+    let state = setup();
+    state = logWorkout(state, 'Push A', { 'Bench press': [[70, 8, '18:03']] }, t('18:00', '2026-11-20'), t('18:40', '2026-11-20'), '2026-11-20');
+    state = logWorkout(state, 'Push A', { 'Bench press': [[75, 8, '18:03'], [75, 7, '18:06']] }, t('18:00', '2026-11-23'), t('18:40', '2026-11-23'), '2026-11-23');
+    expect(dayPreview(state, state.plan.days[0]!.id)[0]!.last).toEqual({ reps: 7, weight_kg: 75 });
+  });
+
+  test('Scenario: Never logged', () => {
+    const state = setup();
+    const dips = dayPreview(state, state.plan.days[0]!.id)[1]!;
+    expect([dips.name, dips.target_sets, dips.last]).toEqual(['Dips', 4, null]);
+  });
+
+  test('Scenario: Selecting another day', () => {
+    const state = setup();
+    expect(dayPreview(state, state.plan.days[1]!.id).map((e) => e.name)).toEqual(['Row']);
+    expect(dayPreview(state, 'missing')).toEqual([]);
+  });
+});
+
+describe('Requirement: Week and last workout on the start screen', () => {
+  test('Scenario: This week', () => {
+    let state = buildPlan({ 'Push A': [{ name: 'Bench press', start_sets: 1 }] });
+    const day = (date: string, volume: number) => {
+      state = logWorkout(state, 'Push A', { 'Bench press': [[volume / 10, 10, '18:03']] }, t('18:00', date), t('18:40', date), date);
+    };
+    day('2026-11-22', 3000); // Sunday before
+    day('2026-11-23', 4000); // Monday
+    day('2026-11-25', 3500); // Wednesday
+    expect(weekSummary(state, t('12:00', '2026-11-26'))).toEqual({ workouts: 2, volume_kg: 7500 });
+  });
+
+  test('Scenario: First use', () => {
+    expect(weekSummary(buildPlan({ 'Push A': [{ name: 'Bench press' }] }), t('12:00', '2026-11-26'))).toEqual({ workouts: 0, volume_kg: 0 });
   });
 });

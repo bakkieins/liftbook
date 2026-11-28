@@ -77,3 +77,57 @@ export function exercisesByDay(state: AppState): DayExercises[] {
     exercises: day.exercises.map((e) => ({ id: e.id, name: e.name })),
   }));
 }
+
+// ---- start screen (spec: workout-session, design S1) ----
+
+export interface PreviewExercise {
+  id: Id;
+  name: string;
+  target_sets: number;
+  target_reps_min: number | null;
+  target_reps_max: number | null;
+  /** Heaviest completed set (with weight) in the most recent finished workout containing the exercise. */
+  last: ProgressSet | null;
+}
+
+export function dayPreview(state: AppState, dayId: Id): PreviewExercise[] {
+  const day = state.plan.days.find((d) => d.id === dayId);
+  if (!day) return [];
+  const finished = finishedSessions(state); // newest first
+  return day.exercises.map((planned) => {
+    let last: ProgressSet | null = null;
+    for (const session of finished) {
+      const done = session.exercises
+        .find((e) => e.exercise_id === planned.id)
+        ?.sets.filter((s) => s.completed_at !== null && s.weight_kg !== null);
+      if (!done?.length) continue;
+      const top = done.reduce((best, s) => (s.weight_kg! >= best.weight_kg! ? s : best));
+      last = { reps: top.reps, weight_kg: top.weight_kg };
+      break;
+    }
+    return {
+      id: planned.id,
+      name: planned.name,
+      target_sets: planned.start_sets,
+      target_reps_min: planned.target_reps_min,
+      target_reps_max: planned.target_reps_max,
+      last,
+    };
+  });
+}
+
+/** Monday 00:00 local time of the week containing `now`. */
+function weekStart(now: number): number {
+  const d = new Date(now);
+  const sinceMonday = (d.getDay() + 6) % 7;
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() - sinceMonday);
+  return d.getTime();
+}
+
+export function weekSummary(state: AppState, now: number): { workouts: number; volume_kg: number } {
+  const from = weekStart(now);
+  const week = finishedSessions(state).filter((s) => ms(s.started_at) >= from && ms(s.started_at) <= now);
+  const volume = week.reduce((sum, s) => sum + summarize(s, ms(s.ended_at!)).volume_kg, 0);
+  return { workouts: week.length, volume_kg: round2(volume) };
+}

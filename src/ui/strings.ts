@@ -25,6 +25,10 @@ export const strings = {
       return null;
     },
     startedAt: (time: string) => `since ${time}`,
+    lastTime: (set: string) => `last ${set}`,
+    thisWeek: 'This week',
+    workouts: (n: number) => (n === 1 ? '1 workout' : `${n} workouts`),
+    lastWorkout: 'Last workout',
     noExercises: 'This day has no exercises. Add some in the plan.',
     switchConfirmTitle: 'Switch training day?',
     switchConfirmText: 'Completed sets of this workout will be discarded.',

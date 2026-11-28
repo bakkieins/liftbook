@@ -1,0 +1,121 @@
+# Design
+
+## Context
+
+Greenfield: no app code exists. See proposal.md for motivation and specs/ for the required behavior. Target is iOS Safari as a home-screen web app (iOS 18.4+), one user, no backend, deployable today. Decisions 0001 (lean web app) and 0002 (OpenSpec) apply.
+
+## Goals / Non-Goals
+
+**Goals:**
+- Domain logic (plan, session, rest, auto-end, suggestion, volume, backup validation) as pure functions with injected time, fully unit-tested.
+- Few, well-known dependencies; no runtime network requests.
+- A data format that later iterations (Notes export, charts, dashboard CSV) can read without migration.
+
+**Non-Goals:**
+- Component or end-to-end test framework (device-only behavior is checked manually, see Testing).
+- Design system or CSS framework.
+- Multi-device sync.
+
+## Decisions
+
+### D1 Stack: Vite + TypeScript + Preact
+| Package | Version (pinned) | Reason |
+|---|---|---|
+| vite | 8.4.0 | build and dev server |
+| typescript | 7.0.2 | types for the data model |
+| preact + @preact/preset-vite | 11.2.0 / 2.10.6 | React-style components at about 4 kB |
+| vite-plugin-pwa | 2.0.0 | manifest and precaching service worker with controlled updates |
+| sortablejs + @types/sortablejs | 1.15.7 / 1.15.9 | reliable touch drag and drop on iOS |
+| vitest | 5.1.2 | unit tests for the domain |
+
+Alternatives: vanilla TypeScript (more DOM code for lists and forms), React (larger, no benefit here), Svelte (fine, but adds a compiler concept). If a pinned major turns out incompatible during setup, fall back to the previous major of that package and note it here.
+
+### D2 Structure: pure domain, thin adapters
+```
+src/domain/    types, plan ops, session ops, rest, auto-end, suggest, summary, backup (pure, no I/O)
+src/storage/   load/save of the app state document
+src/platform/  wake lock, audio signal, share/download, install and persistence checks, SW updates
+src/ui/        Preact components, strings.ts (all UI text, English)
+```
+State changes are pure functions `(state, input, now) => state`. The UI dispatches, the store saves, then re-renders. Time is always passed in, so every scenario with clock times is a plain unit test.
+
+### D3 Storage: one JSON document in localStorage
+The whole app state is one versioned JSON document, written synchronously after every change. A synchronous write satisfies "stored before the next interaction" without a write queue. Expected size is about 3 kB per session, roughly 1 MB per year at six sessions a week, well under the 5 MB browser limit. The app warns above 3 MB; moving to IndexedDB is a later change. Alternative IndexedDB (via idb-keyval) has more headroom but is asynchronous and adds a dependency without benefit at this size.
+
+### D4 Data model (schema_version 1)
+```
+AppState
+  schema_version: 1
+  plan.days[]: { id, name, exercises[]: { id, name, rest_s, start_sets, target_reps|null, start_weight_kg|null } }
+  sessions[]:  { id, day_id, day_name, started_at, ended_at|null, end_reason: "user"|"auto"|null,
+                 exercises[]: { exercise_id, name, rest_s, sets[]: { id, weight_kg|null, reps|null, completed_at|null } } }
+  active_session_id: string|null
+  rest: { started_at, duration_s } | null
+  last_backup_at: string|null
+```
+- Ids via `crypto.randomUUID()`; timestamps ISO 8601 with UTC offset.
+- A session copies exercise name and rest time at start. This is what keeps it immune to plan edits and keeps past names.
+- Discarded sessions are removed, not flagged.
+- An auto-ended session keeps `end_reason: "auto"`. Completing a set in it clears `ended_at` again, which is the resume.
+
+### D5 Time-based logic
+- Countdown, total timer and auto-end are derived from stored timestamps and `now`, never from counting ticks.
+- One UI interval (1 s) re-renders. Auto-end is evaluated on app start, on `visibilitychange` and every 30 s.
+- Average interval = mean of the differences between consecutive completion times, sorted.
+
+### D6 Drag and drop
+SortableJS with a drag handle per exercise row. On drop, the DOM move is reverted and a reorder action is dispatched, so Preact stays the only owner of the DOM. The same component reorders days and exercises in the plan editor. Alternatives: native HTML5 drag and drop (unreliable with touch on iOS), custom pointer handling (more code, more edge cases), up/down buttons (not what the user asked for; kept as fallback if dragging fails on the device).
+
+### D7 Rest signal
+- Visual: the rest bar turns into a full-width "Rest over" state with the overrun time.
+- Audio: a short beep generated with the Web Audio API (no audio file). The audio context is unlocked on the user's tap that completes a set.
+- Where available, `navigator.audioSession.type = "transient"` is set to duck rather than stop music.
+- Behavior with the silent switch on and with YouTube Music playing is unverified and is tested on the device (proposal open point); the result is recorded here.
+- Vibration is not used (not available in iOS Safari as far as known; unverified).
+
+### D8 App shell
+- vite-plugin-pwa with `registerType: "prompt"`: an update is downloaded in the background but applied only when no session is running. This happens on the next app start, or immediately if the app is idle.
+- Manifest: name "Pumpen", `display: standalone`, dark theme color, icons 180/192/512 px generated once from an SVG and committed. The generator is run ad hoc and is not a dependency.
+- Wake lock: `navigator.wakeLock.request("screen")` while a session runs and the page is visible, re-requested on `visibilitychange`. Supported in home-screen apps since iOS 18.4 (WebKit bug 254545).
+
+### D9 Data safety
+- `navigator.storage.persist()` is requested on first start.
+- Standalone mode is detected via `display-mode: standalone` or `navigator.standalone`. If not standalone or persistence was not granted, a warning banner is shown.
+- Backup: JSON `{ format: "pumpen-backup", schema_version, exported_at, data }`, file name `pumpen-backup-YYYY-MM-DD.json`, shared with `navigator.share({ files })` when `canShare` allows it, otherwise downloaded.
+- Restore: file input, then a hand-written structural validator (no schema library), then an in-app confirmation, then replace. A failed write shows a persistent error banner.
+
+### D10 UI
+Three tabs: Workout (default), Plan, Data. Mobile-first CSS, dark theme, tap targets at least 44 pt. Inputs use `inputmode="decimal"` for weight and `inputmode="numeric"` for reps. Weight shows with a decimal comma in the UI and is stored as a number. All text lives in `src/ui/strings.ts`.
+
+### D11 Testing
+- Every scenario of the domain-level requirements gets a Vitest test named after the scenario.
+- Device-only scenarios cannot be unit-tested meaningfully: sound, screen wake, install, offline, share sheet, drag gesture and the persistence warning. They are listed as a manual checklist on iPhone Safari in tasks.md. This is a deliberate, stated exception to "every scenario maps to an automated test".
+
+### D12 Hosting
+- Public GitHub repository `pumpen`, deployed to GitHub Pages by a GitHub Actions workflow on push to `main` (build, upload artifact, deploy). Vite `base` is `/pumpen/`.
+- Alternative: pushing a built `gh-pages` branch from the laptop. Not chosen, because builds would no longer be reproducible from the repo.
+- Creating the repo and pushing need the user's explicit go and a prior privacy review.
+
+## Platform limits in this change
+- HealthKit and Health Connect: not touched.
+- Apple Notes: not in this change.
+- Backgrounded or locked Safari: no rest signal while locked. This is mitigated by wake lock and timestamp-based timers. A lock-screen alarm is a later change after the Shortcuts spike.
+- Google Health API: not used; no third-party requests.
+
+## Risks / Trade-offs
+
+- [SortableJS and Preact both touching the DOM] → revert-then-dispatch pattern; fallback to up/down buttons if dragging misbehaves on the device.
+- [Beep muted by the silent switch or stopping music] → device test; worst case the signal is visual only, documented in D7.
+- [Storage evicted by iOS] → home-screen install, persistence request, warning banner, backup after each workout.
+- [localStorage 5 MB limit] → size warning at 3 MB; IndexedDB migration later.
+- [Very new major versions (Vite 8, TypeScript 7, Preact 11)] → pinned; fall back one major per package if setup breaks.
+- [Public repo shows the GitHub username in the URL] → accepted by the user's hosting choice; no personal data in the repo.
+- [Device clock or time zone changes mid-workout] → timestamps stored with offset; durations computed from absolute instants.
+
+## Migration Plan
+
+No existing data. `schema_version` in state and backups allows later migrations. Deploy: build and deploy via Actions. Rollback: revert the commit, and Actions redeploys the previous version. User data on the phone is unaffected by deploys.
+
+## Open Questions
+
+- Audio behavior with the silent switch and with music playing: answered by the device test and recorded in D7. It does not change specs or tasks.

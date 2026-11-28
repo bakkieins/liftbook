@@ -7,7 +7,11 @@
       "Bash(openspec status *)",
       "Bash(openspec validate *)",
       "Bash(openspec instructions *)",
-      "Bash(openspec doctor *)"
+      "Bash(openspec doctor *)",
+      "Bash(npm test)",
+      "Bash(npm run typecheck)",
+      "mcp__claude-in-chrome__tabs_context_mcp",
+      "mcp__claude_ai_Claude_Docs__read"
     ],
     "deny": [
       "Read(./.env)",

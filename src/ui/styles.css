@@ -157,3 +157,25 @@ h2 { font-size: 18px; }
 .action-bar { position: fixed; left: 8px; right: 8px; bottom: calc(env(safe-area-inset-bottom) + 72px); z-index: 30; display: flex; gap: 8px; padding: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5); }
 /* Backdrop under the translucent status bar so scrolled content does not show behind the clock. */
 .app::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top); background: var(--bg); z-index: 45; }
+
+/* charts and progress */
+.chart { width: 100%; }
+.chart-head { display: flex; flex-direction: column; gap: 2px; margin-bottom: 8px; }
+.chart-title { font-weight: 600; }
+.chart-readout { font-size: 14px; min-height: 22px; }
+.chart-readout strong { font-size: 16px; }
+.chart-svg { display: block; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.chart-tick { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.chart-empty { margin: 8px 0; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; list-style: none; margin: 0 0 6px; padding: 0; font-size: 13px; color: var(--muted); }
+.chart-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.segmented { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 3px; }
+.segmented button { min-height: 40px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-weight: 600; }
+.segmented button.active { background: var(--surface-2); color: var(--text); }
+.day-heading { font-size: 16px; margin-bottom: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { min-height: 40px; padding: 0 12px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface-2); font-size: 14px; }
+.exercise-name.link { background: none; border: 0; padding: 0; text-align: left; font-weight: 700; min-height: var(--tap); }
+.set-list { display: flex; flex-direction: column; gap: 8px; }
+.set-list-row { display: flex; flex-direction: column; gap: 2px; font-variant-numeric: tabular-nums; }

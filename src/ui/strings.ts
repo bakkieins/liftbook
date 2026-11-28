@@ -96,6 +96,18 @@ export const strings = {
     discard: 'Discard',
   },
 
+  progress: {
+    tabs: { workouts: 'Workouts', exercises: 'Exercises' },
+    workoutVolume: 'Volume per workout',
+    otherDays: 'Other',
+    back: 'Back',
+    heaviest: 'Heaviest set',
+    volume: 'Exercise volume',
+    sets: 'Sets',
+    noData: 'No completed sets of this exercise yet.',
+    noWeights: 'No weights logged for this exercise.',
+  },
+
   data: {
     backupTitle: 'Backup',
     lastBackup: 'Last backup',

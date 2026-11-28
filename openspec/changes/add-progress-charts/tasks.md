@@ -12,11 +12,11 @@
 
 ## 3. UI
 
-- [ ] 3.1 `LineChart` and `ColumnChart` SVG components with the P3 specs and the P4 read-out; verify at 390 px with sample data (one point, many points, flat)
-- [ ] 3.2 Exercise progress screen (two charts, set list) and navigation from the History list and from a past workout ("From a past workout", "Touch a point"); verify in the browser
-- [ ] 3.3 History header with the workout volume chart, legend and the exercise list by day; verify in the browser and screenshot-check for label collisions
+- [x] 3.1 `LineChart` and `ColumnChart` SVG components with the P3 specs and the P4 read-out; verify at 390 px with sample data (one point, many points, flat) (done: 18 fictional workouts, 1 and many points, title and read-out stacked to avoid wrapping)
+- [x] 3.2 Exercise progress screen (two charts, set list) and navigation from the History list and from a past workout ("From a past workout", "Touch a point"); verify in the browser (done: tap from a past workout opens progress, back returns to the workout; touch near the first point shows "70 kg 14 Nov"; bodyweight exercise shows the no-weights note)
+- [x] 3.3 History header with the workout volume chart, legend and the exercise list by day; verify in the browser and screenshot-check for label collisions (done: 18 columns, legend in plan order, no label collisions at 390 px)
 
 ## 4. Verification
 
-- [ ] 4.1 Run `npm test`, `npm run typecheck` and `openspec validate add-progress-charts --strict`; verify all green
+- [x] 4.1 Run `npm test`, `npm run typecheck` and `openspec validate add-progress-charts --strict`; verify all green
 - [ ] 4.2 After the user's go: deploy, verify the new version is served; the user checks on the iPhone that charts read well, touch read-out works while scrolling still works

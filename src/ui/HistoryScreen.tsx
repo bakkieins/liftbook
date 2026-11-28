@@ -11,47 +11,169 @@ import {
   uncompletePastSet,
   updatePastSet,
 } from '../domain/history';
+import { formatWeightKg } from '../domain/parse';
+import { exercisesByDay, exerciseProgress, workoutVolumes } from '../domain/progress';
 import { replaceSession, summarize } from '../domain/session';
-import type { AppState, Result, Session } from '../domain/types';
+import { type AppState, ms, type Result, type Session } from '../domain/types';
+import { ColumnChart, DAY_COLORS, FALLBACK_COLOR, LineChart } from './charts/charts';
 import type { ConfirmRequest } from './common';
-import { formatClock, formatDate, formatDuration, formatTime, formatVolume } from './format';
+import { formatClock, formatDate, formatDuration, formatShortDate, formatTime, formatVolume } from './format';
 import { SetRows } from './SetRows';
 import type { Store } from './store';
 import { strings } from './strings';
 
 const H = strings.history;
 const S = strings.summary;
+const P = strings.progress;
 
 interface Props {
   store: Store;
   confirm: (request: ConfirmRequest) => void;
 }
 
-export function HistoryScreen({ store, confirm }: Props) {
-  const [openId, setOpenId] = useState<string | null>(null);
-  const sessions = finishedSessions(store.state);
-  const open = sessions.find((s) => s.id === openId) ?? null;
+type View = { kind: 'list' } | { kind: 'workout'; id: string } | { kind: 'exercise'; id: string; back: View };
 
-  if (open) return <WorkoutDetail store={store} session={open} confirm={confirm} onBack={() => setOpenId(null)} />;
+export function HistoryScreen({ store, confirm }: Props) {
+  const [view, setView] = useState<View>({ kind: 'list' });
+  const [tab, setTab] = useState<'workouts' | 'exercises'>('workouts');
+  const sessions = finishedSessions(store.state);
+
+  if (view.kind === 'exercise') {
+    return <ExerciseProgress state={store.state} exerciseId={view.id} onBack={() => setView(view.back)} />;
+  }
+  const open = view.kind === 'workout' ? sessions.find((s) => s.id === view.id) : undefined;
+  if (open) {
+    return (
+      <WorkoutDetail
+        store={store}
+        session={open}
+        confirm={confirm}
+        onBack={() => setView({ kind: 'list' })}
+        onOpenExercise={(id) => setView({ kind: 'exercise', id, back: view })}
+      />
+    );
+  }
 
   return (
     <section class="screen">
       {sessions.length === 0 && <p class="muted">{H.empty}</p>}
-      {sessions.map((session) => {
-        const summary = summarize(session, Date.now());
-        return (
-          <button key={session.id} class="card history-item" onClick={() => setOpenId(session.id)}>
-            <span class="history-title">
-              <strong>{session.day_name}</strong>
-              <span class="muted">{formatDuration(summary.duration_ms)}</span>
-            </span>
-            <span class="muted">{dateRange(session)}</span>
-            <span class="muted">
-              {H.sets(summary.completed_sets)} · {formatVolume(summary.volume_kg)}
-            </span>
-          </button>
-        );
-      })}
+      {sessions.length > 0 && <VolumeChart state={store.state} />}
+      {sessions.length > 0 && (
+        <div class="segmented" role="tablist">
+          {(['workouts', 'exercises'] as const).map((t) => (
+            <button key={t} role="tab" aria-selected={tab === t} class={tab === t ? 'active' : ''} onClick={() => setTab(t)}>
+              {P.tabs[t]}
+            </button>
+          ))}
+        </div>
+      )}
+      {tab === 'exercises' && sessions.length > 0
+        ? exercisesByDay(store.state).map((day) => (
+            <div key={day.day_id} class="card">
+              <h2 class="day-heading">{day.day_name}</h2>
+              <div class="chips">
+                {day.exercises.map((e) => (
+                  <button key={e.id} class="chip" onClick={() => setView({ kind: 'exercise', id: e.id, back: { kind: 'list' } })}>
+                    {e.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))
+        : sessions.map((session) => {
+            const summary = summarize(session, Date.now());
+            return (
+              <button key={session.id} class="card history-item" onClick={() => setView({ kind: 'workout', id: session.id })}>
+                <span class="history-title">
+                  <strong>{session.day_name}</strong>
+                  <span class="muted">{formatDuration(summary.duration_ms)}</span>
+                </span>
+                <span class="muted">{dateRange(session)}</span>
+                <span class="muted">
+                  {H.sets(summary.completed_sets)} · {formatVolume(summary.volume_kg)}
+                </span>
+              </button>
+            );
+          })}
+    </section>
+  );
+}
+
+function VolumeChart({ state }: { state: AppState }) {
+  const volumes = workoutVolumes(state);
+  const colorOf = (dayId: string) => {
+    const index = state.plan.days.findIndex((d) => d.id === dayId);
+    return index >= 0 && index < DAY_COLORS.length ? DAY_COLORS[index]! : FALLBACK_COLOR;
+  };
+  const legend: Array<{ name: string; color: string }> = [];
+  for (const day of state.plan.days) {
+    if (volumes.some((v) => v.day_id === day.id)) legend.push({ name: day.name, color: colorOf(day.id) });
+  }
+  if (volumes.some((v) => !state.plan.days.some((d) => d.id === v.day_id))) legend.push({ name: P.otherDays, color: FALLBACK_COLOR });
+  return (
+    <div class="card">
+      <ColumnChart
+        title={P.workoutVolume}
+        columns={volumes.map((v) => ({ value: v.volume_kg, color: colorOf(v.day_id), name: v.day_name, label: formatShortDate(v.date) }))}
+        legend={legend}
+        format={formatVolume}
+      />
+    </div>
+  );
+}
+
+function ExerciseProgress({ state, exerciseId, onBack }: { state: AppState; exerciseId: string; onBack: () => void }) {
+  const points = exerciseProgress(state, exerciseId);
+  const day = state.plan.days.find((d) => d.exercises.some((e) => e.id === exerciseId));
+  const planned = day?.exercises.find((e) => e.id === exerciseId);
+  const lastName = state.sessions.flatMap((s) => s.exercises).filter((e) => e.exercise_id === exerciseId).at(-1)?.name;
+  const name = planned?.name ?? lastName ?? '';
+  const kg = (v: number) => `${formatWeightKg(v)} kg`;
+
+  return (
+    <section class="screen">
+      <div class="row">
+        <button class="btn" onClick={onBack}>
+          ← {P.back}
+        </button>
+        <div class="grow">
+          <h1>{name}</h1>
+          {day && <span class="muted">{day.name}</span>}
+        </div>
+      </div>
+      {points.length === 0 && <p class="muted">{P.noData}</p>}
+      {points.length > 0 && (
+        <>
+          <div class="card">
+            <LineChart
+              title={P.heaviest}
+              points={points.flatMap((p) => (p.heaviest_kg === null ? [] : [{ x: ms(p.date), y: p.heaviest_kg, label: formatShortDate(p.date) }]))}
+              format={kg}
+              empty={P.noWeights}
+            />
+          </div>
+          <div class="card">
+            <LineChart
+              title={P.volume}
+              points={points.map((p) => ({ x: ms(p.date), y: p.volume_kg, label: formatShortDate(p.date) }))}
+              format={formatVolume}
+              empty={P.noData}
+            />
+          </div>
+          <div class="card set-list">
+            <h2 class="day-heading">{P.sets}</h2>
+            {points
+              .slice()
+              .reverse()
+              .map((p) => (
+                <div key={p.session_id} class="set-list-row">
+                  <span class="muted">{formatDate(p.date)}</span>
+                  <span>{p.sets.map((s) => `${s.reps ?? '–'} × ${s.weight_kg === null ? '–' : formatWeightKg(s.weight_kg)}`).join(', ')}</span>
+                </div>
+              ))}
+          </div>
+        </>
+      )}
     </section>
   );
 }
@@ -68,7 +190,19 @@ function onWorkoutDate(session: Session, hhmm: string): number {
   return d.getTime();
 }
 
-function WorkoutDetail({ store, session, confirm, onBack }: { store: Store; session: Session; confirm: Props['confirm']; onBack: () => void }) {
+function WorkoutDetail({
+  store,
+  session,
+  confirm,
+  onBack,
+  onOpenExercise,
+}: {
+  store: Store;
+  session: Session;
+  confirm: Props['confirm'];
+  onBack: () => void;
+  onOpenExercise: (exerciseId: string) => void;
+}) {
   const { run } = store;
   const [draft, setDraftState] = useState<Session | null>(null);
   // Latest draft, also between an edit and the next render (e.g. typing, then tapping Save at once).
@@ -188,7 +322,13 @@ function WorkoutDetail({ store, session, confirm, onBack }: { store: Store; sess
         return (
           <div key={id} class="card exercise-card">
             <div class="exercise-title">
-              <h2 class="exercise-name">{exercise.name}</h2>
+              {editing ? (
+                <h2 class="exercise-name">{exercise.name}</h2>
+              ) : (
+                <button class="exercise-name link" onClick={() => onOpenExercise(id)}>
+                  {exercise.name} <span class="muted">›</span>
+                </button>
+              )}
               <span class="rest-label">
                 {strings.workout.rest} {formatClock(exercise.rest_s)}
               </span>

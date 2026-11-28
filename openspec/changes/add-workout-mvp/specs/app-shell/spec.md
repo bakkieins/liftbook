@@ -13,6 +13,13 @@ The system SHALL be installable to the iPhone home screen and SHALL then open fu
 - **WHEN** the user adds the app to the home screen from Safari and opens it from there
 - **THEN** the app opens full-screen under the name "Liftbook"
 
+### Requirement: App name visible
+The start screen of the Workout tab, the Plan tab and the Data tab SHALL show the app name with its logo at the top. During a session the session header takes this place.
+
+#### Scenario: Name on the start screen
+- **WHEN** the user opens the app without a running session
+- **THEN** the app name and logo are shown at the top of the screen
+
 ### Requirement: Offline use
 After the first successful load, the system SHALL start and work fully without a network connection.
 

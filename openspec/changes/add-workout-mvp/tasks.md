@@ -81,6 +81,14 @@
 - [ ] 12.1 Move the drag handles to the right edge of exercise cards, plan days and plan exercises, and require a 300 ms hold on touch before dragging; verify in the browser at 390 px with touch emulation that a quick swipe on the handle does not reorder and a hold-and-drag does ("Scrolling does not reorder", "Scrolling the plan does not reorder", "Machine taken")
 - [ ] 12.2 Deploy and verify the new version is served; verify `npm test`, `npm run typecheck` and `openspec validate add-workout-mvp --strict` are green
 
+## 13. First gym session feedback (spec: workout-session, rest-timer, app-shell, data-safety)
+
+- [ ] 13.1 Write failing tests for "Next set highlighted", "Highlight moves on", "All sets completed" and for the schema 2 to 3 upgrade, then add `currentSet` and the `target_sets` snapshot (schema 3); verify tests pass
+- [ ] 13.2 Set row order reps × weight, grey check mark on open sets, outline on the current set, select-on-focus for value fields ("Replace a value by typing"), target "3 × 6–10 reps"; verify in the browser at 390 px
+- [ ] 13.3 Sticky session header below the status bar with start time ("Header stays visible"), scroll to the current exercise on open and on return ("Jump to the current exercise on opening"), summary date with time range ("Date and time range"), "Go" label, brand bar ("Name on the start screen"); verify in the browser at 390 px
+- [ ] 13.4 Rest-over sound with the silent switch on and with music playing: apply the researched audio session setting and record the facts in D7; device check is part of 9.1
+- [ ] 13.5 Deploy together with group 12 and verify the new version is served; verify `npm test`, `npm run typecheck` and `openspec validate add-workout-mvp --strict` are green
+
 ## Workflow follow-up
 
 - Real gym session by the user; feedback goes into this change via `/openspec-update-change` before archiving.

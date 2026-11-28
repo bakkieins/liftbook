@@ -30,7 +30,7 @@ Completing a set SHALL start a rest countdown with the rest time of that set's e
 - **THEN** the countdown restarts at 90 seconds
 
 ### Requirement: Adjust and skip
-While a countdown runs, the user SHALL be able to add 15 seconds, subtract 15 seconds (not below zero) and skip it. Adjustments apply to the running countdown only, not to the exercise's rest time.
+While a countdown runs, the user SHALL be able to add 15 seconds, subtract 15 seconds (not below zero) and skip it with a control labelled "Go". Adjustments apply to the running countdown only, not to the exercise's rest time.
 
 #### Scenario: Extend
 - **GIVEN** a countdown with 20 seconds left

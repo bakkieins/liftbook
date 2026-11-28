@@ -42,20 +42,20 @@ State changes are pure functions `(state, input, now) => state`. The UI dispatch
 ### D3 Storage: one JSON document in localStorage
 The whole app state is one versioned JSON document, written synchronously after every change. A synchronous write satisfies "stored before the next interaction" without a write queue. Expected size is about 3 kB per session, roughly 1 MB per year at six sessions a week, well under the 5 MB browser limit. The app warns above 3 MB; moving to IndexedDB is a later change. Alternative IndexedDB (via idb-keyval) has more headroom but is asynchronous and adds a dependency without benefit at this size.
 
-### D4 Data model (schema_version 2)
+### D4 Data model (schema_version 3)
 ```
 AppState
-  schema_version: 2
+  schema_version: 3
   plan.days[]: { id, name, exercises[]: { id, name, rest_s, start_sets, target_reps_min|null, target_reps_max|null, start_weight_kg|null } }
   sessions[]:  { id, day_id, day_name, started_at, ended_at|null, end_reason: "user"|"auto"|null,
-                 exercises[]: { exercise_id, name, rest_s, target_reps_min|null, target_reps_max|null, sets[]: { id, weight_kg|null, reps|null, completed_at|null } } }
+                 exercises[]: { exercise_id, name, rest_s, target_sets|null, target_reps_min|null, target_reps_max|null, sets[]: { id, weight_kg|null, reps|null, completed_at|null } } }
   active_session_id: string|null
   rest: { started_at, duration_s } | null
   last_backup_at: string|null
 ```
 - Ids via `crypto.randomUUID()`; timestamps ISO 8601 with UTC offset.
 - Target reps: both null, or both set with min <= max; a single target is stored as min = max.
-- A session copies exercise name, rest time and target reps at start. This is what keeps it immune to plan edits and keeps past names.
+- A session copies exercise name, rest time, target sets (the plan's starting sets) and target reps at start. This is what keeps it immune to plan edits and keeps past names.
 - Discarded sessions are removed, not flagged.
 - An auto-ended session keeps `end_reason: "auto"`. Completing a set in it clears `ended_at` again, which is the resume.
 
@@ -87,7 +87,7 @@ SortableJS with a drag handle per exercise row, placed at the right edge of the 
 - Restore: file input, then a hand-written structural validator (no schema library), then an in-app confirmation, then replace. A failed write shows a persistent error banner.
 
 ### D10 UI
-Three tabs: Workout (default), Plan, Data. Mobile-first CSS, dark theme, tap targets at least 44 pt. Inputs use `inputmode="decimal"` for weight and `inputmode="numeric"` for reps. Weight is displayed with a decimal point (80.5) and stored as a number. Input accepts a point or a comma, because the iOS decimal keypad shows a comma in German regions; a comma is normalized to a point. Target reps are two numeric fields, "from" and "to", because the iOS number keypad has no hyphen; an empty "to" means a single target. During a workout the exercise card shows the target ("6–10 reps") with the rest time under the exercise name. All text lives in `src/ui/strings.ts`.
+Three tabs: Workout (default), Plan, Data. Mobile-first CSS, dark theme, tap targets at least 44 pt. Inputs use `inputmode="decimal"` for weight and `inputmode="numeric"` for reps. Weight is displayed with a decimal point (80.5) and stored as a number. Input accepts a point or a comma, because the iOS decimal keypad shows a comma in German regions; a comma is normalized to a point. Target reps are two numeric fields, "from" and "to", because the iOS number keypad has no hyphen; an empty "to" means a single target. During a workout the exercise card shows the target ("6–10 reps") with the rest time under the exercise name. Set rows read "reps × weight kg" (reps first, per gym feedback). An open set shows a grey check mark in its toggle so the target is visible; completed turns it green. The current set (first open set in today's order) gets a grey outline; a pure `currentSet(session)` function decides it, and the same target is scrolled into view on mount and on `visibilitychange` to visible. Value fields select their content on focus (`select()` after focus, deferred one tick for iOS). The session header sticks at `top: 0` and extends upward over the safe-area inset with the page background, because with `black-translucent` the status bar overlays the page and covered the header in the first gym test. The rest bar's skip control is labelled "Go". Start, Plan and Data screens show a small brand bar (icon + "Liftbook"). All text lives in `src/ui/strings.ts`.
 
 ### D11 Testing
 - Every scenario of the domain-level requirements gets a Vitest test named after the scenario.
@@ -116,7 +116,7 @@ Three tabs: Workout (default), Plan, Data. Mobile-first CSS, dark theme, tap tar
 
 ## Migration Plan
 
-Schema 1 (single `target_reps`) is in use on the user's iPhone and in backups. A pure function `migrateState` upgrades schema 1 to 2 when the stored document is loaded and when a backup is parsed: `target_reps: n` becomes min = max = n (null stays null); session exercises get null targets, because schema 1 did not record them. The storage key stays `liftbook_state_v1`; the version lives in the document. Backups are written with `schema_version: 2`; backups with 1 or 2 are accepted. Deploy: build and deploy via Actions. Rollback: revert the commit, and Actions redeploys the previous version. User data on the phone is unaffected by deploys. After the schema 2 upgrade, a rollback to a schema 1 build would not read the stored document; it keeps it aside as unreadable rather than deleting it, and a forward fix is preferred over a rollback.
+Schema 1 (single `target_reps`) is in use on the user's iPhone and in backups. A pure function `migrateState` upgrades schema 1 to 2 when the stored document is loaded and when a backup is parsed: `target_reps: n` becomes min = max = n (null stays null); session exercises get null targets, because schema 1 did not record them. The storage key stays `liftbook_state_v1`; the version lives in the document. Backups are written with `schema_version: 3`; backups with 1, 2 or 3 are accepted. Schema 2 to 3 adds `target_sets: null` to session exercises (schema 2 did not record it); migrations run in sequence (1 → 2 → 3). Deploy: build and deploy via Actions. Rollback: revert the commit, and Actions redeploys the previous version. User data on the phone is unaffected by deploys. After the schema 2 upgrade, a rollback to a schema 1 build would not read the stored document; it keeps it aside as unreadable rather than deleting it, and a forward fix is preferred over a rollback.
 
 ## Open Questions
 

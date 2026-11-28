@@ -2,9 +2,9 @@
 
 ## 1. Setup
 
-- [ ] 1.1 Scaffold Vite + Preact + TypeScript with the exact versions from design D1 (`--save-exact`), `base: "/pumpen/"`; verify `npm run build` succeeds and `npm run dev` serves an empty app shell
-- [ ] 1.2 Add Vitest and the scripts `test`, `typecheck`, `build`, `dev`; verify `npm test` runs a placeholder test green and `npm run typecheck` passes
-- [ ] 1.3 Create the folder layout from design D2 and fill the Stack and Commands sections in CLAUDE.md; verify the documented commands run as written
+- [x] 1.1 Scaffold Vite + Preact + TypeScript with the exact versions from design D1 (`--save-exact`), `base: "/pumpen/"`; verify `npm run build` succeeds and `npm run dev` serves an empty app shell
+- [x] 1.2 Add Vitest and the scripts `test`, `typecheck`, `build`, `dev`; verify `npm test` runs a placeholder test green and `npm run typecheck` passes
+- [x] 1.3 Create the folder layout from design D2 and fill the Stack and Commands sections in CLAUDE.md; verify the documented commands run as written
 
 ## 2. Training plan domain (spec: training-plan)
 

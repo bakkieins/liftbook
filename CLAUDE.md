@@ -13,14 +13,19 @@ Lean, local-first strength-training web app for one iPhone user: per-exercise re
 - Check state: `openspec list`, `openspec list --specs`, `openspec validate --strict`.
 
 ## Stack
-Not decided yet. Chosen in the design of the first change (`workout-session`) and recorded in `docs/decisions/`.
+- Vite 8 + TypeScript 7 + Preact 11, PWA via vite-plugin-pwa, drag and drop via SortableJS (versions pinned in package.json)
+- Storage: one versioned JSON document in localStorage; no backend
+- Tests: Vitest for pure domain logic; device-only behavior via manual iPhone checklist
 
 ## Commands
-- Run / Test / Lint: defined with the stack.
+- Run: `npm run dev` (served under `/pumpen/`)
+- Test: `npm test`
+- Typecheck: `npm run typecheck`
+- Build / preview: `npm run build && npm run preview`
 
 ## Layout
 - `openspec/`: specs (living), changes (in flight), changes/archive (done)
-- `src/`: application code (domain logic pure, I/O and UI around it)
+- `src/domain/`: pure logic, no I/O; `src/storage/`, `src/platform/`: adapters; `src/ui/`: Preact components, `strings.ts` for all UI text
 - `data/`: `manifest.json`, `sample/` fictional plans; `private/` gitignored
 - `docs/decisions/`: decision records
 

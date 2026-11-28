@@ -62,7 +62,7 @@ Starting a session SHALL create the day's exercises in plan order. For each exer
 - **THEN** "Bench press" is pre-filled from the last "Push A" session
 
 ### Requirement: One row per set
-Each set SHALL be a row with weight in kilograms, reps and a completed toggle. Weight SHALL accept decimals and may be empty (e.g. bodyweight); reps SHALL be a whole number of zero or more. Values SHALL stay editable before and after completion, also after the session ended.
+Each set SHALL be a row with weight in kilograms, reps and a completed toggle. Weight SHALL accept decimals, is displayed with a decimal point and may be empty (e.g. bodyweight); reps SHALL be a whole number of zero or more. Values stay editable, also after the session ended.
 
 #### Scenario: Complete a set
 - **WHEN** the user marks a set with 80 kg x 8 as completed
@@ -72,6 +72,10 @@ Each set SHALL be a row with weight in kilograms, reps and a completed toggle. W
 - **GIVEN** a completed set
 - **WHEN** the user unmarks it
 - **THEN** the set is uncompleted and its completion time is removed
+
+#### Scenario: Decimal comma input
+- **WHEN** the user enters "77,5" as weight
+- **THEN** the weight is stored as 77.5 and displayed as "77.5"
 
 #### Scenario: Invalid reps rejected
 - **WHEN** the user enters negative or fractional reps

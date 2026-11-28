@@ -18,7 +18,7 @@
 - [ ] 3.1 Implement the day suggestion with tests "Next day in rotation", "Wrap around", "First use", "Deleted day"; verify tests pass
 - [ ] 3.2 Implement session start with pre-fill and snapshots, with tests "Values from last session", "No history", "Last session of another day is ignored", "Edit during workout", "Rename keeps history"; verify tests pass
 - [ ] 3.3 Implement day switching with tests "Switch before logging", "Switch after logging needs confirmation" (confirmation as an explicit input); verify tests pass
-- [ ] 3.4 Implement set operations (edit, complete, undo, add, remove, validation) with tests "Complete a set", "Undo completion", "Invalid reps rejected", "Add a fourth set", "Add a set to an empty exercise"; verify tests pass
+- [ ] 3.4 Implement set operations (edit, complete, undo, add, remove, validation) with tests "Complete a set", "Undo completion", "Decimal comma input", "Invalid reps rejected", "Add a fourth set", "Add a set to an empty exercise"; verify tests pass
 - [ ] 3.5 Implement session reorder with the test "Machine taken"; verify test passes
 - [ ] 3.6 Implement elapsed time, finish and discard with tests "Correct after background", "Finish", "Discard empty session"; verify tests pass
 - [ ] 3.7 Implement auto-end and resume with tests "Average interval", "Single set", "Evaluated on reopen", "Waiting for a machine"; verify tests pass

@@ -85,7 +85,7 @@ SortableJS with a drag handle per exercise row. On drop, the DOM move is reverte
 - Restore: file input, then a hand-written structural validator (no schema library), then an in-app confirmation, then replace. A failed write shows a persistent error banner.
 
 ### D10 UI
-Three tabs: Workout (default), Plan, Data. Mobile-first CSS, dark theme, tap targets at least 44 pt. Inputs use `inputmode="decimal"` for weight and `inputmode="numeric"` for reps. Weight shows with a decimal comma in the UI and is stored as a number. All text lives in `src/ui/strings.ts`.
+Three tabs: Workout (default), Plan, Data. Mobile-first CSS, dark theme, tap targets at least 44 pt. Inputs use `inputmode="decimal"` for weight and `inputmode="numeric"` for reps. Weight is displayed with a decimal point (80.5) and stored as a number. Input accepts a point or a comma, because the iOS decimal keypad shows a comma in German regions; a comma is normalized to a point. All text lives in `src/ui/strings.ts`.
 
 ### D11 Testing
 - Every scenario of the domain-level requirements gets a Vitest test named after the scenario.

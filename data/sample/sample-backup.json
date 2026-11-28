@@ -1,9 +1,9 @@
 {
   "format": "liftbook-backup",
-  "schema_version": 6,
+  "schema_version": 7,
   "exported_at": "2026-01-15T20:00:00.000Z",
   "data": {
-    "schema_version": 6,
+    "schema_version": 7,
     "plan": {
       "days": [
         {
@@ -125,7 +125,8 @@
     "last_backup_at": null,
     "settings": {
       "weight_unit": "kg",
-      "health_reminder": false
+      "health_reminder": false,
+      "language": "en"
     }
   }
 }

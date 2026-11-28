@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { formatDate, formatDuration, formatTime } from '../ui/format';
+import { formatTime, summaryFormatters } from '../ui/format';
 import { workoutSummaryText } from './export';
 import { finishedSessions } from './history';
 import { buildPlan, logWorkout, t } from './test-helpers';
@@ -7,7 +7,7 @@ import { iso } from './types';
 
 // Test times are UTC; the summary shows local time.
 const local = (hhmm: string) => formatTime(iso(t(hhmm, '2026-11-24')));
-const fmt = { date: formatDate, time: formatTime, duration: formatDuration, sets: (n: number) => `${n} sets` };
+const fmt = summaryFormatters();
 
 describe('Requirement: Notes-ready summary', () => {
   const setup = () => {

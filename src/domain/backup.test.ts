@@ -94,7 +94,7 @@ describe('Requirement: Older data formats are upgraded', () => {
     delete v2.data.settings;
     const restored = unwrap(restoreBackup(emptyState(), JSON.stringify(v2), true));
     expect(restored.schema_version).toBe(SCHEMA_VERSION);
-    expect(restored.settings).toEqual({ weight_unit: 'kg', health_reminder: false });
+    expect(restored.settings).toEqual({ weight_unit: 'kg', health_reminder: false, language: 'en' });
     expect(restored.plan.days[0]!.exercises[0]!.target_reps_max).toBe(10);
     expect(restored.sessions[0]!.exercises.map((e) => e.target_sets)).toEqual([null, null]);
   });

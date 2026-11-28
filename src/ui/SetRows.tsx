@@ -1,7 +1,8 @@
 // Set rows "reps × weight unit" with check and remove, plus "+ Set". Shared by live workouts and the history.
 import type { SessionExercise, WeightUnit } from '../domain/types';
-import { formatWeight, weightInput } from '../domain/units';
+import { weightInput } from '../domain/units';
 import { Field } from './common';
+import { weightText } from './format';
 import { strings } from './strings';
 
 const W = strings.workout;
@@ -38,7 +39,7 @@ export function SetRows({
             <span class="set-index">{index + 1}</span>
             <span class="value reps">{set.reps ?? '–'}</span>
             <span class="times">×</span>
-            <span class="value weight">{set.weight_kg === null ? '–' : formatWeight(set.weight_kg, unit)}</span>
+            <span class="value weight">{set.weight_kg === null ? '–' : weightText(set.weight_kg, unit)}</span>
             <span class="unit">{unit}</span>
             <span class={`check ${set.completed_at ? 'checked' : ''}`} aria-label={set.completed_at ? W.done : W.notDone}>
               ✓
@@ -69,7 +70,7 @@ export function SetRows({
                 class="weight"
                 inputMode="decimal"
                 ariaLabel={unit}
-                value={formatWeight(set.weight_kg, unit)}
+                value={weightText(set.weight_kg, unit)}
                 onCommit={(text) => on.update(set.id, { weight_kg: weightInput(text, unit) })}
               />
               {onToggleUnit ? (

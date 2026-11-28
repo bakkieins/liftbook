@@ -14,7 +14,7 @@ import { PlanScreen } from './PlanScreen';
 import { ProfileRow } from './ProfileRow';
 import type { ProfilesApi } from './Root';
 import { useStore } from './store';
-import { strings } from './strings';
+import { applyLanguage, strings } from './strings';
 import { WorkoutScreen } from './WorkoutScreen';
 
 type Tab = 'workout' | 'plan' | 'history' | 'data';
@@ -23,6 +23,12 @@ export function App({ storageKey, profiles }: { storageKey: string; profiles: Pr
   const multi = profiles.list.profiles.length >= 2;
   const profileName = profiles.list.profiles.find((p) => p.id === profiles.list.active_profile_id)?.name ?? null;
   const store = useStore(storageKey, multi ? profileName : null);
+  // The profile's language drives the live string table before anything renders (design L2).
+  const language = store.state.settings.language;
+  applyLanguage(language);
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
   const [tab, setTab] = useState<Tab>('workout');
   // Opening a workout in History from another tab (design S3 of improve-start-screen).
   const [historyRequest, setHistoryRequest] = useState<{ id: string; nonce: number } | null>(null);

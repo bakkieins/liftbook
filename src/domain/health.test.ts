@@ -23,7 +23,7 @@ describe('Requirement: Reminder setting', () => {
     backup.data.schema_version = 4;
     backup.data.settings = { weight_unit: 'lb' };
     const restored = unwrap(restoreBackup(emptyState(), JSON.stringify(backup), true));
-    expect(restored.settings).toEqual({ weight_unit: 'lb', health_reminder: false });
+    expect(restored.settings).toEqual({ weight_unit: 'lb', health_reminder: false, language: 'en' });
   });
 
   test('the setting survives a backup', () => {

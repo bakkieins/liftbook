@@ -66,16 +66,22 @@ export interface RestState {
 
 export type WeightUnit = 'kg' | 'lb';
 
+/** Display language of a profile (spec: localization). */
+export type Language = 'en' | 'de';
+export const LANGUAGES: readonly Language[] = ['en', 'de'];
+
 /** User preferences (design U2); moves into each profile's document with profiles. */
 export interface Settings {
   weight_unit: WeightUnit;
   /** Remind to start/stop strength training in Google Health (spec: health-handoff). */
   health_reminder: boolean;
+  /** Display language of this profile (spec: localization). */
+  language: Language;
 }
 
-export const DEFAULT_SETTINGS: Settings = { weight_unit: 'kg', health_reminder: false };
+export const DEFAULT_SETTINGS: Settings = { weight_unit: 'kg', health_reminder: false, language: 'en' };
 
-export const SCHEMA_VERSION = 6;
+export const SCHEMA_VERSION = 7;
 
 export interface AppState {
   schema_version: typeof SCHEMA_VERSION;

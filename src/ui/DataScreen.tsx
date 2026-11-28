@@ -3,6 +3,7 @@ import { useState } from 'preact/hooks';
 import { parseBackup } from '../domain/backup';
 import { dismissSession } from '../domain/session';
 import { setHealthReminder } from '../domain/health';
+import { LANGUAGES, setLanguage } from '../domain/language';
 import { WEIGHT_UNITS, setWeightUnit } from '../domain/units';
 import type { StorageStatus } from '../platform/environment';
 import { readTextFile } from '../platform/files';
@@ -90,6 +91,21 @@ export function DataScreen({
               onClick={() => run((s) => setWeightUnit(s, unit))}
             >
               {D.unitNames[unit]}
+            </button>
+          ))}
+        </div>
+        <p class="muted">{D.language}</p>
+        <div class="segmented" role="radiogroup" aria-label={D.language}>
+          {LANGUAGES.map((language) => (
+            <button
+              key={language}
+              role="radio"
+              lang={language}
+              aria-checked={state.settings.language === language}
+              class={state.settings.language === language ? 'active' : ''}
+              onClick={() => run((s) => setLanguage(s, language))}
+            >
+              {D.languageNames[language]}
             </button>
           ))}
         </div>

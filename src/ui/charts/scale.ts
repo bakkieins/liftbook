@@ -41,7 +41,7 @@ export function linear([d0, d1]: [number, number], [r0, r1]: [number, number]): 
 }
 
 /** Axis labels: in full under 10,000, compact (12K) above. */
-export function formatTick(v: number): string {
+export function formatTick(v: number, locale = 'en-US'): string {
   if (Math.abs(v) >= 10_000) return `${Math.round(v / 1000)}K`;
-  return v.toLocaleString('en-US', { maximumFractionDigits: 1 });
+  return v.toLocaleString(locale, { maximumFractionDigits: 1 });
 }

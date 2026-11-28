@@ -1,7 +1,13 @@
-// All UI text in one place, so a German locale can be added later.
-import type { ErrorCode } from '../domain/types';
+// All UI text in one place (spec: localization, design L2). English is the base table;
+// German lives in strings.de.ts and must have the same shape (`Strings`).
+//
+// `strings` is the live table: applyLanguage() copies the chosen table into it in place, so
+// module constants like `const D = strings.data` stay valid. Do not capture leaf values
+// (strings or functions) at module level; read them during render.
+import type { ErrorCode, Language } from '../domain/types';
+import { de } from './strings.de';
 
-export const strings = {
+const en = {
   appName: 'Liftbook',
   tabs: { workout: 'Workout', plan: 'Plan', history: 'History', data: 'Data' },
 
@@ -129,6 +135,8 @@ export const strings = {
     settingsTitle: 'Settings',
     weightUnit: 'Weight unit',
     unitNames: { kg: 'Kilograms (kg)', lb: 'Pounds (lb)' },
+    language: 'Language',
+    languageNames: { en: 'English', de: 'Deutsch' },
     healthReminder: 'Google Health reminder',
     healthReminderHint: 'Remind me to start and stop "Strength training" in the Google Health app.',
     storageTitle: 'Storage',
@@ -187,6 +195,10 @@ export const strings = {
 
   confirm: { cancel: 'Cancel' },
 
+  export: {
+    skipped: (names: string) => `Skipped: ${names}`,
+  },
+
   errors: {
     name_required: 'A name is required.',
     invalid_rest: 'Rest must be a whole number of seconds (0 or more).',
@@ -207,3 +219,37 @@ export const strings = {
     not_in_plan: "This exercise is not in this day's plan, so it can only be swapped for today.",
   } satisfies Record<ErrorCode, string>,
 };
+
+export type Strings = typeof en;
+
+type Tree = { [key: string]: unknown };
+
+function cloneTree<T>(source: T): T {
+  const out: Tree = {};
+  for (const [key, value] of Object.entries(source as Tree)) {
+    out[key] = value !== null && typeof value === 'object' ? cloneTree(value) : value;
+  }
+  return out as T;
+}
+
+function assignTree(target: Tree, source: Tree): void {
+  for (const [key, value] of Object.entries(source)) {
+    if (value !== null && typeof value === 'object') assignTree(target[key] as Tree, value as Tree);
+    else target[key] = value;
+  }
+}
+
+/** The live string table; always read through it. */
+export const strings: Strings = cloneTree(en);
+
+const TABLES: Record<Language, Strings> = { en, de };
+let current: Language = 'en';
+
+/** Switches the live table to `language` (no-op when already active). */
+export function applyLanguage(language: Language): void {
+  if (language === current) return;
+  assignTree(strings as unknown as Tree, TABLES[language] as unknown as Tree);
+  current = language;
+}
+
+export const currentLanguage = (): Language => current;

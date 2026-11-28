@@ -70,6 +70,12 @@ function v5ToV6(doc: Obj): Obj {
   return { ...doc, schema_version: 6, plan, sessions };
 }
 
+/** Schema 7 adds the display language per profile (default English). */
+function v6ToV7(doc: Obj): Obj {
+  const settings = isObject(doc.settings) ? doc.settings : {};
+  return { ...doc, schema_version: 7, settings: { ...settings, language: 'en' } };
+}
+
 /** Returns the document in the current schema; unknown input is returned unchanged for validation to reject. */
 export function migrateState(raw: unknown): unknown {
   let doc = raw;
@@ -78,5 +84,6 @@ export function migrateState(raw: unknown): unknown {
   if (isObject(doc) && doc.schema_version === 3) doc = v3ToV4(doc);
   if (isObject(doc) && doc.schema_version === 4) doc = v4ToV5(doc);
   if (isObject(doc) && doc.schema_version === 5) doc = v5ToV6(doc);
+  if (isObject(doc) && doc.schema_version === 6) doc = v6ToV7(doc);
   return doc;
 }

@@ -11,13 +11,13 @@ import {
   uncompletePastSet,
   updatePastSet,
 } from '../domain/history';
-import { exerciseUnit, formatVolume, formatWeight, fromKg, toKg } from '../domain/units';
+import { exerciseUnit, fromKg, toKg } from '../domain/units';
 import { exercisesByDay, exerciseProgress, workoutVolumes } from '../domain/progress';
 import { replaceSession, summarize } from '../domain/session';
 import { type AppState, ms, type Result, type Session } from '../domain/types';
 import { ColumnChart, DAY_COLORS, FALLBACK_COLOR, LineChart } from './charts/charts';
 import type { ConfirmRequest } from './common';
-import { formatClock, formatDate, formatDuration, formatShortDate, formatTime } from './format';
+import { formatClock, formatDate, formatDuration, formatShortDate, formatTime, volumeText, weightText } from './format';
 import { SetRows } from './SetRows';
 import { ShareSummary } from './ShareSummary';
 import type { Store } from './store';
@@ -96,7 +96,7 @@ export function HistoryScreen({ store, confirm, request }: Props) {
                 </span>
                 <span class="muted">{dateRange(session)}</span>
                 <span class="muted">
-                  {H.sets(summary.completed_sets)} · {formatVolume(summary.volume_kg, store.state.settings.weight_unit)}
+                  {H.sets(summary.completed_sets)} · {volumeText(summary.volume_kg, store.state.settings.weight_unit)}
                 </span>
               </button>
             );
@@ -123,7 +123,7 @@ function VolumeChart({ state }: { state: AppState }) {
         title={P.workoutVolume}
         columns={volumes.map((v) => ({ value: fromKg(v.volume_kg, unit), color: colorOf(v.day_id), name: v.day_name, label: formatShortDate(v.date) }))}
         legend={legend}
-        format={(v) => formatVolume(toKg(v, unit), unit)}
+        format={(v) => volumeText(toKg(v, unit), unit)}
       />
     </div>
   );
@@ -138,8 +138,8 @@ function ExerciseProgress({ state, exerciseId, onBack }: { state: AppState; exer
   const name = planned?.name ?? lastName ?? '';
   // Chart values are converted to the exercise's unit before charting, so axes match (design U4, X4).
   const unit = exerciseUnit(planned ? planned.weight_unit : lastLogged?.weight_unit, state.settings);
-  const weight = (v: number) => `${formatWeight(toKg(v, unit), unit)} ${unit}`;
-  const volume = (v: number) => formatVolume(toKg(v, unit), unit);
+  const weight = (v: number) => `${weightText(toKg(v, unit), unit)} ${unit}`;
+  const volume = (v: number) => volumeText(toKg(v, unit), unit);
 
   return (
     <section class="screen">
@@ -179,7 +179,7 @@ function ExerciseProgress({ state, exerciseId, onBack }: { state: AppState; exer
               .map((p) => (
                 <div key={p.session_id} class="set-list-row">
                   <span class="muted">{formatDate(p.date)}</span>
-                  <span>{p.sets.map((s) => `${s.reps ?? '–'} × ${s.weight_kg === null ? '–' : formatWeight(s.weight_kg, unit)}`).join(', ')} {unit}</span>
+                  <span>{p.sets.map((s) => `${s.reps ?? '–'} × ${s.weight_kg === null ? '–' : weightText(s.weight_kg, unit)}`).join(', ')} {unit}</span>
                 </div>
               ))}
           </div>
@@ -323,7 +323,7 @@ function WorkoutDetail({
           </div>
           <div>
             <span class="stat-label">{S.volume}</span>
-            <span class="stat-value">{formatVolume(summary.volume_kg, store.state.settings.weight_unit)}</span>
+            <span class="stat-value">{volumeText(summary.volume_kg, store.state.settings.weight_unit)}</span>
           </div>
         </div>
       </div>

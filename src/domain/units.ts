@@ -12,16 +12,19 @@ export const KG_PER_LB = 0.45359237;
 export const toKg = (value: number, unit: WeightUnit): number => (unit === 'kg' ? value : value * KG_PER_LB);
 export const fromKg = (kg: number, unit: WeightUnit): number => (unit === 'kg' ? kg : kg / KG_PER_LB);
 
-/** Number without unit label: kg up to 3 decimals (as before), lb up to 2; empty for null. */
-export function formatWeight(kg: number | null, unit: WeightUnit): string {
+/**
+ * Number without unit label: kg up to 3 decimals (as before), lb up to 2; empty for null.
+ * `decimal` is the separator of the display language (design L3 of add-profile-language).
+ */
+export function formatWeight(kg: number | null, unit: WeightUnit, decimal: '.' | ',' = '.'): string {
   if (kg === null) return '';
-  if (unit === 'kg') return formatWeightKg(kg);
-  return String(Math.round(fromKg(kg, 'lb') * 100) / 100);
+  const text = unit === 'kg' ? formatWeightKg(kg) : String(Math.round(fromKg(kg, 'lb') * 100) / 100);
+  return decimal === '.' ? text : text.replace('.', decimal);
 }
 
-/** "2,205 lb": whole units with thousands separators and the label. */
-export function formatVolume(kg: number, unit: WeightUnit): string {
-  return `${Math.round(fromKg(kg, unit)).toLocaleString('en-US')} ${unit}`;
+/** "2,205 lb" ("2.205 lb" in de-DE): whole units with thousands separators and the label. */
+export function formatVolume(kg: number, unit: WeightUnit, locale = 'en-US'): string {
+  return `${Math.round(fromKg(kg, unit)).toLocaleString(locale)} ${unit}`;
 }
 
 /**

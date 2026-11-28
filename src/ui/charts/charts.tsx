@@ -3,6 +3,7 @@
 // hairline grid, one axis per chart, a read-out row for touch/hover instead of floating tooltips.
 import type { ComponentChildren, RefObject } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
+import { locale } from '../format';
 import { formatTick, linear, niceTicks } from './scale';
 
 const SURFACE = '#1b1d21';
@@ -55,7 +56,7 @@ function YAxis({ ticks, y, width }: { ticks: number[]; y: (v: number) => number;
         <g key={t}>
           <line x1={PAD.left} x2={width - PAD.right} y1={y(t)} y2={y(t)} stroke={GRID} stroke-width={1} />
           <text x={PAD.left - 8} y={y(t)} dy="0.32em" text-anchor="end" class="chart-tick">
-            {formatTick(t)}
+            {formatTick(t, locale())}
           </text>
         </g>
       ))}

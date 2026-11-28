@@ -1,13 +1,20 @@
 // Notes-ready workout summary (spec: workout-export, design E1). Plain text; formatting is injected. Pure.
 import { summarize } from './session';
 import { type Session, type WeightUnit, ms } from './types';
-import { exerciseUnit, formatVolume, formatWeight } from './units';
+import { exerciseUnit } from './units';
 
+/** Language-dependent formatting, injected by the UI (design L4 of add-profile-language). */
 export interface TextFormatters {
   date: (iso: string) => string;
   time: (iso: string) => string;
   duration: (ms: number) => string;
   sets: (count: number) => string;
+  /** Weight number without unit label. */
+  weight: (kg: number, unit: WeightUnit) => string;
+  /** Volume with unit label. */
+  volume: (kg: number, unit: WeightUnit) => string;
+  /** "Skipped: a, b" line. */
+  skipped: (names: string) => string;
 }
 
 /** `unit` is the app unit (totals); each exercise's sets use its own unit (add-exercise-weight-unit). */
@@ -20,7 +27,7 @@ export function workoutSummaryText(session: Session, unit: WeightUnit, fmt: Text
       `${fmt.time(session.started_at)}–${fmt.time(end)}`,
       fmt.duration(summary.duration_ms),
       fmt.sets(summary.completed_sets),
-      formatVolume(summary.volume_kg, unit),
+      fmt.volume(summary.volume_kg, unit),
     ].join(' · '),
   ];
   const skipped: string[] = [];
@@ -33,10 +40,10 @@ export function workoutSummaryText(session: Session, unit: WeightUnit, fmt: Text
     const own = exerciseUnit(exercise.weight_unit, { weight_unit: unit });
     const sets = done.map((s) => {
       const reps = s.reps === null ? '–' : String(s.reps);
-      return s.weight_kg === null ? reps : `${reps} × ${formatWeight(s.weight_kg, own)} ${own}`;
+      return s.weight_kg === null ? reps : `${reps} × ${fmt.weight(s.weight_kg, own)} ${own}`;
     });
     lines.push('', exercise.name, sets.join(', '));
   }
-  if (skipped.length) lines.push('', `Skipped: ${skipped.join(', ')}`);
+  if (skipped.length) lines.push('', fmt.skipped(skipped.join(', ')));
   return lines.join('\n');
 }

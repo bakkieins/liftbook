@@ -1,6 +1,6 @@
 // Plan editor (spec: training-plan): days in rotation order, exercises with rest and start sets.
 import { useState } from 'preact/hooks';
-import { exerciseUnit, formatWeight, weightInput } from '../domain/units';
+import { exerciseUnit, weightInput } from '../domain/units';
 import {
   addDay,
   addExercise,
@@ -15,6 +15,7 @@ import type { PlannedExercise, TrainingDay } from '../domain/types';
 import { type ConfirmRequest, Field } from './common';
 import { DragHandle, SortableList } from './SortableList';
 import type { Store } from './store';
+import { weightText } from './format';
 import { strings } from './strings';
 
 const S = strings.plan;
@@ -227,7 +228,7 @@ function ExerciseEditor({
           <span>{S.startWeight(unit)}</span>
           <Field
             inputMode="decimal"
-            value={formatWeight(exercise.start_weight_kg, unit)}
+            value={weightText(exercise.start_weight_kg, unit)}
             onCommit={(text) => update({ start_weight_kg: weightInput(text, unit) })}
           />
         </label>

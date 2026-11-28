@@ -176,6 +176,7 @@ describe('Requirement: Unit per exercise', () => {
     state = unwrap(finishSession(state, t('18:30')));
     const text = workoutSummaryText(activeSession(state)!, state.settings.weight_unit, {
       date: () => 'D', time: () => 'T', duration: () => '30 min', sets: (n) => `${n} sets`,
+      weight: (kg, unit) => formatWeight(kg, unit), volume: (kg, unit) => formatVolume(kg, unit), skipped: (names) => `Skipped: ${names}`,
     });
     expect(text.split('\n')).toEqual(['Pull A · D', 'T–T · 30 min · 2 sets · 854 kg', '', 'Cable row', '10 × 100 lb', '', 'Bench press', '5 × 80 kg']);
   });

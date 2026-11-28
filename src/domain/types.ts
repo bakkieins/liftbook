@@ -83,7 +83,9 @@ export type ErrorCode =
   | 'session_running'
   | 'no_running_session'
   | 'confirm_required'
-  | 'invalid_backup';
+  | 'invalid_backup'
+  | 'invalid_time'
+  | 'reopen_expired';
 
 export type Result<T = AppState> = { ok: true; value: T } | { ok: false; error: ErrorCode };
 

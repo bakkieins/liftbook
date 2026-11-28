@@ -116,5 +116,7 @@ export const strings = {
     no_running_session: 'No workout is running.',
     confirm_required: 'Please confirm first.',
     invalid_backup: 'This file is not a valid Liftbook backup.',
+    invalid_time: 'The end must be after the start.',
+    reopen_expired: 'Too late to continue: the last set was more than 10 minutes ago.',
   } satisfies Record<ErrorCode, string>,
 };

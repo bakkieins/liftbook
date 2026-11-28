@@ -6,13 +6,13 @@
 
 ## 2. Domain (spec: workout-history, workout-session)
 
-- [ ] 2.1 Write failing tests for "Finished workouts listed", "No workouts yet" and "Running workout not listed", then add the list query (finished sessions, newest first, with summary values); verify tests pass
-- [ ] 2.2 Write failing tests for "Correct a weight" and "Invalid value rejected", then add `updatePastSet`, `addPastSet`, `removePastSet`, `uncompletePastSet` for finished sessions only; verify tests pass
-- [ ] 2.3 Write failing tests for "Forgotten last set", "End time moves with the estimate", "Single earlier set uses rest time" and "Exercise without any completed set", then add `estimateCompletion` and `completePastSet`; verify tests pass
-- [ ] 2.4 Write failing tests for "Correct the end time" and "End before start rejected", then add `setSessionTimes` and the `invalid_time` error; verify tests pass
-- [ ] 2.5 Write failing tests for "Delete confirmed" and "Delete cancelled", then add `deleteSession`; verify tests pass
-- [ ] 2.6 Write failing tests for "Finished by mistake" and "Too late to continue", then add `reopenSession`; verify tests pass
-- [ ] 2.7 Write failing tests for "Machine taken" (rename) and "Empty name rejected", then add `renameSessionExercise`; verify tests pass
+- [x] 2.1 Write failing tests for "Finished workouts listed", "No workouts yet" and "Running workout not listed", then add the list query (finished sessions, newest first, with summary values); verify tests pass
+- [x] 2.2 Write failing tests for "Correct a weight" and "Invalid value rejected", then add `updatePastSet`, `addPastSet`, `removePastSet`, `uncompletePastSet` for finished sessions only; verify tests pass
+- [x] 2.3 Write failing tests for "Forgotten last set", "End time moves with the estimate", "Single earlier set uses rest time" and "Exercise without any completed set", then add `estimateCompletion` and `completePastSet`; verify tests pass
+- [x] 2.4 Write failing tests for "Correct the end time" and "End before start rejected", then add `setSessionTimes` and the `invalid_time` error; verify tests pass
+- [x] 2.5 Write failing tests for "Delete confirmed" and "Delete cancelled", then add `deleteSession`; verify tests pass
+- [x] 2.6 Write failing tests for "Finished by mistake" and "Too late to continue", then add `reopenSession`; verify tests pass
+- [x] 2.7 Write failing tests for "Machine taken" (rename) and "Empty name rejected", then add `renameSessionExercise`; verify tests pass
 
 ## 3. UI
 

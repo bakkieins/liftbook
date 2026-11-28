@@ -65,7 +65,7 @@ export function currentSet(session: Session): { exercise_id: Id; set_id: Id } | 
 
 // ---- helpers ----
 
-function replaceSession(state: AppState, session: Session): AppState {
+export function replaceSession(state: AppState, session: Session): AppState {
   return { ...state, sessions: state.sessions.map((s) => (s.id === session.id ? session : s)) };
 }
 
@@ -103,7 +103,7 @@ function editActive(state: AppState, fn: SessionEdit): Result {
   return ok(replaceSession(state, result.value));
 }
 
-function editExercise(
+export function editExercise(
   session: Session,
   exerciseId: Id,
   fn: (exercise: SessionExercise) => Result<SessionExercise>,
@@ -165,27 +165,28 @@ export interface SetInput {
   reps?: string | number | null;
 }
 
+/** Apply weight/reps input to one set of an exercise (shared by live and past editing). */
+export function applySetInput(exercise: SessionExercise, setId: Id, input: SetInput): Result<SessionExercise> {
+  const index = exercise.sets.findIndex((s) => s.id === setId);
+  if (index < 0) return fail('not_found');
+  const next = { ...exercise.sets[index]! };
+  if (input.weight_kg !== undefined) {
+    const parsed = parseWeightKg(input.weight_kg);
+    if (!parsed.ok) return fail('invalid_weight');
+    next.weight_kg = parsed.value;
+  }
+  if (input.reps !== undefined) {
+    const parsed = parseWholeOrNull(input.reps);
+    if (!parsed.ok) return fail('invalid_reps');
+    next.reps = parsed.value;
+  }
+  const sets = exercise.sets.slice();
+  sets[index] = next;
+  return ok({ ...exercise, sets });
+}
+
 export function updateSet(state: AppState, exerciseId: Id, setId: Id, input: SetInput): Result {
-  return editActive(state, (session) =>
-    editExercise(session, exerciseId, (exercise) => {
-      const index = exercise.sets.findIndex((s) => s.id === setId);
-      if (index < 0) return fail('not_found');
-      const next = { ...exercise.sets[index]! };
-      if (input.weight_kg !== undefined) {
-        const parsed = parseWeightKg(input.weight_kg);
-        if (!parsed.ok) return fail('invalid_weight');
-        next.weight_kg = parsed.value;
-      }
-      if (input.reps !== undefined) {
-        const parsed = parseWholeOrNull(input.reps);
-        if (!parsed.ok) return fail('invalid_reps');
-        next.reps = parsed.value;
-      }
-      const sets = exercise.sets.slice();
-      sets[index] = next;
-      return ok({ ...exercise, sets });
-    }),
-  );
+  return editActive(state, (session) => editExercise(session, exerciseId, (exercise) => applySetInput(exercise, setId, input)));
 }
 
 export function completeSet(state: AppState, exerciseId: Id, setId: Id, now: number): Result {

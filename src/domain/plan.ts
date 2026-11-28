@@ -22,7 +22,7 @@ export function moveItem<T>(items: readonly T[], from: number, to: number): T[] 
   return copy;
 }
 
-const cleanName = (name: string): string | null => {
+export const cleanName = (name: string): string | null => {
   const trimmed = name.trim();
   return trimmed === '' ? null : trimmed;
 };

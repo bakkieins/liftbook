@@ -74,7 +74,7 @@
 - [x] 11.2 Write failing tests for "Rep range", "Single rep target", "Upper bound below lower bound rejected", "Lower bound raised above upper bound" and "Target reps cleared", then implement them in the plan logic; verify the tests pass
 - [x] 11.3 Write failing tests for "No history with a rep range" and "Target shown with values from last session", then pre-fill the lower bound and copy the target into the session; verify the tests pass
 - [x] 11.4 Show "from" and "to" fields in the plan editor and the target with the rest time on the exercise card; verify in the browser at 390 px width (done: schema 1 sample upgraded in the browser, 6–10 saved, "to" 4 rejected, card shows "6–10 reps · Rest 3:00")
-- [ ] 11.5 Update the user's private plan file with the rep ranges from the source plan; deploy and verify the new version is served; verify `npm test`, `npm run typecheck` and `openspec validate add-workout-mvp --strict` are green
+- [x] 11.5 Update the user's private plan file with the rep ranges from the source plan; deploy and verify the new version is served; verify `npm test`, `npm run typecheck` and `openspec validate add-workout-mvp --strict` are green (done 2026-11-28: private plan has all 30 ranges and parses as a backup; live bundle index-o-IU2jxD.js contains the change and is precached)
 
 ## Workflow follow-up
 

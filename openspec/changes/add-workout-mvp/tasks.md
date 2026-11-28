@@ -31,9 +31,9 @@
 
 ## 5. Backup and storage (spec: data-safety)
 
-- [ ] 5.1 Implement backup serialization and the structural validator with tests "Backup content" (round trip), "Invalid file", "Restore cancelled", "Restore confirmed"; verify tests pass
-- [ ] 5.2 Add a fictional sample backup in `data/sample/sample-backup.json` and list it in `data/manifest.json`; verify the validator accepts it in a test
-- [ ] 5.3 Implement the localStorage adapter (load, synchronous save, failure reporting, 3 MB size warning) with tests "Reload during workout" and "Storage write fails" against a fake storage; verify tests pass
+- [x] 5.1 Implement backup serialization and the structural validator with tests "Backup content" (round trip), "Invalid file", "Restore cancelled", "Restore confirmed"; verify tests pass
+- [x] 5.2 Add a fictional sample backup in `data/sample/sample-backup.json` and list it in `data/manifest.json`; verify the validator accepts it in a test
+- [x] 5.3 Implement the localStorage adapter (load, synchronous save, failure reporting, 3 MB size warning) with tests "Reload during workout" and "Storage write fails" against a fake storage; verify tests pass
 
 ## 6. User interface
 

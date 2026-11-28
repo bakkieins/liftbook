@@ -2,5 +2,23 @@
   "project": "pumpen",
   "manifest_version": 1,
   "updated_at": "2026-11-28",
-  "datasets": []
+  "datasets": [
+    {
+      "id": "workout_backup",
+      "path": "data/sample/sample-backup.json",
+      "format": "json",
+      "description": "Pumpen backup file (fictional sample). Real backups are saved by the app to the user's Files/iCloud Drive and are personal data; never commit them.",
+      "contains_personal_data": false,
+      "schema": {
+        "format": "string, always \"pumpen-backup\"",
+        "schema_version": "integer, currently 1",
+        "exported_at": "ISO 8601 timestamp",
+        "data.plan.days[]": "id, name, exercises[] (id, name, rest_s, start_sets, target_reps, start_weight_kg)",
+        "data.sessions[]": "id, day_id, day_name, started_at, ended_at, end_reason (user|auto), exercises[] (exercise_id, name, rest_s, sets[] (id, weight_kg, reps, completed_at))",
+        "data.active_session_id": "string or null",
+        "data.rest": "null or { started_at, duration_s }",
+        "data.last_backup_at": "ISO 8601 timestamp or null"
+      }
+    }
+  ]
 }

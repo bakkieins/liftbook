@@ -1,0 +1,106 @@
+// Backup export/restore and state validation (spec: data-safety). Pure functions.
+import { type AppState, fail, iso, ok, type Result } from './types';
+
+export const BACKUP_FORMAT = 'pumpen-backup';
+
+export interface Backup {
+  format: typeof BACKUP_FORMAT;
+  schema_version: 1;
+  exported_at: string;
+  data: AppState;
+}
+
+export function createBackup(state: AppState, now: number): Backup {
+  return { format: BACKUP_FORMAT, schema_version: 1, exported_at: iso(now), data: state };
+}
+
+export function serializeBackup(backup: Backup): string {
+  return `${JSON.stringify(backup, null, 2)}\n`;
+}
+
+/** File name with the device's local date, e.g. pumpen-backup-2026-11-28.json */
+export function backupFileName(now: number): string {
+  const d = new Date(now);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `pumpen-backup-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`;
+}
+
+export function markBackedUp(state: AppState, now: number): AppState {
+  return { ...state, last_backup_at: iso(now) };
+}
+
+export function parseBackup(text: string): Result<AppState> {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    return fail('invalid_backup');
+  }
+  if (!isObject(raw) || raw.format !== BACKUP_FORMAT || raw.schema_version !== 1 || !isAppState(raw.data)) {
+    return fail('invalid_backup');
+  }
+  return ok(raw.data);
+}
+
+/** Replace all data with the backup, but only when confirmed. Invalid files change nothing. */
+export function restoreBackup(state: AppState, text: string, confirmed: boolean): Result<AppState> {
+  const parsed = parseBackup(text);
+  if (!parsed.ok) return parsed;
+  return ok(confirmed ? parsed.value : state);
+}
+
+// ---- structural validation ----
+
+type Obj = Record<string, unknown>;
+const isObject = (v: unknown): v is Obj => typeof v === 'object' && v !== null && !Array.isArray(v);
+const isString = (v: unknown): v is string => typeof v === 'string';
+const isTimestamp = (v: unknown): boolean => isString(v) && !Number.isNaN(Date.parse(v));
+const isNullableTimestamp = (v: unknown): boolean => v === null || isTimestamp(v);
+const isWhole = (v: unknown): boolean => typeof v === 'number' && Number.isInteger(v) && v >= 0;
+const isNullableWhole = (v: unknown): boolean => v === null || isWhole(v);
+const isNullableWeight = (v: unknown): boolean => v === null || (typeof v === 'number' && Number.isFinite(v) && v >= 0);
+const isArrayOf = (v: unknown, check: (x: unknown) => boolean): boolean => Array.isArray(v) && v.every(check);
+
+const isPlannedExercise = (v: unknown): boolean =>
+  isObject(v) &&
+  isString(v.id) &&
+  isString(v.name) &&
+  isWhole(v.rest_s) &&
+  isWhole(v.start_sets) &&
+  isNullableWhole(v.target_reps) &&
+  isNullableWeight(v.start_weight_kg);
+
+const isDay = (v: unknown): boolean =>
+  isObject(v) && isString(v.id) && isString(v.name) && isArrayOf(v.exercises, isPlannedExercise);
+
+const isSet = (v: unknown): boolean =>
+  isObject(v) && isString(v.id) && isNullableWeight(v.weight_kg) && isNullableWhole(v.reps) && isNullableTimestamp(v.completed_at);
+
+const isSessionExercise = (v: unknown): boolean =>
+  isObject(v) && isString(v.exercise_id) && isString(v.name) && isWhole(v.rest_s) && isArrayOf(v.sets, isSet);
+
+const isSession = (v: unknown): boolean =>
+  isObject(v) &&
+  isString(v.id) &&
+  isString(v.day_id) &&
+  isString(v.day_name) &&
+  isTimestamp(v.started_at) &&
+  isNullableTimestamp(v.ended_at) &&
+  (v.end_reason === null || v.end_reason === 'user' || v.end_reason === 'auto') &&
+  isArrayOf(v.exercises, isSessionExercise);
+
+const isRest = (v: unknown): boolean =>
+  v === null || (isObject(v) && isTimestamp(v.started_at) && typeof v.duration_s === 'number' && v.duration_s >= 0);
+
+export function isAppState(v: unknown): v is AppState {
+  return (
+    isObject(v) &&
+    v.schema_version === 1 &&
+    isObject(v.plan) &&
+    isArrayOf(v.plan.days, isDay) &&
+    isArrayOf(v.sessions, isSession) &&
+    (v.active_session_id === null || isString(v.active_session_id)) &&
+    isRest(v.rest) &&
+    isNullableTimestamp(v.last_backup_at)
+  );
+}

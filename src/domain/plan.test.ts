@@ -79,7 +79,7 @@ describe('Requirement: Exercise rest time and starting sets', () => {
     const exercise = state.plan.days[0]!.exercises[0]!;
     expect(exercise.rest_s).toBe(90);
     expect(exercise.start_sets).toBe(3);
-    expect(exercise.target_reps).toBeNull();
+    expect([exercise.target_reps_min, exercise.target_reps_max]).toEqual([null, null]);
     expect(exercise.start_weight_kg).toBeNull();
   });
 
@@ -90,5 +90,41 @@ describe('Requirement: Exercise rest time and starting sets', () => {
       expectError(updateExercise(state, 'day-1', 'ex-1', { rest_s: bad }), 'invalid_rest');
     }
     expect(state.plan.days[0]!.exercises[0]!.rest_s).toBe(120);
+  });
+
+  const reps = (state: AppState) => {
+    const e = state.plan.days[0]!.exercises[0]!;
+    return [e.target_reps_min, e.target_reps_max];
+  };
+  const withRange = (min: string, max: string) => {
+    let state = unwrap(addExercise(withDays(['Push A']), 'day-1', { name: 'Overhead press' }, () => 'ex-1'));
+    state = unwrap(updateExercise(state, 'day-1', 'ex-1', { target_reps_min: min }));
+    return unwrap(updateExercise(state, 'day-1', 'ex-1', { target_reps_max: max }));
+  };
+
+  test('Scenario: Rep range', () => {
+    expect(reps(withRange('6', '10'))).toEqual([6, 10]);
+  });
+
+  test('Scenario: Single rep target', () => {
+    expect(reps(withRange('8', ''))).toEqual([8, 8]);
+    // "to" without "from" is a single target as well
+    const state = unwrap(addExercise(withDays(['Push A']), 'day-1', { name: 'Dips' }, () => 'ex-1'));
+    expect(reps(unwrap(updateExercise(state, 'day-1', 'ex-1', { target_reps_max: '12' })))).toEqual([12, 12]);
+  });
+
+  test('Scenario: Upper bound below lower bound rejected', () => {
+    const state = withRange('6', '10');
+    expectError(updateExercise(state, 'day-1', 'ex-1', { target_reps_max: '4' }), 'invalid_reps');
+    expectError(updateExercise(state, 'day-1', 'ex-1', { target_reps_max: 'x' }), 'invalid_reps');
+    expect(reps(state)).toEqual([6, 10]);
+  });
+
+  test('Scenario: Lower bound raised above upper bound', () => {
+    expect(reps(unwrap(updateExercise(withRange('6', '10'), 'day-1', 'ex-1', { target_reps_min: '12' })))).toEqual([12, 12]);
+  });
+
+  test('Scenario: Target reps cleared', () => {
+    expect(reps(unwrap(updateExercise(withRange('6', '10'), 'day-1', 'ex-1', { target_reps_min: '' })))).toEqual([null, null]);
   });
 });

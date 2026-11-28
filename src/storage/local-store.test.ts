@@ -3,6 +3,7 @@ import { addDay, addExercise } from '../domain/plan';
 import { activeSession, completeSet, runningSession, startSession } from '../domain/session';
 import { t, unwrap } from '../domain/test-helpers';
 import { emptyState } from '../domain/types';
+import sampleBackupV1 from '../../data/sample/sample-backup-v1.json?raw';
 import { CORRUPT_KEY_PREFIX, type KeyValueStorage, loadState, STATE_KEY, saveState } from './local-store';
 
 class MemoryStorage implements KeyValueStorage {
@@ -59,5 +60,20 @@ describe('Requirement: Immediate persistence', () => {
 
   test('first start is empty', () => {
     expect(loadState(new MemoryStorage()).status).toBe('empty');
+  });
+});
+
+describe('Requirement: Older data formats are upgraded', () => {
+  test('Scenario: Stored data from an earlier version', () => {
+    const storage = new MemoryStorage();
+    storage.setItem(STATE_KEY, JSON.stringify(JSON.parse(sampleBackupV1).data));
+    const loaded = loadState(storage);
+    expect(loaded.status).toBe('loaded');
+    expect(loaded.state.schema_version).toBe(2);
+    expect(loaded.state.sessions).toHaveLength(1);
+    expect(loaded.state.sessions[0]!.exercises[0]!.sets).toHaveLength(4);
+    const bench = loaded.state.plan.days[0]!.exercises[0]!;
+    expect(bench.name).toBe('Bench press');
+    expect([bench.target_reps_min, bench.target_reps_max]).toEqual([8, 8]);
   });
 });

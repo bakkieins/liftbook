@@ -74,6 +74,10 @@ h2 { font-size: 18px; }
 
 .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .grid-4 label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.rep-range { display: flex; align-items: center; gap: 4px; }
+.grid-4 .field { color: var(--text); font-size: 16px; }
+.rep-range .field { text-align: center; }
+.range-dash { color: var(--muted); font-size: 16px; }
 .exercise-list { display: flex; flex-direction: column; gap: 10px; }
 .exercise-editor { border-top: 1px solid var(--border); padding-top: 10px; display: flex; flex-direction: column; gap: 8px; }
 .day-list { display: flex; flex-direction: column; gap: 10px; }
@@ -87,7 +91,8 @@ h2 { font-size: 18px; }
 .day-title { flex: 1; }
 .clock { font-variant-numeric: tabular-nums; font-size: 22px; font-weight: 700; }
 .session-list { display: flex; flex-direction: column; gap: 12px; }
-.exercise-name { flex: 1; font-size: 18px; }
+.exercise-title { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 4px 0; }
+.exercise-name { font-size: 18px; }
 .rest-label { color: var(--muted); font-size: 13px; white-space: nowrap; }
 .sets { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
 .set-row { display: grid; grid-template-columns: 22px 1fr auto auto 64px var(--tap) 34px; align-items: center; gap: 6px; }

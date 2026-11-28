@@ -22,14 +22,21 @@ import { type AppState, emptyState, iso, type Session } from './types';
 
 const SPLIT = ['Push A', 'Pull A', 'Legs A', 'Push B', 'Pull B', 'Legs B'];
 
-function plan(days: Record<string, Array<{ name: string; rest_s?: number; start_sets?: number }>>): AppState {
+type PlanInput = { name: string; rest_s?: number; start_sets?: number; target_reps_min?: string; target_reps_max?: string; start_weight_kg?: number };
+
+function plan(days: Record<string, PlanInput[]>): AppState {
   const dayId = sequentialIds('day');
   const exId = sequentialIds('ex');
   let state = emptyState();
   for (const [name, exercises] of Object.entries(days)) {
     state = unwrap(addDay(state, name, dayId));
     const id = state.plan.days[state.plan.days.length - 1]!.id;
-    for (const e of exercises) state = unwrap(addExercise(state, id, e, exId));
+    for (const { target_reps_min, target_reps_max, ...e } of exercises) {
+      state = unwrap(addExercise(state, id, e, exId));
+      const exerciseId = state.plan.days.at(-1)!.exercises.at(-1)!.id;
+      if (target_reps_min !== undefined) state = unwrap(updateExercise(state, id, exerciseId, { target_reps_min }));
+      if (target_reps_max !== undefined) state = unwrap(updateExercise(state, id, exerciseId, { target_reps_max }));
+    }
   }
   return state;
 }
@@ -124,6 +131,25 @@ describe('Requirement: Pre-filled sets from the last session', () => {
     const sets = exercise(state, 'Dips').sets;
     expect(sets).toHaveLength(4);
     expect(sets.every((s) => s.weight_kg === null && s.reps === null && s.completed_at === null)).toBe(true);
+  });
+
+  test('Scenario: No history with a rep range', () => {
+    let state = plan({
+      'Push A': [{ name: 'Overhead press', start_sets: 3, target_reps_min: '6', target_reps_max: '10', start_weight_kg: 40 }],
+    });
+    state = unwrap(startSession(state, dayIdByName(state, 'Push A'), t('10:00')));
+    const ex = exercise(state, 'Overhead press');
+    expect(ex.sets.map((s) => [s.weight_kg, s.reps])).toEqual([[40, 6], [40, 6], [40, 6]]);
+    expect([ex.target_reps_min, ex.target_reps_max]).toEqual([6, 10]);
+  });
+
+  test('Scenario: Target shown with values from last session', () => {
+    let state = plan({ 'Push A': [{ name: 'Bench press', target_reps_min: '6', target_reps_max: '10' }] });
+    state = logSession(state, 'Push A', { 'Bench press': [[80, 9]] }, t('10:00'), t('11:00'));
+    state = unwrap(startSession(state, dayIdByName(state, 'Push A'), t('12:00')));
+    const ex = exercise(state, 'Bench press');
+    expect(ex.sets.map((s) => [s.weight_kg, s.reps])).toEqual([[80, 9]]);
+    expect([ex.target_reps_min, ex.target_reps_max]).toEqual([6, 10]);
   });
 
   test('Scenario: Last session of another day is ignored', () => {

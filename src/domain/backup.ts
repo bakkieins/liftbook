@@ -1,17 +1,18 @@
 // Backup export/restore and state validation (spec: data-safety). Pure functions.
-import { type AppState, fail, iso, ok, type Result } from './types';
+import { migrateState } from './migrate';
+import { type AppState, fail, iso, ok, type Result, SCHEMA_VERSION } from './types';
 
 export const BACKUP_FORMAT = 'liftbook-backup';
 
 export interface Backup {
   format: typeof BACKUP_FORMAT;
-  schema_version: 1;
+  schema_version: typeof SCHEMA_VERSION;
   exported_at: string;
   data: AppState;
 }
 
 export function createBackup(state: AppState, now: number): Backup {
-  return { format: BACKUP_FORMAT, schema_version: 1, exported_at: iso(now), data: state };
+  return { format: BACKUP_FORMAT, schema_version: SCHEMA_VERSION, exported_at: iso(now), data: state };
 }
 
 export function serializeBackup(backup: Backup): string {
@@ -36,10 +37,11 @@ export function parseBackup(text: string): Result<AppState> {
   } catch {
     return fail('invalid_backup');
   }
-  if (!isObject(raw) || raw.format !== BACKUP_FORMAT || raw.schema_version !== 1 || !isAppState(raw.data)) {
-    return fail('invalid_backup');
-  }
-  return ok(raw.data);
+  if (!isObject(raw) || raw.format !== BACKUP_FORMAT) return fail('invalid_backup');
+  if (raw.schema_version !== 1 && raw.schema_version !== SCHEMA_VERSION) return fail('invalid_backup');
+  const data = migrateState(raw.data);
+  if (!isAppState(data)) return fail('invalid_backup');
+  return ok(data);
 }
 
 /** Replace all data with the backup, but only when confirmed. Invalid files change nothing. */
@@ -61,13 +63,16 @@ const isNullableWhole = (v: unknown): boolean => v === null || isWhole(v);
 const isNullableWeight = (v: unknown): boolean => v === null || (typeof v === 'number' && Number.isFinite(v) && v >= 0);
 const isArrayOf = (v: unknown, check: (x: unknown) => boolean): boolean => Array.isArray(v) && v.every(check);
 
+const isRepTarget = (min: unknown, max: unknown): boolean =>
+  (min === null && max === null) || (isWhole(min) && isWhole(max) && (min as number) <= (max as number));
+
 const isPlannedExercise = (v: unknown): boolean =>
   isObject(v) &&
   isString(v.id) &&
   isString(v.name) &&
   isWhole(v.rest_s) &&
   isWhole(v.start_sets) &&
-  isNullableWhole(v.target_reps) &&
+  isRepTarget(v.target_reps_min, v.target_reps_max) &&
   isNullableWeight(v.start_weight_kg);
 
 const isDay = (v: unknown): boolean =>
@@ -77,7 +82,12 @@ const isSet = (v: unknown): boolean =>
   isObject(v) && isString(v.id) && isNullableWeight(v.weight_kg) && isNullableWhole(v.reps) && isNullableTimestamp(v.completed_at);
 
 const isSessionExercise = (v: unknown): boolean =>
-  isObject(v) && isString(v.exercise_id) && isString(v.name) && isWhole(v.rest_s) && isArrayOf(v.sets, isSet);
+  isObject(v) &&
+  isString(v.exercise_id) &&
+  isString(v.name) &&
+  isWhole(v.rest_s) &&
+  isRepTarget(v.target_reps_min, v.target_reps_max) &&
+  isArrayOf(v.sets, isSet);
 
 const isSession = (v: unknown): boolean =>
   isObject(v) &&
@@ -95,7 +105,7 @@ const isRest = (v: unknown): boolean =>
 export function isAppState(v: unknown): v is AppState {
   return (
     isObject(v) &&
-    v.schema_version === 1 &&
+    v.schema_version === SCHEMA_VERSION &&
     isObject(v.plan) &&
     isArrayOf(v.plan.days, isDay) &&
     isArrayOf(v.sessions, isSession) &&

@@ -70,7 +70,10 @@ export interface ExerciseInput {
   name?: string;
   rest_s?: string | number;
   start_sets?: string | number;
-  target_reps?: string | number | null;
+  /** Empty clears the target; above "to" it becomes a single target. */
+  target_reps_min?: string | number | null;
+  /** Empty means a single target (= "from"); below "from" is rejected. */
+  target_reps_max?: string | number | null;
   start_weight_kg?: string | number | null;
 }
 
@@ -91,10 +94,28 @@ function applyExerciseInput(base: PlannedExercise, input: ExerciseInput): Result
     if (!parsed.ok || parsed.value === null || parsed.value > 50) return fail('invalid_sets');
     next.start_sets = parsed.value;
   }
-  if (input.target_reps !== undefined) {
-    const parsed = parseWholeOrNull(input.target_reps);
+  if (input.target_reps_min !== undefined) {
+    const parsed = parseWholeOrNull(input.target_reps_min);
     if (!parsed.ok) return fail('invalid_reps');
-    next.target_reps = parsed.value;
+    const min = parsed.value;
+    const max = min === null ? null : Math.max(min, next.target_reps_max ?? min);
+    next.target_reps_min = min;
+    next.target_reps_max = max;
+  }
+  if (input.target_reps_max !== undefined) {
+    const parsed = parseWholeOrNull(input.target_reps_max);
+    if (!parsed.ok) return fail('invalid_reps');
+    const max = parsed.value;
+    if (max === null) {
+      next.target_reps_max = next.target_reps_min;
+    } else if (next.target_reps_min === null) {
+      next.target_reps_min = max;
+      next.target_reps_max = max;
+    } else if (max < next.target_reps_min) {
+      return fail('invalid_reps');
+    } else {
+      next.target_reps_max = max;
+    }
   }
   if (input.start_weight_kg !== undefined) {
     const parsed = parseWeightKg(input.start_weight_kg);
@@ -110,7 +131,8 @@ export function addExercise(state: AppState, dayId: Id, input: ExerciseInput, ne
     name: '',
     rest_s: DEFAULT_REST_S,
     start_sets: DEFAULT_START_SETS,
-    target_reps: null,
+    target_reps_min: null,
+    target_reps_max: null,
     start_weight_kg: null,
   };
   const built = applyExerciseInput(base, { ...input, name: input.name ?? '' });

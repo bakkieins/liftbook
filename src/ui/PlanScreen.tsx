@@ -200,11 +200,27 @@ function ExerciseEditor({
         </label>
         <label>
           <span>{S.targetReps}</span>
-          <Field
-            inputMode="numeric"
-            value={exercise.target_reps === null ? '' : String(exercise.target_reps)}
-            onCommit={(target_reps) => update({ target_reps })}
-          />
+          <span class="rep-range">
+            <Field
+              inputMode="numeric"
+              placeholder={S.repsFrom}
+              ariaLabel={`${S.targetReps} ${S.repsFrom}`}
+              value={exercise.target_reps_min === null ? '' : String(exercise.target_reps_min)}
+              onCommit={(target_reps_min) => update({ target_reps_min })}
+            />
+            <span class="range-dash">–</span>
+            <Field
+              inputMode="numeric"
+              placeholder={S.repsTo}
+              ariaLabel={`${S.targetReps} ${S.repsTo}`}
+              value={
+                exercise.target_reps_max === null || exercise.target_reps_max === exercise.target_reps_min
+                  ? ''
+                  : String(exercise.target_reps_max)
+              }
+              onCommit={(target_reps_max) => update({ target_reps_max })}
+            />
+          </span>
         </label>
         <label>
           <span>{S.startWeight}</span>

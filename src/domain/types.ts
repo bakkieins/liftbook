@@ -1,4 +1,4 @@
-// App state document (schema_version 1). See openspec design D4.
+// App state document (schema_version 2). See openspec design D4.
 // Timestamps are ISO 8601 strings; durations carry their unit in the key.
 
 export type Id = string;
@@ -8,7 +8,9 @@ export interface PlannedExercise {
   name: string;
   rest_s: number;
   start_sets: number;
-  target_reps: number | null;
+  /** Both null, or both set with min <= max; a single target has min = max. */
+  target_reps_min: number | null;
+  target_reps_max: number | null;
   start_weight_kg: number | null;
 }
 
@@ -33,6 +35,9 @@ export interface SessionExercise {
   exercise_id: Id;
   name: string;
   rest_s: number;
+  /** Target reps from the plan at session start (null for sessions from schema 1). */
+  target_reps_min: number | null;
+  target_reps_max: number | null;
   sets: SetEntry[];
 }
 
@@ -53,8 +58,10 @@ export interface RestState {
   duration_s: number;
 }
 
+export const SCHEMA_VERSION = 2;
+
 export interface AppState {
-  schema_version: 1;
+  schema_version: typeof SCHEMA_VERSION;
   plan: Plan;
   sessions: Session[];
   /** Session shown on the workout screen: running, or just ended (summary). */
@@ -90,7 +97,7 @@ export const AUTO_END_AFTER_MS = 10 * 60 * 1000;
 
 export function emptyState(): AppState {
   return {
-    schema_version: 1,
+    schema_version: SCHEMA_VERSION,
     plan: { days: [] },
     sessions: [],
     active_session_id: null,

@@ -1,5 +1,6 @@
 // Persists the app state document synchronously (design D3). Never silently drops data.
 import { isAppState } from '../domain/backup';
+import { migrateState } from '../domain/migrate';
 import { type AppState, emptyState } from '../domain/types';
 
 export interface KeyValueStorage {
@@ -7,6 +8,7 @@ export interface KeyValueStorage {
   setItem(key: string, value: string): void;
 }
 
+/** Key name is fixed; the schema version lives inside the document. */
 export const STATE_KEY = 'liftbook_state_v1';
 export const CORRUPT_KEY_PREFIX = 'liftbook_state_corrupt_';
 export const SIZE_WARNING_BYTES = 3 * 1024 * 1024;
@@ -21,7 +23,7 @@ export function loadState(storage: KeyValueStorage, now: number = Date.now()): L
   const raw = storage.getItem(STATE_KEY);
   if (raw === null) return { status: 'empty', state: emptyState() };
   try {
-    const parsed: unknown = JSON.parse(raw);
+    const parsed = migrateState(JSON.parse(raw));
     if (isAppState(parsed)) return { status: 'loaded', state: parsed };
   } catch {
     // fall through to preserve the raw value

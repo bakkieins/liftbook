@@ -69,10 +69,17 @@ function buildExercises(state: AppState, day: TrainingDay, newId: NewId): Sessio
       : Array.from({ length: planned.start_sets }, () => ({
           id: newId(),
           weight_kg: planned.start_weight_kg,
-          reps: planned.target_reps,
+          reps: planned.target_reps_min,
           completed_at: null,
         }));
-    return { exercise_id: planned.id, name: planned.name, rest_s: planned.rest_s, sets };
+    return {
+      exercise_id: planned.id,
+      name: planned.name,
+      rest_s: planned.rest_s,
+      target_reps_min: planned.target_reps_min,
+      target_reps_max: planned.target_reps_max,
+      sets,
+    };
   });
 }
 

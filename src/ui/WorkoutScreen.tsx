@@ -168,10 +168,15 @@ function ExerciseCard({ exercise, store }: { exercise: SessionExercise; store: S
     <div class="card exercise-card">
       <div class="card-header">
         <DragHandle label={W.dragHandle} handle="session-handle" />
-        <h2 class="exercise-name">{exercise.name}</h2>
-        <span class="rest-label">
-          {W.rest} {formatClock(exercise.rest_s)}
-        </span>
+        <div class="exercise-title">
+          <h2 class="exercise-name">{exercise.name}</h2>
+          <span class="rest-label">
+            {exercise.target_reps_min !== null && exercise.target_reps_max !== null
+              ? `${W.target(exercise.target_reps_min, exercise.target_reps_max)} · `
+              : ''}
+            {W.rest} {formatClock(exercise.rest_s)}
+          </span>
+        </div>
       </div>
       <div class="sets">
         {exercise.sets.map((set, index) => {

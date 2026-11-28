@@ -23,5 +23,5 @@
 ## 4. Verification
 
 - [x] 4.1 Run `npm test`, `npm run typecheck` and `openspec validate add-workout-history --strict`; verify all green
-- [ ] 4.2 After the user's go: deploy and verify the new version is served; on the iPhone the user corrects the 43:02 workout via History, undoes a finish once, renames an exercise for today, and confirms the History tab is usable one-handed
+- [ ] 4.2 After the user's go: deploy and verify the new version is served; on the iPhone the user corrects the 43:02 workout via History, undoes a finish once, renames an exercise for today, and confirms the History tab is usable one-handed (deployed 2026-11-28: live bundle index-bjirM6Ao.js contains the change and is precached; iPhone part pending)
 - [ ] 4.3 iPhone checklist carried over from `add-workout-mvp` 9.1, each item with its outcome: "Add to home screen", "Gym without reception", "Long rest", "Re-acquire after returning", "Rest over" (sound with silent switch off/on, with YouTube Music playing; does music resume?), "Opened in a browser tab", "Backup when finishing a workout", "Installed but persistence denied", hold-to-drag on touch, "Update available mid-workout"; record the audio outcome in the archived design D7 notes or a follow-up change

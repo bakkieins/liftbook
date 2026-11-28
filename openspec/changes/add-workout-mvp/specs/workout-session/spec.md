@@ -44,7 +44,7 @@ The user SHALL be able to start any training day instead of the suggested one. W
 - **THEN** the session and its completed set remain unchanged
 
 ### Requirement: Pre-filled sets from the last session
-Starting a session SHALL create the day's exercises in plan order. For each exercise that appears in the most recent ended session of the same day, the system SHALL copy that session's sets (count, weight, reps) as not yet completed. Otherwise it SHALL create the exercise's starting number of sets with its target reps and starting weight, or empty values.
+Starting a session SHALL create the day's exercises in plan order. For each exercise that appears in the most recent ended session of the same day, the system SHALL copy that session's sets (count, weight, reps) as not yet completed. Otherwise it SHALL create the exercise's starting number of sets with the lower bound of its target reps and its starting weight, or empty values. During the session each exercise SHALL show its target reps as they were in the plan when the session started.
 
 #### Scenario: Values from last session
 - **GIVEN** the last "Push A" session logged "Bench press" as 80 kg x 8, 80 kg x 8, 77.5 kg x 7
@@ -55,6 +55,16 @@ Starting a session SHALL create the day's exercises in plan order. For each exer
 - **GIVEN** "Dips" has never been logged and has 4 starting sets and no target values
 - **WHEN** the user starts its day
 - **THEN** "Dips" shows four uncompleted sets with empty weight and reps
+
+#### Scenario: No history with a rep range
+- **GIVEN** "Overhead press" has never been logged and has 3 starting sets, the target reps 6 to 10 and a starting weight of 40 kg
+- **WHEN** the user starts its day
+- **THEN** "Overhead press" shows three uncompleted sets with 40 x 6 and the target "6–10 reps"
+
+#### Scenario: Target shown with values from last session
+- **GIVEN** "Bench press" has the target reps 6 to 10 and was logged last session as 80 kg x 9
+- **WHEN** the user starts its day
+- **THEN** "Bench press" shows 80 x 9 and the target "6–10 reps"
 
 #### Scenario: Last session of another day is ignored
 - **GIVEN** "Bench press" was logged in "Push B" more recently than in "Push A"

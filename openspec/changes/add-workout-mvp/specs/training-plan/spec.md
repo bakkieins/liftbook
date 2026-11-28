@@ -37,7 +37,7 @@ The system SHALL let the user add, rename, delete and reorder exercises within a
 - **THEN** the system does not save it and indicates that a name is required
 
 ### Requirement: Exercise rest time and starting sets
-Each exercise SHALL have a rest time in seconds and a starting number of sets used when the exercise has no history. Defaults are 90 seconds and 3 sets. Target reps and a starting weight are optional.
+Each exercise SHALL have a rest time in seconds and a starting number of sets used when the exercise has no history. Defaults are 90 seconds and 3 sets. A starting weight is optional. Target reps are optional and SHALL be either a single number or a range from a lower to an upper bound, entered as "from" and "to".
 
 #### Scenario: Individual rest times
 - **WHEN** the user sets "Bench press" to 180 seconds rest and "Incline dumbbell press" to 90 seconds
@@ -50,6 +50,29 @@ Each exercise SHALL have a rest time in seconds and a starting number of sets us
 #### Scenario: Invalid rest time rejected
 - **WHEN** the user enters a rest time that is negative or not a whole number of seconds
 - **THEN** the system keeps the previous value and indicates the input is invalid
+
+#### Scenario: Rep range
+- **WHEN** the user enters 6 as "from" and 10 as "to" for "Overhead press"
+- **THEN** "Overhead press" has the target reps 6 to 10
+
+#### Scenario: Single rep target
+- **WHEN** the user enters 8 as "from" and leaves "to" empty
+- **THEN** the exercise has the single target of 8 reps
+
+#### Scenario: Upper bound below lower bound rejected
+- **GIVEN** an exercise with the target reps 6 to 10
+- **WHEN** the user enters 4 as "to"
+- **THEN** the system keeps 6 to 10 and indicates the input is invalid
+
+#### Scenario: Lower bound raised above upper bound
+- **GIVEN** an exercise with the target reps 6 to 10
+- **WHEN** the user enters 12 as "from"
+- **THEN** the exercise has the single target of 12 reps
+
+#### Scenario: Target reps cleared
+- **GIVEN** an exercise with the target reps 6 to 10
+- **WHEN** the user clears "from"
+- **THEN** the exercise has no target reps
 
 ### Requirement: Stable exercise identity
 Renaming an exercise SHALL keep its identity, so that its history and pre-filled values stay linked. Past sessions SHALL keep showing the name the exercise had at the time.

@@ -64,3 +64,15 @@ The system SHALL let the user restore a backup file, replacing all current data 
 #### Scenario: Restore cancelled
 - **WHEN** the user selects a valid backup file and does not confirm
 - **THEN** all data stays unchanged
+
+### Requirement: Older data formats are upgraded
+Data stored on the device and backup files written by an earlier version of the app SHALL be upgraded to the current format when the app starts or the backup is restored, without losing plan or session data.
+
+#### Scenario: Stored data from an earlier version
+- **GIVEN** the device holds a plan and sessions stored by an earlier version, where "Bench press" has a single target of 8 reps
+- **WHEN** the new version of the app starts
+- **THEN** the plan and all sessions are shown unchanged and "Bench press" has the single target of 8 reps
+
+#### Scenario: Backup from an earlier version
+- **WHEN** the user restores a backup file written by an earlier version and confirms
+- **THEN** all data is replaced by the backup's plan and sessions in the current format

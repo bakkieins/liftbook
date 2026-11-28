@@ -1,4 +1,5 @@
 // Drag-and-drop list (design D6). SortableJS moves the DOM; we revert it and let Preact re-render.
+// On touch, a drag needs a short hold on the handle, so a scroll swipe never reorders.
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
 import Sortable from 'sortablejs';
@@ -23,6 +24,9 @@ export function SortableList({ onMove, children, class: className, handle = 'dra
       animation: 150,
       forceFallback: true,
       fallbackTolerance: 3,
+      delay: 300,
+      delayOnTouchOnly: true,
+      touchStartThreshold: 5,
       ghostClass: 'drag-ghost',
       chosenClass: 'drag-chosen',
       onEnd(event) {

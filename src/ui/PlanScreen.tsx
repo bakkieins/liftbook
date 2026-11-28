@@ -98,11 +98,11 @@ function DayCard({
   return (
     <div class="card">
       <div class="card-header">
-        <DragHandle label={strings.workout.dragHandle} handle="day-handle" />
         <button class="card-title" onClick={onToggle}>
           <span>{day.name}</span>
           <span class="muted">{S.exercises(day.exercises.length)}</span>
         </button>
+        <DragHandle label={strings.workout.dragHandle} handle="day-handle" />
       </div>
 
       {open && (
@@ -172,7 +172,6 @@ function ExerciseEditor({
   return (
     <div class="exercise-editor">
       <div class="row">
-        <DragHandle label={strings.workout.dragHandle} handle="exercise-handle" />
         <Field class="grow" value={exercise.name} ariaLabel={S.exerciseNamePlaceholder} onCommit={(name) => update({ name })} />
         <button
           class="icon-btn"
@@ -188,6 +187,7 @@ function ExerciseEditor({
         >
           ✕
         </button>
+        <DragHandle label={strings.workout.dragHandle} handle="exercise-handle" />
       </div>
       <div class="grid-4">
         <label>

@@ -167,7 +167,6 @@ function ExerciseCard({ exercise, store }: { exercise: SessionExercise; store: S
   return (
     <div class="card exercise-card">
       <div class="card-header">
-        <DragHandle label={W.dragHandle} handle="session-handle" />
         <div class="exercise-title">
           <h2 class="exercise-name">{exercise.name}</h2>
           <span class="rest-label">
@@ -177,6 +176,7 @@ function ExerciseCard({ exercise, store }: { exercise: SessionExercise; store: S
             {W.rest} {formatClock(exercise.rest_s)}
           </span>
         </div>
+        <DragHandle label={W.dragHandle} handle="session-handle" />
       </div>
       <div class="sets">
         {exercise.sets.map((set, index) => {

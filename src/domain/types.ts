@@ -1,4 +1,4 @@
-// App state document (schema_version 4). See openspec design D4.
+// App state document (schema_version 5). See openspec design D4.
 // Timestamps are ISO 8601 strings; durations carry their unit in the key.
 
 export type Id = string;
@@ -65,11 +65,13 @@ export type WeightUnit = 'kg' | 'lb';
 /** User preferences (design U2); moves into each profile's document with profiles. */
 export interface Settings {
   weight_unit: WeightUnit;
+  /** Remind to start/stop strength training in Google Health (spec: health-handoff). */
+  health_reminder: boolean;
 }
 
-export const DEFAULT_SETTINGS: Settings = { weight_unit: 'kg' };
+export const DEFAULT_SETTINGS: Settings = { weight_unit: 'kg', health_reminder: false };
 
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
 
 export interface AppState {
   schema_version: typeof SCHEMA_VERSION;

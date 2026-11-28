@@ -1,6 +1,6 @@
 # Roadmap: liftbook
 
-Last updated: 2026-11-28 (after first gym session)
+Last updated: 2026-11-28 (roadmap items 4-9 implemented, awaiting iPhone checks)
 
 Each milestone is one OpenSpec change (`openspec/changes/<name>`). It is done when the change is archived and its specs are in `openspec/specs/`.
 
@@ -17,7 +17,7 @@ Each milestone is one OpenSpec change (`openspec/changes/<name>`). It is done wh
 | 6 | `add-user-profiles` | profiles | Profiles with separate data and accent color; switch on the start screen; add/rename/delete on the Data screen (feedback 17) | doing |
 | 7 | `add-notes-export` | workout-export | "Share summary" on the summary and in History opens the share sheet with Notes-ready text; copy fallback works | doing |
 | 8 | `add-exercise-swap` | exercise-swap | Swap an exercise in two taps during a workout (today only or also in plan); completed sets stay; targets and last weights carried over | doing |
-| 9 | `add-google-health-handoff` | health-handoff | Starting a session reminds to start strength training in Google Health (link/deep link if available) | todo |
+| 9 | `add-google-health-handoff` | health-handoff | Optional per-profile reminder to start (workout) and stop (summary) strength training in Google Health; no deep link (none documented) | doing |
 
 Status values: `todo`, `proposed`, `doing`, `done`, `dropped`.
 

@@ -128,12 +128,20 @@ export const strings = {
     settingsTitle: 'Settings',
     weightUnit: 'Weight unit',
     unitNames: { kg: 'Kilograms (kg)', lb: 'Pounds (lb)' },
+    healthReminder: 'Google Health reminder',
+    healthReminderHint: 'Remind me to start and stop "Strength training" in the Google Health app.',
     storageTitle: 'Storage',
     storageUsed: (kb: number) => `About ${kb} KB used on this device`,
     installed: 'Running from the home screen',
     notInstalled: 'Running in a browser tab',
     persisted: 'Persistent storage granted',
     notPersisted: 'Saved on this device. Keep backups in case the device runs out of storage.',
+  },
+
+  health: {
+    start: 'Start "Strength training" in the Google Health app now.',
+    stop: 'Stop "Strength training" in the Google Health app.',
+    dismiss: 'Dismiss',
   },
 
   swap: {

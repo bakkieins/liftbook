@@ -52,11 +52,18 @@ function v3ToV4(doc: Obj): Obj {
   return { ...doc, schema_version: 4, settings: { weight_unit: 'kg' } };
 }
 
+/** Schema 5 adds the Google Health reminder setting (default off). */
+function v4ToV5(doc: Obj): Obj {
+  const settings = isObject(doc.settings) ? doc.settings : {};
+  return { ...doc, schema_version: 5, settings: { ...settings, health_reminder: false } };
+}
+
 /** Returns the document in the current schema; unknown input is returned unchanged for validation to reject. */
 export function migrateState(raw: unknown): unknown {
   let doc = raw;
   if (isObject(doc) && doc.schema_version === 1) doc = v1ToV2(doc);
   if (isObject(doc) && doc.schema_version === 2) doc = v2ToV3(doc);
   if (isObject(doc) && doc.schema_version === 3) doc = v3ToV4(doc);
+  if (isObject(doc) && doc.schema_version === 4) doc = v4ToV5(doc);
   return doc;
 }

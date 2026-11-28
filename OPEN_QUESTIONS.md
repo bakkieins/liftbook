@@ -6,7 +6,7 @@ Questions Claude asked that are still unanswered. Resurfaced automatically at se
 - [ ] 2026-11-23 · Does the Fitbit Air auto-detect strength workouts (risk of duplicate entries with a manually started session)? · test once in the gym; affects `add-google-health-handoff`
 - [ ] 2026-11-23 · Does Google Health allow writing exercise sessions for personal use without the restricted-scope review? · decides whether a Google Health API integration is feasible later
 - [ ] 2026-11-28 · Spike 0: does `shortcuts://run-shortcut?name=...` started from the home-screen web app run a native Clock timer, and does it return to the app? · decides the locked-phone rest alarm
-- [ ] 2026-11-28 · Spike 0: does the Google Health iOS app offer Shortcuts actions to start/stop an exercise? · decides Google Health start/stop
+- [ ] 2026-11-28 · Spike 0: does the Google Health iOS app offer Shortcuts actions to start/stop an exercise? · decides Google Health start/stop; 2026-11-28 web search found no documented URL scheme or Shortcuts action, so `add-google-health-handoff` ships a text-only reminder
 - [ ] 2026-11-28 · Rename the app ("Simple Lift" / "Simplift")? · researched 2026-11-28: "Liftbook" collides with an identical iPhone app (LiftBook - Workout Log, liftbook.app); "Simple Lift" collides with simpleLift: Workout Tracker (App Store) and SimpleLifts (web) plus a pending US mark; "Simplift" had no app/mark found (simplift.com parked; reads like "simplify"); EU/DE registers unchecked. Options: display name only vs. full rename (URL change, backup/restore)
 
 ## Answered

@@ -2,6 +2,7 @@
 import { useState } from 'preact/hooks';
 import { parseBackup } from '../domain/backup';
 import { dismissSession } from '../domain/session';
+import { setHealthReminder } from '../domain/health';
 import { WEIGHT_UNITS, setWeightUnit } from '../domain/units';
 import type { StorageStatus } from '../platform/environment';
 import { readTextFile } from '../platform/files';
@@ -92,6 +93,18 @@ export function DataScreen({
             </button>
           ))}
         </div>
+        <label class="toggle-row">
+          <span class="grow">
+            <strong>{D.healthReminder}</strong>
+            <span class="muted">{D.healthReminderHint}</span>
+          </span>
+          <input
+            type="checkbox"
+            class="toggle"
+            checked={state.settings.health_reminder}
+            onChange={(e) => run((s) => setHealthReminder(s, (e.target as HTMLInputElement).checked))}
+          />
+        </label>
       </div>
 
       <ProfilesCard profiles={profiles} running={running} confirm={confirm} />

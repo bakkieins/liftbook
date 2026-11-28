@@ -31,6 +31,7 @@ import { formatClock, formatDate, formatDuration, formatTime } from './format';
 import { SetRows } from './SetRows';
 import { ShareSummary } from './ShareSummary';
 import { SwapSheet } from './SwapSheet';
+import { startReminderVisible, stopReminderVisible } from '../domain/health';
 import { DragHandle, SortableList } from './SortableList';
 import { type Store, useNow } from './store';
 import { strings } from './strings';
@@ -148,6 +149,7 @@ function SessionView({ store, session, confirm }: { store: Store; session: Sessi
   const now = useNow(running || state.rest !== null);
   const current = running ? currentSet(session) : null;
   const headerRef = useRef<HTMLElement>(null);
+  const [reminderDismissed, setReminderDismissed] = useState(false);
 
   // Opening the app or returning to it: bring the current exercise just below the sticky header.
   useEffect(() => {
@@ -221,6 +223,14 @@ function SessionView({ store, session, confirm }: { store: Store; session: Sessi
       </header>
 
       {!running && <Summary store={store} session={session} />}
+      {startReminderVisible(state, session) && !reminderDismissed && (
+        <div class="notice health-notice" role="status">
+          <span class="grow">{strings.health.start}</span>
+          <button class="btn" onClick={() => setReminderDismissed(true)}>
+            {strings.health.dismiss}
+          </button>
+        </div>
+      )}
       {session.end_reason === 'auto' && <p class="notice">{W.autoEnded}</p>}
       {session.exercises.length === 0 && <p class="muted">{W.noExercises}</p>}
 
@@ -383,6 +393,7 @@ function Summary({ store, session }: { store: Store; session: Session }) {
   return (
     <div class="card summary">
       <h2>{S.title}</h2>
+      {stopReminderVisible(state, session) && <p class="notice">{strings.health.stop}</p>}
       <p class="muted">
         {formatDate(session.started_at)} · {formatTime(session.started_at)}–{session.ended_at ? formatTime(session.ended_at) : ''}
       </p>

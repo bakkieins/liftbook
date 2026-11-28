@@ -1,3 +1,4 @@
+import { SCHEMA_VERSION } from '../domain/types';
 import { describe, expect, test } from 'vitest';
 import { addDay, addExercise } from '../domain/plan';
 import { activeSession, completeSet, runningSession, startSession } from '../domain/session';
@@ -58,7 +59,7 @@ describe('Requirement: Older data formats are upgraded', () => {
     storage.setItem(STATE_KEY, JSON.stringify(JSON.parse(sampleBackupV1).data));
     const loaded = loadState(storage);
     expect(loaded.status).toBe('loaded');
-    expect(loaded.state.schema_version).toBe(4);
+    expect(loaded.state.schema_version).toBe(SCHEMA_VERSION);
     expect(loaded.state.settings.weight_unit).toBe('kg');
     expect(loaded.state.sessions).toHaveLength(1);
     expect(loaded.state.sessions[0]!.exercises[0]!.sets).toHaveLength(4);

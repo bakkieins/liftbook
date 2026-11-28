@@ -114,7 +114,8 @@ const isSession = (v: unknown): boolean =>
 const isRest = (v: unknown): boolean =>
   v === null || (isObject(v) && isTimestamp(v.started_at) && typeof v.duration_s === 'number' && v.duration_s >= 0);
 
-const isSettings = (v: unknown): boolean => isObject(v) && (v.weight_unit === 'kg' || v.weight_unit === 'lb');
+const isSettings = (v: unknown): boolean =>
+  isObject(v) && (v.weight_unit === 'kg' || v.weight_unit === 'lb') && typeof v.health_reminder === 'boolean';
 
 export function isAppState(v: unknown): v is AppState {
   return (

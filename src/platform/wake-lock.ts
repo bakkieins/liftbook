@@ -7,13 +7,13 @@ async function acquire(): Promise<void> {
   if (!wanted || sentinel || document.visibilityState !== 'visible' || !('wakeLock' in navigator)) return;
   try {
     sentinel = await navigator.wakeLock.request('screen');
-    console.info('[pumpen] wake lock acquired');
+    console.info('[liftbook] wake lock acquired');
     sentinel.addEventListener('release', () => {
       sentinel = null;
-      console.info('[pumpen] wake lock released');
+      console.info('[liftbook] wake lock released');
     });
   } catch (error) {
-    console.warn('[pumpen] wake lock failed', error);
+    console.warn('[liftbook] wake lock failed', error);
   }
 }
 

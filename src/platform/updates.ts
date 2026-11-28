@@ -10,11 +10,11 @@ export function setupUpdates(isSessionRunning: () => boolean): void {
   const updateSW = registerSW({
     onNeedRefresh() {
       pending = true;
-      console.info('[pumpen] new version available');
+      console.info('[liftbook] new version available');
       if (!isSessionRunning() && Date.now() - loadedAt < STARTUP_WINDOW_MS) apply();
     },
     onOfflineReady() {
-      console.info('[pumpen] ready to work offline');
+      console.info('[liftbook] ready to work offline');
     },
   });
 

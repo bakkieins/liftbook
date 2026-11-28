@@ -17,7 +17,7 @@ export async function requestPersistence(): Promise<StorageStatus> {
     if (navigator.storage?.persisted) persisted = await navigator.storage.persisted();
     if (!persisted && navigator.storage?.persist) persisted = await navigator.storage.persist();
   } catch (error) {
-    console.warn('[pumpen] persistence request failed', error);
+    console.warn('[liftbook] persistence request failed', error);
   }
   return { standalone, persisted };
 }
@@ -25,7 +25,7 @@ export async function requestPersistence(): Promise<StorageStatus> {
 /** localStorage, or null if the browser blocks it (e.g. some private modes). */
 export function browserStorage(): Storage | null {
   try {
-    const probe = '__pumpen_probe__';
+    const probe = '__liftbook_probe__';
     window.localStorage.setItem(probe, '1');
     window.localStorage.removeItem(probe);
     return window.localStorage;

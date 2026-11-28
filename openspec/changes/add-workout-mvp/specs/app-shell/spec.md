@@ -11,7 +11,7 @@ The system SHALL be installable to the iPhone home screen and SHALL then open fu
 
 #### Scenario: Add to home screen
 - **WHEN** the user adds the app to the home screen from Safari and opens it from there
-- **THEN** the app opens full-screen under the name "Pumpen"
+- **THEN** the app opens full-screen under the name "Liftbook"
 
 ### Requirement: Offline use
 After the first successful load, the system SHALL start and work fully without a network connection.

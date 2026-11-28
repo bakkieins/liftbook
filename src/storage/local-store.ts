@@ -7,8 +7,8 @@ export interface KeyValueStorage {
   setItem(key: string, value: string): void;
 }
 
-export const STATE_KEY = 'pumpen_state_v1';
-export const CORRUPT_KEY_PREFIX = 'pumpen_state_corrupt_';
+export const STATE_KEY = 'liftbook_state_v1';
+export const CORRUPT_KEY_PREFIX = 'liftbook_state_corrupt_';
 export const SIZE_WARNING_BYTES = 3 * 1024 * 1024;
 
 export type LoadResult =

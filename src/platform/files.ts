@@ -10,7 +10,7 @@ export async function saveTextFile(name: string, text: string, mime = 'applicati
       return 'shared';
     } catch (error) {
       if (error instanceof DOMException && error.name === 'AbortError') return 'cancelled';
-      console.warn('[pumpen] share failed, falling back to download', error);
+      console.warn('[liftbook] share failed, falling back to download', error);
     }
   }
   const url = URL.createObjectURL(file);

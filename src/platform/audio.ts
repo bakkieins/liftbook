@@ -12,7 +12,7 @@ export function unlockAudio(): void {
     if (!context) context = new AudioContext();
     if (context.state === 'suspended') void context.resume();
   } catch (error) {
-    console.warn('[pumpen] audio unavailable', error);
+    console.warn('[liftbook] audio unavailable', error);
   }
 }
 

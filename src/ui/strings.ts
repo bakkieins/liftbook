@@ -2,7 +2,7 @@
 import type { ErrorCode } from '../domain/types';
 
 export const strings = {
-  appName: 'Pumpen',
+  appName: 'Liftbook',
   tabs: { workout: 'Workout', plan: 'Plan', data: 'Data' },
 
   workout: {
@@ -74,7 +74,7 @@ export const strings = {
     restoreText: 'Your current plan and all workouts will be replaced by the backup.',
     restoreConfirm: 'Replace',
     restored: 'Backup restored',
-    invalidBackup: 'This file is not a valid Pumpen backup. Nothing was changed.',
+    invalidBackup: 'This file is not a valid Liftbook backup. Nothing was changed.',
     storageTitle: 'Storage',
     storageUsed: (kb: number) => `About ${kb} KB used on this device`,
     installed: 'Running from the home screen',
@@ -88,7 +88,7 @@ export const strings = {
     corrupt: 'Stored data could not be read. It was kept aside; please restore your latest backup.',
     nearLimit: 'Storage is almost full. Save a backup.',
     notInstalled:
-      'Data may be deleted by Safari in a browser tab. Tap Share, then "Add to Home Screen", and open Pumpen from there.',
+      'Data may be deleted by Safari in a browser tab. Tap Share, then "Add to Home Screen", and open Liftbook from there.',
     notPersisted: 'This device did not grant persistent storage. Save a backup after each workout.',
   },
 
@@ -105,6 +105,6 @@ export const strings = {
     session_running: 'A workout is already running.',
     no_running_session: 'No workout is running.',
     confirm_required: 'Please confirm first.',
-    invalid_backup: 'This file is not a valid Pumpen backup.',
+    invalid_backup: 'This file is not a valid Liftbook backup.',
   } satisfies Record<ErrorCode, string>,
 };

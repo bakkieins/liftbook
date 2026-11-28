@@ -1,4 +1,4 @@
-# Roadmap: pumpen
+# Roadmap: liftbook
 
 Last updated: 2026-11-28
 

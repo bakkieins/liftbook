@@ -3,7 +3,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-  base: '/pumpen/',
+  base: '/liftbook/',
   plugins: [
     preact(),
     VitePWA({
@@ -11,11 +11,11 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['apple-touch-icon.png'],
       manifest: {
-        name: 'Pumpen',
-        short_name: 'Pumpen',
+        name: 'Liftbook',
+        short_name: 'Liftbook',
         description: 'Lean strength-training log with per-exercise rest timers.',
-        start_url: '/pumpen/',
-        scope: '/pumpen/',
+        start_url: '/liftbook/',
+        scope: '/liftbook/',
         display: 'standalone',
         orientation: 'portrait',
         background_color: '#111214',

@@ -1,4 +1,4 @@
-# pumpen
+# liftbook
 
 <!-- Keep this file short: it is loaded into every session. Global rules come from ~/.claude/CLAUDE.md; do not repeat them here. -->
 
@@ -18,7 +18,7 @@ Lean, local-first strength-training web app for one iPhone user: per-exercise re
 - Tests: Vitest for pure domain logic; device-only behavior via manual iPhone checklist
 
 ## Commands
-- Run: `npm run dev` (served under `/pumpen/`)
+- Run: `npm run dev` (served under `/liftbook/`)
 - Test: `npm test`
 - Typecheck: `npm run typecheck`
 - Build / preview: `npm run build && npm run preview`

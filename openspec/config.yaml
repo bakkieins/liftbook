@@ -6,7 +6,7 @@ context: |
   Language: English. All artifacts must be written in English.
   Keep OpenSpec structural headings and SHALL/MUST keywords in English.
 
-  Product: Pumpen, a lean, personal strength-training web app.
+  Product: Liftbook, a lean, personal strength-training web app.
   Primary user: one person training in the gym with an iPhone (Safari, added
   to the home screen). No Apple Watch. Heart rate and activity are tracked by a
   Fitbit Air whose data lives in the Google Health app. A public release is
@@ -18,7 +18,7 @@ context: |
   3. Produce a workout summary formatted for Apple Notes (share sheet or copy).
   4. Keep the Google Health strength-training record. v1 does this without an
      integration: the user starts "Strength training" in the Google Health app;
-     Pumpen only reminds and links. Writing via the Google Health API is a
+     Liftbook only reminds and links. Writing via the Google Health API is a
      later, separate change after a feasibility spike.
 
   Principles (non-negotiable unless a change amends them):

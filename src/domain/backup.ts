@@ -1,7 +1,7 @@
 // Backup export/restore and state validation (spec: data-safety). Pure functions.
 import { type AppState, fail, iso, ok, type Result } from './types';
 
-export const BACKUP_FORMAT = 'pumpen-backup';
+export const BACKUP_FORMAT = 'liftbook-backup';
 
 export interface Backup {
   format: typeof BACKUP_FORMAT;
@@ -18,11 +18,11 @@ export function serializeBackup(backup: Backup): string {
   return `${JSON.stringify(backup, null, 2)}\n`;
 }
 
-/** File name with the device's local date, e.g. pumpen-backup-2026-11-28.json */
+/** File name with the device's local date, e.g. liftbook-backup-2026-11-28.json */
 export function backupFileName(now: number): string {
   const d = new Date(now);
   const pad = (n: number) => String(n).padStart(2, '0');
-  return `pumpen-backup-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`;
+  return `liftbook-backup-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`;
 }
 
 export function markBackedUp(state: AppState, now: number): AppState {

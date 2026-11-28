@@ -2,7 +2,7 @@
 
 ## 1. Setup
 
-- [x] 1.1 Scaffold Vite + Preact + TypeScript with the exact versions from design D1 (`--save-exact`), `base: "/pumpen/"`; verify `npm run build` succeeds and `npm run dev` serves an empty app shell
+- [x] 1.1 Scaffold Vite + Preact + TypeScript with the exact versions from design D1 (`--save-exact`), `base: "/liftbook/"`; verify `npm run build` succeeds and `npm run dev` serves an empty app shell
 - [x] 1.2 Add Vitest and the scripts `test`, `typecheck`, `build`, `dev`; verify `npm test` runs a placeholder test green and `npm run typecheck` passes
 - [x] 1.3 Create the folder layout from design D2 and fill the Stack and Commands sections in CLAUDE.md; verify the documented commands run as written
 
@@ -55,7 +55,7 @@
 
 - [x] 8.1 Add the GitHub Actions workflow for GitHub Pages (build, upload, deploy on push to main); verify it is valid YAML and the build step runs locally
 - [x] 8.2 Run the privacy-review agent on the repository; verify it reports no secrets or personal data
-- [ ] 8.3 After the user's explicit go: create the public repo `pumpen`, push, enable Pages; verify the app loads from the Pages URL on the iPhone
+- [ ] 8.3 After the user's explicit go: create the public repo `liftbook`, push, enable Pages; verify the app loads from the Pages URL on the iPhone
 
 ## 9. Device verification on iPhone Safari (integration)
 

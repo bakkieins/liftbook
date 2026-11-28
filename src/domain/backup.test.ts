@@ -36,7 +36,7 @@ describe('Requirement: Backup export', () => {
   });
 
   test('file name carries the current date', () => {
-    expect(backupFileName(new Date(2026, 10, 28, 19, 30).getTime())).toBe('pumpen-backup-2026-11-28.json');
+    expect(backupFileName(new Date(2026, 10, 28, 19, 30).getTime())).toBe('liftbook-backup-2026-11-28.json');
   });
 });
 

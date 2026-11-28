@@ -75,13 +75,13 @@ SortableJS with a drag handle per exercise row. On drop, the DOM move is reverte
 
 ### D8 App shell
 - vite-plugin-pwa with `registerType: "prompt"`: an update is downloaded in the background but applied only when no session is running. This happens on the next app start, or immediately if the app is idle.
-- Manifest: name "Pumpen", `display: standalone`, dark theme color, icons 180/192/512 px generated once from an SVG and committed. The generator is run ad hoc and is not a dependency.
+- Manifest: name "Liftbook", `display: standalone`, dark theme color, icons 180/192/512 px generated once from an SVG and committed. The generator is run ad hoc and is not a dependency.
 - Wake lock: `navigator.wakeLock.request("screen")` while a session runs and the page is visible, re-requested on `visibilitychange`. Supported in home-screen apps since iOS 18.4 (WebKit bug 254545).
 
 ### D9 Data safety
 - `navigator.storage.persist()` is requested on first start.
 - Standalone mode is detected via `display-mode: standalone` or `navigator.standalone`. If not standalone or persistence was not granted, a warning banner is shown.
-- Backup: JSON `{ format: "pumpen-backup", schema_version, exported_at, data }`, file name `pumpen-backup-YYYY-MM-DD.json`, shared with `navigator.share({ files })` when `canShare` allows it, otherwise downloaded.
+- Backup: JSON `{ format: "liftbook-backup", schema_version, exported_at, data }`, file name `liftbook-backup-YYYY-MM-DD.json`, shared with `navigator.share({ files })` when `canShare` allows it, otherwise downloaded.
 - Restore: file input, then a hand-written structural validator (no schema library), then an in-app confirmation, then replace. A failed write shows a persistent error banner.
 
 ### D10 UI
@@ -92,7 +92,7 @@ Three tabs: Workout (default), Plan, Data. Mobile-first CSS, dark theme, tap tar
 - Device-only scenarios cannot be unit-tested meaningfully: sound, screen wake, install, offline, share sheet, drag gesture and the persistence warning. They are listed as a manual checklist on iPhone Safari in tasks.md. This is a deliberate, stated exception to "every scenario maps to an automated test".
 
 ### D12 Hosting
-- Public GitHub repository `pumpen`, deployed to GitHub Pages by a GitHub Actions workflow on push to `main` (build, upload artifact, deploy). Vite `base` is `/pumpen/`.
+- Public GitHub repository `liftbook`, deployed to GitHub Pages by a GitHub Actions workflow on push to `main` (build, upload artifact, deploy). Vite `base` is `/liftbook/`.
 - Alternative: pushing a built `gh-pages` branch from the laptop. Not chosen, because builds would no longer be reproducible from the repo.
 - Creating the repo and pushing need the user's explicit go and a prior privacy review.
 

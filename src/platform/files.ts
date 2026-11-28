@@ -27,3 +27,33 @@ export async function saveTextFile(name: string, text: string, mime = 'applicati
 export function readTextFile(file: File): Promise<string> {
   return file.text();
 }
+
+export type ShareTextOutcome = 'shared' | 'copied' | 'cancelled' | 'failed';
+
+type ShareNavigator = {
+  share?: (data: { text: string }) => Promise<void>;
+  clipboard?: { writeText: (text: string) => Promise<void> };
+};
+
+/** Share sheet with the text, or the clipboard when sharing is unavailable or fails (spec: workout-export, design E2). */
+export async function shareText(
+  text: string,
+  nav: ShareNavigator | undefined = typeof navigator === 'undefined' ? undefined : navigator,
+): Promise<ShareTextOutcome> {
+  if (typeof nav?.share === 'function') {
+    try {
+      await nav.share({ text });
+      return 'shared';
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') return 'cancelled';
+      console.warn('[liftbook] text share failed, copying instead', error);
+    }
+  }
+  try {
+    if (!nav?.clipboard) return 'failed';
+    await nav.clipboard.writeText(text);
+    return 'copied';
+  } catch {
+    return 'failed';
+  }
+}

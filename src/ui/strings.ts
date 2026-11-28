@@ -59,6 +59,9 @@ export const strings = {
     done: 'Done',
     backupSaved: 'Backup saved',
     continueWorkout: 'Continue workout',
+    share: 'Share summary',
+    copied: 'Summary copied',
+    shareFailed: 'Could not share or copy the summary.',
   },
 
   plan: {

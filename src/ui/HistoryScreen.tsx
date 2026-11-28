@@ -19,6 +19,7 @@ import { ColumnChart, DAY_COLORS, FALLBACK_COLOR, LineChart } from './charts/cha
 import type { ConfirmRequest } from './common';
 import { formatClock, formatDate, formatDuration, formatShortDate, formatTime } from './format';
 import { SetRows } from './SetRows';
+import { ShareSummary } from './ShareSummary';
 import type { Store } from './store';
 import { strings } from './strings';
 
@@ -368,6 +369,8 @@ function WorkoutDetail({
           </button>
         </div>
       ) : (
+        <>
+        <ShareSummary session={session} unit={store.state.settings.weight_unit} />
         <button
           class="btn btn-danger-outline"
           onClick={() =>
@@ -383,6 +386,7 @@ function WorkoutDetail({
         >
           {H.delete}
         </button>
+        </>
       )}
     </section>
   );

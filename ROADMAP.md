@@ -15,7 +15,7 @@ Each milestone is one OpenSpec change (`openspec/changes/<name>`). It is done wh
 | 4 | `add-android-support` | app-shell | App installs and works on Android Chrome; platform-specific texts, maskable icon, vibration at rest end | doing |
 | 5 | `add-weight-units` | weight-units | kg/lb setting; all weights and volumes shown and entered in the unit, stored in kg (schema 4) (feedback 16) | doing |
 | 6 | `add-user-profiles` | profiles | Profiles with separate data and accent color; switch on the start screen; add/rename/delete on the Data screen (feedback 17) | doing |
-| 7 | `add-notes-export` | workout-export | Finished session opens the share sheet with a summary that renders cleanly in Apple Notes; copy fallback works | todo |
+| 7 | `add-notes-export` | workout-export | "Share summary" on the summary and in History opens the share sheet with Notes-ready text; copy fallback works | doing |
 | 8 | `add-exercise-swap` | exercise-swap | Replace an exercise in two taps during a session, choice: this session or plan too | todo |
 | 9 | `add-google-health-handoff` | health-handoff | Starting a session reminds to start strength training in Google Health (link/deep link if available) | todo |
 

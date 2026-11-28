@@ -29,6 +29,7 @@ import { saveBackup } from './backup-action';
 import type { ConfirmRequest } from './common';
 import { formatClock, formatDate, formatDuration, formatTime } from './format';
 import { SetRows } from './SetRows';
+import { ShareSummary } from './ShareSummary';
 import { DragHandle, SortableList } from './SortableList';
 import { type Store, useNow } from './store';
 import { strings } from './strings';
@@ -404,6 +405,7 @@ function Summary({ store, session }: { store: Store; session: Session }) {
           {S.done}
         </button>
       </div>
+      <ShareSummary session={session} unit={state.settings.weight_unit} />
     </div>
   );
 }

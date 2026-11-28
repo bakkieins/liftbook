@@ -136,6 +136,16 @@ export const strings = {
     notPersisted: 'Saved on this device. Keep backups in case the device runs out of storage.',
   },
 
+  swap: {
+    button: (name: string) => `Swap ${name}`,
+    title: (name: string) => `Swap ${name}`,
+    scope: 'Swap for',
+    scopes: { today: 'Today only', plan: 'Also in plan' },
+    newName: 'New exercise name',
+    use: 'Use',
+    noCandidates: 'No other exercises in the plan. Enter a new name.',
+  },
+
   profiles: {
     who: 'Who is training?',
     title: 'Profiles',
@@ -185,5 +195,6 @@ export const strings = {
     name_taken: 'This name is already taken.',
     profile_active: 'The active profile cannot be deleted. Switch to another profile first.',
     switch_blocked: 'Finish the running workout before switching profiles.',
+    not_in_plan: "This exercise is not in this day's plan, so it can only be swapped for today.",
   } satisfies Record<ErrorCode, string>,
 };

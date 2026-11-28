@@ -202,3 +202,11 @@ h2 { font-size: 18px; }
 .theme-swatches { display: flex; gap: 10px; margin-bottom: 12px; }
 .theme-swatch { width: 40px; height: 40px; border-radius: 50%; border: 3px solid transparent; }
 .theme-swatch.active { border-color: var(--text); }
+
+/* Exercise swap (spec: exercise-swap) */
+.swap-btn { font-size: 20px; }
+.swap-sheet { display: grid; gap: 12px; max-height: 85vh; overflow-y: auto; }
+.swap-sheet h2 { margin: 0; }
+.swap-list { display: grid; gap: 6px; }
+.swap-list .day-label { margin: 6px 0 4px; }
+.swap-option { width: 100%; justify-content: flex-start; margin-bottom: 6px; }

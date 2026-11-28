@@ -98,7 +98,8 @@ export type ErrorCode =
   | 'reopen_expired'
   | 'name_taken'
   | 'profile_active'
-  | 'switch_blocked';
+  | 'switch_blocked'
+  | 'not_in_plan';
 
 export type Result<T = AppState> = { ok: true; value: T } | { ok: false; error: ErrorCode };
 

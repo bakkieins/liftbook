@@ -30,6 +30,7 @@ import type { ConfirmRequest } from './common';
 import { formatClock, formatDate, formatDuration, formatTime } from './format';
 import { SetRows } from './SetRows';
 import { ShareSummary } from './ShareSummary';
+import { SwapSheet } from './SwapSheet';
 import { DragHandle, SortableList } from './SortableList';
 import { type Store, useNow } from './store';
 import { strings } from './strings';
@@ -258,6 +259,7 @@ function ExerciseCard({
   const target = W.target(exercise.target_sets, exercise.target_reps_min, exercise.target_reps_max);
   const [renaming, setRenaming] = useState(false);
   const [renameInvalid, setRenameInvalid] = useState(false);
+  const [swapping, setSwapping] = useState(false);
 
   const commitRename = (input: HTMLInputElement) => {
     const name = input.value;
@@ -296,8 +298,14 @@ function ExerciseCard({
             {W.rest} {formatClock(exercise.rest_s)}
           </span>
         </div>
+        {running && (
+          <button class="icon-btn swap-btn" aria-label={strings.swap.button(exercise.name)} onClick={() => setSwapping(true)}>
+            ⇄
+          </button>
+        )}
         <DragHandle label={W.dragHandle} handle="session-handle" />
       </div>
+      {swapping && <SwapSheet store={store} exerciseId={id} name={exercise.name} onClose={() => setSwapping(false)} />}
       <SetRows
         exercise={exercise}
         unit={store.state.settings.weight_unit}

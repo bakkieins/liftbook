@@ -1,0 +1,71 @@
+schema: spec-driven
+
+# Injected into every OpenSpec artifact. This is the project's "constitution":
+# every change must comply with it or explicitly argue for amending it.
+context: |
+  Language: English. All artifacts must be written in English.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  Product: Pumpen, a lean, personal strength-training web app.
+  Primary user: one person training in the gym with an iPhone (Safari, added
+  to the home screen). No Apple Watch. Heart rate and activity are tracked by a
+  Fitbit Air whose data lives in the Google Health app. A public release is
+  possible later, so nothing may block more users.
+
+  Core jobs (v1):
+  1. Run a workout from a plan with an individual rest time per exercise.
+  2. Swap an exercise quickly, during a workout or in a plan.
+  3. Produce a workout summary formatted for Apple Notes (share sheet or copy).
+  4. Keep the Google Health strength-training record. v1 does this without an
+     integration: the user starts "Strength training" in the Google Health app;
+     Pumpen only reminds and links. Writing via the Google Health API is a
+     later, separate change after a feasibility spike.
+
+  Principles (non-negotiable unless a change amends them):
+  - Lean: the smallest thing that works. Every dependency needs a stated reason.
+  - Local-first: no backend, no account, no telemetry, no third-party requests
+    in v1. All workout data stays on the device; the user can export it.
+  - Offline: the app works without network after first load.
+  - Gym-ready UI: mobile-first, one-handed, large tap targets, readable at arm's
+    length; the screen stays awake during a running workout.
+  - Testable: domain logic (plans, sessions, timers, swaps, export formatting)
+    is pure and has no I/O; every spec scenario maps to an automated test.
+  - Multi-user ready: no hardcoded personal values; user preferences live in a
+    profile/settings object; UI text is separable from logic.
+  - Data: JSON for nested data, CSV for flat logs; snake_case keys, units in
+    key names (rest_s, weight_kg), ISO 8601 timestamps, stable ids.
+  - Privacy: no personal workout data in git; fictional samples in data/sample/.
+
+  Known platform limits (do not design around them silently):
+  - A web app cannot read or write Apple Health (HealthKit).
+  - Health Connect is Android-only; Google Health API scopes are "Restricted".
+  - There is no API to create Apple Notes; use the Web Share API or clipboard.
+  - Timers and alerts are unreliable while iOS Safari is backgrounded or locked.
+
+rules:
+  proposal:
+    - Keep it under one page.
+    - Always include an "Out of scope" list.
+    - Mark every unresolved question as [NEEDS CLARIFICATION] instead of guessing.
+  specs:
+    - No framework, library or storage names; behavior only.
+    - One behavior per requirement; edge cases go into scenarios.
+    - Include at least one failure or edge-case scenario per capability.
+  design:
+    - Name every new dependency with its reason and pinned version.
+    - Point to docs/decisions/ for choices that are hard to reverse.
+    - State how each platform limit from the context affects this change.
+  tasks:
+    - Keep each task small (about an hour or less) and independently checkable.
+    - Write the test for a scenario before or with its implementation.
+    - End with a verification task that includes a manual check on iPhone Safari.
+
+operations:
+  apply:
+    guidance:
+      - Implement one task at a time and tick it off in tasks.md immediately.
+      - Run the test suite after each task; do not continue on red.
+  archive:
+    guidance:
+      - Before archiving, confirm every scenario has a passing test.
+      - Update the matching milestone status in ROADMAP.md.

@@ -1,7 +1,7 @@
 // Progress queries over finished workouts (spec: progress, design P1). Pure functions.
 import { finishedSessions } from './history';
 import { summarize } from './session';
-import { type AppState, type Id, ms } from './types';
+import { type AppState, type Id, ms, type WeightUnit } from './types';
 
 export interface ProgressSet {
   reps: number | null;
@@ -88,6 +88,8 @@ export interface PreviewExercise {
   target_reps_max: number | null;
   /** Heaviest completed set (with weight) in the most recent finished workout containing the exercise. */
   last: ProgressSet | null;
+  /** The exercise's own display unit (null = app unit). */
+  weight_unit: WeightUnit | null;
 }
 
 export function dayPreview(state: AppState, dayId: Id): PreviewExercise[] {
@@ -112,6 +114,7 @@ export function dayPreview(state: AppState, dayId: Id): PreviewExercise[] {
       target_reps_min: planned.target_reps_min,
       target_reps_max: planned.target_reps_max,
       last,
+      weight_unit: planned.weight_unit,
     };
   });
 }

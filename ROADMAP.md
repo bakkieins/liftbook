@@ -14,6 +14,7 @@ Each milestone is one OpenSpec change (`openspec/changes/<name>`). It is done wh
 | 3a | `improve-start-screen` | workout-session | Start screen shows the day preview (targets, last top set), this week and the last workout, which opens in History | doing |
 | 4 | `add-android-support` | app-shell | App installs and works on Android Chrome; platform-specific texts, maskable icon, vibration at rest end | doing |
 | 5 | `add-weight-units` | weight-units | kg/lb setting; all weights and volumes shown and entered in the unit, stored in kg (schema 4) (feedback 16) | doing |
+| 5a | `add-exercise-weight-unit` | weight-units | Tap kg/lb in a set row to switch that exercise's unit; remembered in the plan (schema 6) | doing |
 | 6 | `add-user-profiles` | profiles | Profiles with separate data and accent color; switch on the start screen; add/rename/delete on the Data screen (feedback 17) | doing |
 | 7 | `add-notes-export` | workout-export | "Share summary" on the summary and in History opens the share sheet with Notes-ready text; copy fallback works | doing |
 | 8 | `add-exercise-swap` | exercise-swap | Swap an exercise in two taps during a workout (today only or also in plan); completed sets stay; targets and last weights carried over | doing |

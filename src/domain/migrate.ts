@@ -58,6 +58,18 @@ function v4ToV5(doc: Obj): Obj {
   return { ...doc, schema_version: 5, settings: { ...settings, health_reminder: false } };
 }
 
+/** Schema 6 adds an optional display unit per plan and session exercise (null = app unit). */
+function v5ToV6(doc: Obj): Obj {
+  const withUnit = (ex: unknown) => (isObject(ex) ? { ...ex, weight_unit: null } : ex);
+  const plan = isObject(doc.plan)
+    ? { ...doc.plan, days: mapArray(doc.plan.days, (day) => (isObject(day) ? { ...day, exercises: mapArray(day.exercises, withUnit) } : day)) }
+    : doc.plan;
+  const sessions = mapArray(doc.sessions, (session) =>
+    isObject(session) ? { ...session, exercises: mapArray(session.exercises, withUnit) } : session,
+  );
+  return { ...doc, schema_version: 6, plan, sessions };
+}
+
 /** Returns the document in the current schema; unknown input is returned unchanged for validation to reject. */
 export function migrateState(raw: unknown): unknown {
   let doc = raw;
@@ -65,5 +77,6 @@ export function migrateState(raw: unknown): unknown {
   if (isObject(doc) && doc.schema_version === 2) doc = v2ToV3(doc);
   if (isObject(doc) && doc.schema_version === 3) doc = v3ToV4(doc);
   if (isObject(doc) && doc.schema_version === 4) doc = v4ToV5(doc);
+  if (isObject(doc) && doc.schema_version === 5) doc = v5ToV6(doc);
   return doc;
 }

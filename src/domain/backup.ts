@@ -77,6 +77,8 @@ const isArrayOf = (v: unknown, check: (x: unknown) => boolean): boolean => Array
 const isRepTarget = (min: unknown, max: unknown): boolean =>
   (min === null && max === null) || (isWhole(min) && isWhole(max) && (min as number) <= (max as number));
 
+const isNullableUnit = (v: unknown): boolean => v === null || v === 'kg' || v === 'lb';
+
 const isPlannedExercise = (v: unknown): boolean =>
   isObject(v) &&
   isString(v.id) &&
@@ -84,7 +86,8 @@ const isPlannedExercise = (v: unknown): boolean =>
   isWhole(v.rest_s) &&
   isWhole(v.start_sets) &&
   isRepTarget(v.target_reps_min, v.target_reps_max) &&
-  isNullableWeight(v.start_weight_kg);
+  isNullableWeight(v.start_weight_kg) &&
+  isNullableUnit(v.weight_unit);
 
 const isDay = (v: unknown): boolean =>
   isObject(v) && isString(v.id) && isString(v.name) && isArrayOf(v.exercises, isPlannedExercise);
@@ -99,6 +102,7 @@ const isSessionExercise = (v: unknown): boolean =>
   isWhole(v.rest_s) &&
   isNullableWhole(v.target_sets) &&
   isRepTarget(v.target_reps_min, v.target_reps_max) &&
+  isNullableUnit(v.weight_unit) &&
   isArrayOf(v.sets, isSet);
 
 const isSession = (v: unknown): boolean =>

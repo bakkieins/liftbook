@@ -1,6 +1,6 @@
 // Plan editor (spec: training-plan): days in rotation order, exercises with rest and start sets.
 import { useState } from 'preact/hooks';
-import { formatWeight, weightInput } from '../domain/units';
+import { exerciseUnit, formatWeight, weightInput } from '../domain/units';
 import {
   addDay,
   addExercise,
@@ -167,7 +167,7 @@ function ExerciseEditor({
   report: (code: ReturnType<Store['run']>) => boolean;
 }) {
   const { run } = store;
-  const unit = store.state.settings.weight_unit;
+  const unit = exerciseUnit(exercise.weight_unit, store.state.settings);
   const update = (input: Parameters<typeof updateExercise>[3]) => report(run((s) => updateExercise(s, dayId, exercise.id, input)));
 
   return (

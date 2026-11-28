@@ -20,9 +20,12 @@ export function SetRows({
   currentSetId,
   on,
   readOnly = false,
+  onToggleUnit,
 }: {
   exercise: SessionExercise;
   unit: WeightUnit;
+  /** When set, the unit label is a button that switches this exercise's unit. */
+  onToggleUnit?: () => void;
   currentSetId?: string | null;
   on: SetHandlers;
   readOnly?: boolean;
@@ -69,7 +72,13 @@ export function SetRows({
                 value={formatWeight(set.weight_kg, unit)}
                 onCommit={(text) => on.update(set.id, { weight_kg: weightInput(text, unit) })}
               />
-              <span class="unit">{unit}</span>
+              {onToggleUnit ? (
+                <button class="unit unit-btn" aria-label={W.switchUnit(unit === 'kg' ? 'lb' : 'kg')} onClick={onToggleUnit}>
+                  {unit}
+                </button>
+              ) : (
+                <span class="unit">{unit}</span>
+              )}
               <button class={`check ${done ? 'checked' : ''}`} aria-pressed={done} onClick={() => on.toggle(set.id, done)}>
                 ✓
               </button>

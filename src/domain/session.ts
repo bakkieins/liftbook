@@ -88,6 +88,7 @@ function buildExercises(state: AppState, day: TrainingDay, newId: NewId): Sessio
       target_sets: planned.start_sets,
       target_reps_min: planned.target_reps_min,
       target_reps_max: planned.target_reps_max,
+      weight_unit: planned.weight_unit,
       sets,
     };
   });

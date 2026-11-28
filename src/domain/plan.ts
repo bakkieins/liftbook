@@ -134,6 +134,7 @@ export function addExercise(state: AppState, dayId: Id, input: ExerciseInput, ne
     target_reps_min: null,
     target_reps_max: null,
     start_weight_kg: null,
+    weight_unit: null,
   };
   const built = applyExerciseInput(base, { ...input, name: input.name ?? '' });
   if (!built.ok) return built;

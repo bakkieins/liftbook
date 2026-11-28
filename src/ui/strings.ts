@@ -25,6 +25,7 @@ export const strings = {
     },
     startedAt: (time: string) => `since ${time}`,
     lastTime: (set: string) => `last ${set}`,
+    switchUnit: (unit: string) => `Show this exercise in ${unit}`,
     thisWeek: 'This week',
     workouts: (n: number) => (n === 1 ? '1 workout' : `${n} workouts`),
     lastWorkout: 'Last workout',

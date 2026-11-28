@@ -100,6 +100,7 @@ export function swapExercise(
         target_reps_min: original.target_reps_min,
         target_reps_max: original.target_reps_max,
         start_weight_kg: null,
+        weight_unit: original.weight_unit,
       };
 
   const logged = source ? lastLogged(state, source.id) : [];
@@ -118,6 +119,7 @@ export function swapExercise(
     target_sets: planned.start_sets,
     target_reps_min: planned.target_reps_min,
     target_reps_max: planned.target_reps_max,
+    weight_unit: planned.weight_unit,
     sets,
   };
 

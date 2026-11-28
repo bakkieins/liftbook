@@ -1,7 +1,7 @@
 // Workout screen (specs: workout-session, rest-timer).
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { canReopen, finishedSessions, renameSessionExercise, reopenSession } from '../domain/history';
-import { formatVolume, formatWeight } from '../domain/units';
+import { exerciseUnit, formatVolume, formatWeight, setExerciseUnit } from '../domain/units';
 import { dayPreview, weekSummary } from '../domain/progress';
 import { adjustRest, restView, skipRest } from '../domain/rest';
 import {
@@ -107,7 +107,7 @@ function StartView({
           <ul class="preview">
             {preview.map((e) => {
               const target = W.target(e.target_sets, e.target_reps_min, e.target_reps_max);
-              const lastText = e.last ? W.lastTime(`${e.last.reps ?? '–'} × ${formatWeight(e.last.weight_kg, unit)} ${unit}`) : null;
+              const lastText = e.last ? W.lastTime(`${e.last.reps ?? '–'} × ${formatWeight(e.last.weight_kg, exerciseUnit(e.weight_unit, state.settings))} ${exerciseUnit(e.weight_unit, state.settings)}`) : null;
               return (
                 <li key={e.id}>
                   <span class="preview-name">{e.name}</span>
@@ -270,6 +270,7 @@ function ExerciseCard({
   const [renaming, setRenaming] = useState(false);
   const [renameInvalid, setRenameInvalid] = useState(false);
   const [swapping, setSwapping] = useState(false);
+  const unit = exerciseUnit(exercise.weight_unit, store.state.settings);
 
   const commitRename = (input: HTMLInputElement) => {
     const name = input.value;
@@ -318,7 +319,8 @@ function ExerciseCard({
       {swapping && <SwapSheet store={store} exerciseId={id} name={exercise.name} onClose={() => setSwapping(false)} />}
       <SetRows
         exercise={exercise}
-        unit={store.state.settings.weight_unit}
+        unit={unit}
+        onToggleUnit={running ? () => run((s) => setExerciseUnit(s, id, unit === 'kg' ? 'lb' : 'kg')) : undefined}
         currentSetId={currentSetId}
         on={{
           update: (setId, input) => run((s) => updateSet(s, id, setId, input)) === null,

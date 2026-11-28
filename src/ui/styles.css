@@ -217,3 +217,7 @@ h2 { font-size: 18px; }
 .toggle-row { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
 .toggle-row .grow { display: grid; gap: 2px; }
 .toggle { width: 26px; height: 26px; accent-color: var(--accent); flex: none; }
+
+/* Per-exercise unit switch (add-exercise-weight-unit) */
+.set-row .unit-btn { background: none; border: 0; padding: 0; min-width: 34px; min-height: var(--tap); color: var(--muted); font: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
+.set-row .unit-btn:active { color: var(--accent); }

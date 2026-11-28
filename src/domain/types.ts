@@ -1,4 +1,4 @@
-// App state document (schema_version 5). See openspec design D4.
+// App state document (schema_version 6). See openspec design D4.
 // Timestamps are ISO 8601 strings; durations carry their unit in the key.
 
 export type Id = string;
@@ -12,6 +12,8 @@ export interface PlannedExercise {
   target_reps_min: number | null;
   target_reps_max: number | null;
   start_weight_kg: number | null;
+  /** Own display unit of this exercise; null follows the app unit (design X1 of add-exercise-weight-unit). */
+  weight_unit: WeightUnit | null;
 }
 
 export interface TrainingDay {
@@ -40,6 +42,8 @@ export interface SessionExercise {
   /** Target reps from the plan at session start (null for sessions from schema 1). */
   target_reps_min: number | null;
   target_reps_max: number | null;
+  /** Snapshot of the plan exercise's unit; null follows the app unit. */
+  weight_unit: WeightUnit | null;
   sets: SetEntry[];
 }
 
@@ -71,7 +75,7 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = { weight_unit: 'kg', health_reminder: false };
 
-export const SCHEMA_VERSION = 5;
+export const SCHEMA_VERSION = 6;
 
 export interface AppState {
   schema_version: typeof SCHEMA_VERSION;

@@ -1,9 +1,11 @@
 import { describe, expect, test } from 'vitest';
-import { activeSession, completeSet, startSession, updateSet } from './session';
+import { workoutSummaryText } from './export';
+import { activeSession, completeSet, dismissSession, finishSession, startSession, updateSet } from './session';
+import { swapExercise } from './swap';
 import { buildPlan, t, unwrap } from './test-helpers';
 import { createBackup, restoreBackup } from './backup';
-import { emptyState } from './types';
-import { formatVolume, formatWeight, fromKg, setWeightUnit, weightInput } from './units';
+import { type AppState, emptyState } from './types';
+import { exerciseUnit, formatVolume, formatWeight, fromKg, setExerciseUnit, setWeightUnit, weightInput } from './units';
 
 describe('Requirement: Weights shown in the chosen unit', () => {
   test('Scenario: Set row in pounds', () => {
@@ -105,3 +107,85 @@ function sampleBackupV3(): string {
   delete backup.data.settings;
   return JSON.stringify(backup);
 }
+
+describe('Requirement: Quick unit switch in a workout', () => {
+  const running = () => {
+    let state = buildPlan({ 'Push A': [{ name: 'Bench press', start_sets: 1 }, { name: 'Dips', start_sets: 1 }] });
+    state = unwrap(startSession(state, state.plan.days[0]!.id, t('18:00')));
+    const bench = activeSession(state)!.exercises[0]!;
+    state = unwrap(updateSet(state, bench.exercise_id, bench.sets[0]!.id, { weight_kg: '80', reps: '8' }));
+    return { state, benchId: bench.exercise_id };
+  };
+  const unitOf = (state: AppState, index: number) => exerciseUnit(activeSession(state)!.exercises[index]!.weight_unit, state.settings);
+
+  test('Scenario: Tap the unit', () => {
+    const { state: before, benchId } = running();
+    const state = unwrap(setExerciseUnit(before, benchId, 'lb'));
+    const bench = activeSession(state)!.exercises[0]!;
+    expect(formatWeight(bench.sets[0]!.weight_kg, unitOf(state, 0))).toBe('176.37');
+    expect(bench.sets[0]!.weight_kg).toBe(80);
+    expect(unitOf(state, 1)).toBe('kg');
+  });
+
+  test('Scenario: Remembered next time', () => {
+    let { state, benchId } = running();
+    state = unwrap(setExerciseUnit(state, benchId, 'lb'));
+    expect(state.plan.days[0]!.exercises[0]!.weight_unit).toBe('lb');
+    state = dismissSession(unwrap(finishSession(state, t('18:30'))));
+    state = unwrap(startSession(state, state.plan.days[0]!.id, t('19:00', '2026-11-30')));
+    expect(unitOf(state, 0)).toBe('lb');
+  });
+
+  test('Scenario: Back to the default', () => {
+    let { state, benchId } = running();
+    state = unwrap(setExerciseUnit(state, benchId, 'lb'));
+    state = unwrap(setExerciseUnit(state, benchId, 'kg'));
+    expect(activeSession(state)!.exercises[0]!.weight_unit).toBeNull();
+    expect(state.plan.days[0]!.exercises[0]!.weight_unit).toBeNull();
+    // Follows the app unit from then on.
+    expect(unitOf(setWeightUnit(state, 'lb'), 0)).toBe('lb');
+  });
+
+  test('Scenario: Exercise not in the plan', () => {
+    let { state, benchId } = running();
+    state = unwrap(swapExercise(state, benchId, { kind: 'new', name: 'Cable row' }, 'today'));
+    const cable = activeSession(state)!.exercises[0]!;
+    const planBefore = state.plan;
+    state = unwrap(setExerciseUnit(state, cable.exercise_id, 'lb'));
+    expect(unitOf(state, 0)).toBe('lb');
+    expect(state.plan).toEqual(planBefore);
+  });
+
+  test('no running workout or unknown exercise', () => {
+    const { state, benchId } = running();
+    expect(setExerciseUnit(dismissSession(unwrap(finishSession(state, t('18:30')))), benchId, 'lb')).toEqual({ ok: false, error: 'no_running_session' });
+    expect(setExerciseUnit(state, 'nope', 'lb')).toEqual({ ok: false, error: 'not_found' });
+  });
+});
+
+describe('Requirement: Unit per exercise', () => {
+  test('Scenario: Exercise in pounds, app in kilograms', () => {
+    let state = buildPlan({ 'Pull A': [{ name: 'Cable row', start_sets: 1 }, { name: 'Bench press', start_sets: 1 }] });
+    state = unwrap(startSession(state, state.plan.days[0]!.id, t('18:00')));
+    const [cable, bench] = activeSession(state)!.exercises;
+    state = unwrap(setExerciseUnit(state, cable!.exercise_id, 'lb'));
+    state = unwrap(updateSet(state, cable!.exercise_id, cable!.sets[0]!.id, { weight_kg: weightInput('100', 'lb'), reps: '10' }));
+    state = unwrap(completeSet(state, cable!.exercise_id, cable!.sets[0]!.id, t('18:03')));
+    state = unwrap(updateSet(state, bench!.exercise_id, bench!.sets[0]!.id, { weight_kg: '80', reps: '5' }));
+    state = unwrap(completeSet(state, bench!.exercise_id, bench!.sets[0]!.id, t('18:06')));
+    state = unwrap(finishSession(state, t('18:30')));
+    const text = workoutSummaryText(activeSession(state)!, state.settings.weight_unit, {
+      date: () => 'D', time: () => 'T', duration: () => '30 min', sets: (n) => `${n} sets`,
+    });
+    expect(text.split('\n')).toEqual(['Pull A · D', 'T–T · 30 min · 2 sets · 854 kg', '', 'Cable row', '10 × 100 lb', '', 'Bench press', '5 × 80 kg']);
+  });
+
+  test('migration: older documents get no per-exercise unit', () => {
+    const backup = createBackup(buildPlan({ 'Push A': [{ name: 'Bench press' }] }), t('20:00')) as unknown as Record<string, any>;
+    backup.schema_version = 5;
+    backup.data.schema_version = 5;
+    delete backup.data.plan.days[0].exercises[0].weight_unit;
+    const restored = unwrap(restoreBackup(emptyState(), JSON.stringify(backup), true));
+    expect(restored.plan.days[0]!.exercises[0]!.weight_unit).toBeNull();
+  });
+});

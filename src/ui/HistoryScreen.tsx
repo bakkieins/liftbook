@@ -11,7 +11,7 @@ import {
   uncompletePastSet,
   updatePastSet,
 } from '../domain/history';
-import { formatVolume, formatWeight, fromKg, toKg } from '../domain/units';
+import { exerciseUnit, formatVolume, formatWeight, fromKg, toKg } from '../domain/units';
 import { exercisesByDay, exerciseProgress, workoutVolumes } from '../domain/progress';
 import { replaceSession, summarize } from '../domain/session';
 import { type AppState, ms, type Result, type Session } from '../domain/types';
@@ -133,10 +133,11 @@ function ExerciseProgress({ state, exerciseId, onBack }: { state: AppState; exer
   const points = exerciseProgress(state, exerciseId);
   const day = state.plan.days.find((d) => d.exercises.some((e) => e.id === exerciseId));
   const planned = day?.exercises.find((e) => e.id === exerciseId);
-  const lastName = state.sessions.flatMap((s) => s.exercises).filter((e) => e.exercise_id === exerciseId).at(-1)?.name;
+  const lastLogged = state.sessions.flatMap((s) => s.exercises).filter((e) => e.exercise_id === exerciseId).at(-1);
+  const lastName = lastLogged?.name;
   const name = planned?.name ?? lastName ?? '';
-  // Chart values are converted to the chosen unit before charting, so axes match (design U4).
-  const unit = state.settings.weight_unit;
+  // Chart values are converted to the exercise's unit before charting, so axes match (design U4, X4).
+  const unit = exerciseUnit(planned ? planned.weight_unit : lastLogged?.weight_unit, state.settings);
   const weight = (v: number) => `${formatWeight(toKg(v, unit), unit)} ${unit}`;
   const volume = (v: number) => formatVolume(toKg(v, unit), unit);
 
@@ -345,7 +346,7 @@ function WorkoutDetail({
             </div>
             <SetRows
               exercise={exercise}
-              unit={store.state.settings.weight_unit}
+              unit={exerciseUnit(exercise.weight_unit, store.state.settings)}
               readOnly={!editing}
               on={{
                 update: (setId, input) => apply((s) => updatePastSet(s, shown.id, id, setId, input)),

@@ -1,7 +1,7 @@
 // Notes-ready workout summary (spec: workout-export, design E1). Plain text; formatting is injected. Pure.
 import { summarize } from './session';
 import { type Session, type WeightUnit, ms } from './types';
-import { formatVolume, formatWeight } from './units';
+import { exerciseUnit, formatVolume, formatWeight } from './units';
 
 export interface TextFormatters {
   date: (iso: string) => string;
@@ -10,6 +10,7 @@ export interface TextFormatters {
   sets: (count: number) => string;
 }
 
+/** `unit` is the app unit (totals); each exercise's sets use its own unit (add-exercise-weight-unit). */
 export function workoutSummaryText(session: Session, unit: WeightUnit, fmt: TextFormatters): string {
   const end = session.ended_at ?? session.started_at;
   const summary = summarize(session, ms(end));
@@ -29,9 +30,10 @@ export function workoutSummaryText(session: Session, unit: WeightUnit, fmt: Text
       skipped.push(exercise.name);
       continue;
     }
+    const own = exerciseUnit(exercise.weight_unit, { weight_unit: unit });
     const sets = done.map((s) => {
       const reps = s.reps === null ? '–' : String(s.reps);
-      return s.weight_kg === null ? reps : `${reps} × ${formatWeight(s.weight_kg, unit)} ${unit}`;
+      return s.weight_kg === null ? reps : `${reps} × ${formatWeight(s.weight_kg, own)} ${own}`;
     });
     lines.push('', exercise.name, sets.join(', '));
   }

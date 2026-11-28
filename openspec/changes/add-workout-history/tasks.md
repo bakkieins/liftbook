@@ -16,12 +16,12 @@
 
 ## 3. UI
 
-- [ ] 3.1 Add the History tab with the list and the empty state; verify in the browser at 390 px with the sample backup
-- [ ] 3.2 Add the workout detail: set editing, time fields, stats, delete with confirmation; verify in the browser that a forgotten last set extends the end time and that a deleted workout disappears
-- [ ] 3.3 Add "Continue workout" to the summary and tap-to-rename for exercises in a running workout; verify in the browser
+- [x] 3.1 Add the History tab with the list and the empty state; verify in the browser at 390 px with the sample backup (done: 4 tabs, list item "Push A | 52 min | Thu, 15 Jan 2026 · 19:00–19:52 | 6 sets · 2,143 kg", empty state)
+- [x] 3.2 Add the workout detail: set editing, time fields, stats, delete with confirmation; verify in the browser that a forgotten last set extends the end time and that a deleted workout disappears (done: forgotten set estimated 18:25+3:00, end 18:00 rejected and field reset, end 20:05 gives 1 h 05 min, delete with dialog empties the list)
+- [x] 3.3 Add "Continue workout" to the summary and tap-to-rename for exercises in a running workout; verify in the browser (done: summary 1 min after finishing offers "Continue workout" and resumes; rename changes the session name only)
 
 ## 4. Verification
 
-- [ ] 4.1 Run `npm test`, `npm run typecheck` and `openspec validate add-workout-history --strict`; verify all green
+- [x] 4.1 Run `npm test`, `npm run typecheck` and `openspec validate add-workout-history --strict`; verify all green
 - [ ] 4.2 After the user's go: deploy and verify the new version is served; on the iPhone the user corrects the 43:02 workout via History, undoes a finish once, renames an exercise for today, and confirms the History tab is usable one-handed
 - [ ] 4.3 iPhone checklist carried over from `add-workout-mvp` 9.1, each item with its outcome: "Add to home screen", "Gym without reception", "Long rest", "Re-acquire after returning", "Rest over" (sound with silent switch off/on, with YouTube Music playing; does music resume?), "Opened in a browser tab", "Backup when finishing a workout", "Installed but persistence denied", hold-to-drag on touch, "Update available mid-workout"; record the audio outcome in the archived design D7 notes or a follow-up change

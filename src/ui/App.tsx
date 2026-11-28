@@ -7,12 +7,13 @@ import { setupUpdates } from '../platform/updates';
 import { setWakeLockWanted } from '../platform/wake-lock';
 import { Banner, ConfirmDialog, type ConfirmRequest } from './common';
 import { DataScreen } from './DataScreen';
+import { HistoryScreen } from './HistoryScreen';
 import { PlanScreen } from './PlanScreen';
 import { useStore } from './store';
 import { strings } from './strings';
 import { WorkoutScreen } from './WorkoutScreen';
 
-type Tab = 'workout' | 'plan' | 'data';
+type Tab = 'workout' | 'plan' | 'history' | 'data';
 
 export function App() {
   const store = useStore();
@@ -54,11 +55,12 @@ export function App() {
             onWorkoutStart={() => void requestPersistence().then(setStatus)}
           />}
         {tab === 'plan' && <PlanScreen store={store} confirm={setRequest} />}
+        {tab === 'history' && <HistoryScreen store={store} confirm={setRequest} />}
         {tab === 'data' && <DataScreen store={store} status={status} confirm={setRequest} />}
       </main>
 
       <nav class="tabs">
-        {(['workout', 'plan', 'data'] as const).map((t) => (
+        {(['workout', 'plan', 'history', 'data'] as const).map((t) => (
           <button key={t} class={`tab ${tab === t ? 'active' : ''}`} onClick={() => setTab(t)}>
             {strings.tabs[t]}
             {t === 'workout' && running && <span class="dot" />}

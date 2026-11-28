@@ -3,7 +3,7 @@ import type { ErrorCode } from '../domain/types';
 
 export const strings = {
   appName: 'Liftbook',
-  tabs: { workout: 'Workout', plan: 'Plan', data: 'Data' },
+  tabs: { workout: 'Workout', plan: 'Plan', history: 'History', data: 'Data' },
 
   workout: {
     noDays: 'Your plan has no training days yet.',
@@ -33,6 +33,7 @@ export const strings = {
     finishEmptyText: 'This workout will be discarded.',
     finishEmptyConfirm: 'Discard workout',
     removeSet: 'Remove set',
+    renameForToday: 'Rename for today (plan stays unchanged)',
     dragHandle: 'Drag to reorder',
     autoEnded: 'Ended automatically after 10 minutes without a set. Complete a set to continue.',
   },
@@ -52,6 +53,7 @@ export const strings = {
     saveBackup: 'Save backup',
     done: 'Done',
     backupSaved: 'Backup saved',
+    continueWorkout: 'Continue workout',
   },
 
   plan: {
@@ -73,6 +75,17 @@ export const strings = {
     save: 'Save',
     cancel: 'Cancel',
     exercises: (n: number) => (n === 1 ? '1 exercise' : `${n} exercises`),
+  },
+
+  history: {
+    empty: 'Finished workouts will appear here.',
+    back: 'History',
+    start: 'Start',
+    end: 'End',
+    sets: (n: number) => (n === 1 ? '1 set' : `${n} sets`),
+    delete: 'Delete workout',
+    deleteTitle: 'Delete this workout?',
+    deleteText: 'This cannot be undone. Older backups still contain it.',
   },
 
   data: {

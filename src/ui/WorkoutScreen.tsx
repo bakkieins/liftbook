@@ -1,6 +1,6 @@
 // Workout screen (specs: workout-session, rest-timer).
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { formatWeightKg } from '../domain/parse';
+import { canReopen, renameSessionExercise, reopenSession } from '../domain/history';
 import { adjustRest, restView, skipRest } from '../domain/rest';
 import {
   activeSession,
@@ -23,8 +23,9 @@ import {
 import type { Session, SessionExercise } from '../domain/types';
 import { beep, unlockAudio } from '../platform/audio';
 import { saveBackup } from './backup-action';
-import { type ConfirmRequest, Field } from './common';
+import type { ConfirmRequest } from './common';
 import { formatClock, formatDate, formatDuration, formatTime, formatVolume } from './format';
+import { SetRows } from './SetRows';
 import { DragHandle, SortableList } from './SortableList';
 import { type Store, useNow } from './store';
 import { strings } from './strings';
@@ -171,7 +172,9 @@ function SessionView({ store, session, confirm }: { store: Store; session: Sessi
 
       <SortableList class="session-list" handle="session-handle" onMove={(from, to) => run((s) => reorderExercises(s, from, to))}>
         {session.exercises.map((exercise) => (
-          <ExerciseCard key={exercise.exercise_id} exercise={exercise} store={store} currentSetId={current?.exercise_id === exercise.exercise_id ? current.set_id : null} />
+          <ExerciseCard key={exercise.exercise_id} exercise={exercise} store={store} currentSetId={current?.exercise_id === exercise.exercise_id ? current.set_id : null}
+            running={running}
+          />
         ))}
       </SortableList>
 
@@ -186,15 +189,55 @@ function SessionView({ store, session, confirm }: { store: Store; session: Sessi
   );
 }
 
-function ExerciseCard({ exercise, store, currentSetId }: { exercise: SessionExercise; store: Store; currentSetId: string | null }) {
+function ExerciseCard({
+  exercise,
+  store,
+  currentSetId,
+  running,
+}: {
+  exercise: SessionExercise;
+  store: Store;
+  currentSetId: string | null;
+  running: boolean;
+}) {
   const { run } = store;
   const id = exercise.exercise_id;
   const target = W.target(exercise.target_sets, exercise.target_reps_min, exercise.target_reps_max);
+  const [renaming, setRenaming] = useState(false);
+  const [renameInvalid, setRenameInvalid] = useState(false);
+
+  const commitRename = (input: HTMLInputElement) => {
+    const name = input.value;
+    setRenaming(false);
+    if (name.trim() === exercise.name) return;
+    if (run((s) => renameSessionExercise(s, id, name)) !== null) {
+      setRenameInvalid(true);
+      setTimeout(() => setRenameInvalid(false), 1200);
+    }
+  };
+
   return (
     <div class="card exercise-card" data-exercise-id={id}>
       <div class="card-header">
         <div class="exercise-title">
-          <h2 class="exercise-name">{exercise.name}</h2>
+          {renaming ? (
+            <input
+              class="field rename-field"
+              aria-label={W.renameForToday}
+              defaultValue={exercise.name}
+              autoFocus
+              onBlur={(e) => commitRename(e.target as HTMLInputElement)}
+              onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()}
+            />
+          ) : (
+            <h2
+              class={`exercise-name ${running ? 'renamable' : ''} ${renameInvalid ? 'invalid-text' : ''}`}
+              onClick={() => running && setRenaming(true)}
+              title={running ? W.renameForToday : undefined}
+            >
+              {exercise.name}
+            </h2>
+          )}
           <span class="rest-label">
             {target ? `${target} · ` : ''}
             {W.rest} {formatClock(exercise.rest_s)}
@@ -202,48 +245,19 @@ function ExerciseCard({ exercise, store, currentSetId }: { exercise: SessionExer
         </div>
         <DragHandle label={W.dragHandle} handle="session-handle" />
       </div>
-      <div class="sets">
-        {exercise.sets.map((set, index) => {
-          const done = set.completed_at !== null;
-          return (
-            <div key={set.id} class={`set-row ${done ? 'done' : ''} ${set.id === currentSetId ? 'current' : ''}`}>
-              <span class="set-index">{index + 1}</span>
-              <Field
-                class="reps"
-                inputMode="numeric"
-                ariaLabel={W.reps}
-                value={set.reps === null ? '' : String(set.reps)}
-                onCommit={(text) => run((s) => updateSet(s, id, set.id, { reps: text })) === null}
-              />
-              <span class="times">×</span>
-              <Field
-                class="weight"
-                inputMode="decimal"
-                ariaLabel={W.kg}
-                value={formatWeightKg(set.weight_kg)}
-                onCommit={(text) => run((s) => updateSet(s, id, set.id, { weight_kg: text })) === null}
-              />
-              <span class="unit">{W.kg}</span>
-              <button
-                class={`check ${done ? 'checked' : ''}`}
-                aria-pressed={done}
-                onClick={() => {
-                  unlockAudio();
-                  run((s, now) => (done ? uncompleteSet(s, id, set.id) : completeSet(s, id, set.id, now)));
-                }}
-              >
-                ✓
-              </button>
-              <button class="icon-btn remove" aria-label={W.removeSet} onClick={() => run((s) => removeSet(s, id, set.id))}>
-                ✕
-              </button>
-            </div>
-          );
-        })}
-      </div>
-      <button class="btn btn-ghost add-set" onClick={() => run((s, now) => addSet(s, id, now))}>
-        {W.addSet}
-      </button>
+      <SetRows
+        exercise={exercise}
+        currentSetId={currentSetId}
+        on={{
+          update: (setId, input) => run((s) => updateSet(s, id, setId, input)) === null,
+          toggle: (setId, done) => {
+            unlockAudio();
+            run((s, now) => (done ? uncompleteSet(s, id, setId) : completeSet(s, id, setId, now)));
+          },
+          remove: (setId) => run((s) => removeSet(s, id, setId)),
+          add: () => run((s, now) => addSet(s, id, now)),
+        }}
+      />
     </div>
   );
 }
@@ -323,6 +337,11 @@ function Summary({ store, session }: { store: Store; session: Session }) {
           <span class="stat-value">{formatVolume(summary.volume_kg)}</span>
         </div>
       </div>
+      {canReopen(session, Date.now()) && (
+        <button class="btn" onClick={() => run((s, now) => reopenSession(s, now))}>
+          {S.continueWorkout}
+        </button>
+      )}
       <div class="row">
         <button class="btn btn-primary grow" onClick={save}>
           {saved ? `${S.backupSaved} ✓` : S.saveBackup}

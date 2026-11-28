@@ -12,9 +12,12 @@ const SHAPES = [
   [36, 45, 28, 10],                   // bar
 ];
 
-function pixel(x, y, size) {
-  const u = (x / size) * 100;
-  const v = (y / size) * 100;
+// Maskable icons are cropped by Android launchers to a circle of 80 % diameter; shrink the logo to fit (design A4).
+const MASKABLE_SCALE = 0.72;
+
+function pixel(x, y, size, scale = 1) {
+  const u = 50 + ((x / size) * 100 - 50) / scale;
+  const v = 50 + ((y / size) * 100 - 50) / scale;
   return SHAPES.some(([sx, sy, w, h]) => u >= sx && u < sx + w && v >= sy && v < sy + h) ? ACCENT : BG;
 }
 
@@ -37,12 +40,12 @@ function chunk(type, data) {
   return Buffer.concat([len, body, crc]);
 }
 
-function png(size) {
+function png(size, scale = 1) {
   const raw = Buffer.alloc((size * 3 + 1) * size);
   for (let y = 0; y < size; y++) {
     raw[y * (size * 3 + 1)] = 0;
     for (let x = 0; x < size; x++) {
-      const [r, g, b] = pixel(x, y, size);
+      const [r, g, b] = pixel(x, y, size, scale);
       const i = y * (size * 3 + 1) + 1 + x * 3;
       raw[i] = r; raw[i + 1] = g; raw[i + 2] = b;
     }
@@ -59,7 +62,12 @@ function png(size) {
   ]);
 }
 
-for (const [name, size] of [['apple-touch-icon.png', 180], ['icon-192.png', 192], ['icon-512.png', 512]]) {
-  writeFileSync(new URL(`../public/${name}`, import.meta.url), png(size));
+for (const [name, size, scale] of [
+  ['apple-touch-icon.png', 180, 1],
+  ['icon-192.png', 192, 1],
+  ['icon-512.png', 512, 1],
+  ['icon-maskable-512.png', 512, MASKABLE_SCALE],
+]) {
+  writeFileSync(new URL(`../public/${name}`, import.meta.url), png(size, scale));
   console.log(`public/${name}`);
 }

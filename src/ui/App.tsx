@@ -2,6 +2,8 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { activeSession, runningSession } from '../domain/session';
 import { requestPersistence, type StorageStatus } from '../platform/environment';
+import { canPromptInstall, onInstallChange, promptInstall } from '../platform/install';
+import { currentPlatform, installNotice } from '../platform/platform';
 import { storageNotice } from '../platform/storage-notice';
 import { setupUpdates } from '../platform/updates';
 import { setWakeLockWanted } from '../platform/wake-lock';
@@ -22,6 +24,8 @@ export function App() {
   const [historyRequest, setHistoryRequest] = useState<{ id: string; nonce: number } | null>(null);
   const [request, setRequest] = useState<ConfirmRequest | null>(null);
   const [status, setStatus] = useState<StorageStatus | null>(null);
+  const [canInstall, setCanInstall] = useState(canPromptInstall());
+  const [installed, setInstalled] = useState(false);
   const running = runningSession(store.state) !== null;
   const runningRef = useRef(running);
   runningRef.current = running;
@@ -32,6 +36,12 @@ export function App() {
   }, []);
 
   useEffect(() => setWakeLockWanted(running), [running]);
+  useEffect(() => onInstallChange(() => setCanInstall(canPromptInstall())), []);
+
+  const install = async () => {
+    if ((await promptInstall()) === 'accepted') setInstalled(true);
+  };
+  const notice = installNotice(currentPlatform(), canInstall);
 
   const B = strings.banners;
   return (
@@ -40,7 +50,16 @@ export function App() {
         {store.saveFailed && <Banner kind="error">{B.saveFailed}</Banner>}
         {store.corrupt && <Banner kind="error">{B.corrupt}</Banner>}
         {store.nearLimit && <Banner kind="warning">{B.nearLimit}</Banner>}
-        {storageNotice(status) === 'banner_not_installed' && <Banner kind="warning">{B.notInstalled}</Banner>}
+        {storageNotice(status) === 'banner_not_installed' && !installed && (
+          <Banner kind="warning">
+            {B.notInstalled[notice]}
+            {notice === 'android_prompt' && (
+              <button class="btn banner-action" onClick={() => void install()}>
+                {B.install}
+              </button>
+            )}
+          </Banner>
+        )}
       </div>
 
       <main class="content">

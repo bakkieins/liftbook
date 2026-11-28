@@ -24,6 +24,7 @@ import {
 } from '../domain/session';
 import type { Session, SessionExercise } from '../domain/types';
 import { beep, unlockAudio } from '../platform/audio';
+import { vibrateRestOver } from '../platform/vibrate';
 import { saveBackup } from './backup-action';
 import type { ConfirmRequest } from './common';
 import { formatClock, formatDate, formatDuration, formatTime, formatVolume } from './format';
@@ -324,6 +325,7 @@ function RestBar({ store, now }: { store: Store; now: number }) {
     if (view.over && signaled.current !== key && document.visibilityState === 'visible' && view.overrun_s <= 2) {
       signaled.current = key;
       beep();
+      vibrateRestOver();
     }
   }, [view.over, view.overrun_s, key]);
 

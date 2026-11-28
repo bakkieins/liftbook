@@ -128,15 +128,21 @@ export const strings = {
     installed: 'Running from the home screen',
     notInstalled: 'Running in a browser tab',
     persisted: 'Persistent storage granted',
-    notPersisted: 'Saved on this iPhone. Keep backups in case the iPhone runs out of storage.',
+    notPersisted: 'Saved on this device. Keep backups in case the device runs out of storage.',
   },
 
   banners: {
     saveFailed: 'Data is NOT being saved on this device. Save a backup now.',
     corrupt: 'Stored data could not be read. It was kept aside; please restore your latest backup.',
     nearLimit: 'Storage is almost full. Save a backup.',
-    notInstalled:
-      'Data may be deleted by Safari in a browser tab. Tap Share, then "Add to Home Screen", and open Liftbook from there.',
+    notInstalled: {
+      ios: 'Data may be deleted by Safari in a browser tab. Tap Share, then "Add to Home Screen", and open Liftbook from there.',
+      android_prompt: 'Data may be deleted by the browser in a tab. Install Liftbook and open it from the home screen.',
+      android_menu:
+        'Data may be deleted by the browser in a tab. Open the browser menu (⋮), tap "Install app" or "Add to Home screen", and open Liftbook from there.',
+      other: 'Data may be deleted by the browser in a tab. Install Liftbook from the browser menu and open it as an app.',
+    },
+    install: 'Install',
   },
 
   confirm: { cancel: 'Cancel' },

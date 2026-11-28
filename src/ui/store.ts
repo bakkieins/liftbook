@@ -17,17 +17,20 @@ export interface Store {
   nearLimit: boolean;
   corrupt: boolean;
   sizeBytes: number;
+  /** Profile name for backup file names when there are two or more profiles (design P6). */
+  backupLabel: string | null;
 }
 
-function initial() {
+function initial(key: string) {
   const storage = browserStorage();
   if (!storage) return { storage, state: emptyState(), corrupt: false };
-  const loaded = loadState(storage);
+  const loaded = loadState(storage, Date.now(), key);
   return { storage, state: loaded.state, corrupt: loaded.status === 'corrupt' };
 }
 
-export function useStore(): Store {
-  const [boot] = useState(initial);
+/** Store of one profile's document under `key` (the app remounts on a profile switch). */
+export function useStore(key: string, backupLabel: string | null = null): Store {
+  const [boot] = useState(() => initial(key));
   const [state, setState] = useState<AppState>(boot.state);
   const [saveFailed, setSaveFailed] = useState(boot.storage === null);
   const [nearLimit, setNearLimit] = useState(false);
@@ -39,7 +42,7 @@ export function useStore(): Store {
       if (next === ref.current) return;
       ref.current = next;
       if (boot.storage) {
-        const saved = saveState(boot.storage, next);
+        const saved = saveState(boot.storage, next, key);
         setSaveFailed(!saved.ok);
         if (saved.ok) {
           setNearLimit(saved.near_limit);
@@ -48,7 +51,7 @@ export function useStore(): Store {
       }
       setState(next);
     },
-    [boot.storage],
+    [boot.storage, key],
   );
 
   const run = useCallback(
@@ -85,7 +88,7 @@ export function useStore(): Store {
 
   const getState = useCallback(() => ref.current, []);
 
-  return { state, run, getState, saveFailed, nearLimit, corrupt: boot.corrupt, sizeBytes };
+  return { state, run, getState, saveFailed, nearLimit, corrupt: boot.corrupt, sizeBytes, backupLabel };
 }
 
 /** Re-renders every second while `active`. */

@@ -9,6 +9,8 @@ import { storageNotice } from '../platform/storage-notice';
 import { saveBackup } from './backup-action';
 import { type ConfirmRequest } from './common';
 import { formatDate } from './format';
+import { ProfilesCard } from './ProfilesCard';
+import type { ProfilesApi } from './Root';
 import type { Store } from './store';
 import { strings } from './strings';
 
@@ -18,10 +20,14 @@ export function DataScreen({
   store,
   status,
   confirm,
+  profiles,
+  running,
 }: {
   store: Store;
   status: StorageStatus | null;
   confirm: (r: ConfirmRequest) => void;
+  profiles: ProfilesApi;
+  running: boolean;
 }) {
   const { state, run } = store;
   const [message, setMessage] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
@@ -87,6 +93,8 @@ export function DataScreen({
           ))}
         </div>
       </div>
+
+      <ProfilesCard profiles={profiles} running={running} confirm={confirm} />
 
       <div class="card">
         <h2>{D.storageTitle}</h2>

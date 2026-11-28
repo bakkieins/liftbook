@@ -133,6 +133,22 @@ export const strings = {
     notPersisted: 'Saved on this device. Keep backups in case the device runs out of storage.',
   },
 
+  profiles: {
+    who: 'Who is training?',
+    title: 'Profiles',
+    active: 'Active',
+    switchTo: 'Switch',
+    name: 'Name of the active profile',
+    color: 'Color',
+    colorNames: { orange: 'Orange', blue: 'Blue', pink: 'Pink', violet: 'Violet', cyan: 'Cyan' },
+    newPlaceholder: 'New profile name',
+    add: 'Add profile',
+    delete: (name: string) => `Delete ${name}`,
+    deleteTitle: (name: string) => `Delete profile "${name}"?`,
+    deleteText: 'Its plan, workouts and settings are deleted permanently. Save a backup of that profile first if you might need it.',
+    deleteConfirm: 'Delete profile',
+  },
+
   banners: {
     saveFailed: 'Data is NOT being saved on this device. Save a backup now.',
     corrupt: 'Stored data could not be read. It was kept aside; please restore your latest backup.',
@@ -163,5 +179,8 @@ export const strings = {
     invalid_backup: 'This file is not a valid Liftbook backup.',
     invalid_time: 'The end must be after the start.',
     reopen_expired: 'Too late to continue: the last set was more than 10 minutes ago.',
+    name_taken: 'This name is already taken.',
+    profile_active: 'The active profile cannot be deleted. Switch to another profile first.',
+    switch_blocked: 'Finish the running workout before switching profiles.',
   } satisfies Record<ErrorCode, string>,
 };

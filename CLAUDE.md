@@ -14,7 +14,7 @@ Lean, local-first strength-training web app for one iPhone user: per-exercise re
 
 ## Stack
 - Vite 8 + TypeScript 7 + Preact 11, PWA via vite-plugin-pwa, drag and drop via SortableJS (versions pinned in package.json)
-- Storage: one versioned JSON document in localStorage; no backend
+- Storage: one versioned JSON document per profile in localStorage plus a profile list (`liftbook_profiles_v1`); no backend
 - Tests: Vitest for pure domain logic; device-only behavior via manual iPhone checklist
 
 ## Commands

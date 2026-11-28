@@ -6,9 +6,10 @@ import { type AppState, emptyState } from '../domain/types';
 export interface KeyValueStorage {
   getItem(key: string): string | null;
   setItem(key: string, value: string): void;
+  removeItem(key: string): void;
 }
 
-/** Key name is fixed; the schema version lives inside the document. */
+/** Key of the first profile's document; the schema version lives inside the document. Other profiles use their own key. */
 export const STATE_KEY = 'liftbook_state_v1';
 export const CORRUPT_KEY_PREFIX = 'liftbook_state_corrupt_';
 export const SIZE_WARNING_BYTES = 3 * 1024 * 1024;
@@ -19,8 +20,8 @@ export type LoadResult =
   /** Stored data was unreadable; it was copied to `preserved_key` and an empty state is used. */
   | { status: 'corrupt'; state: AppState; preserved_key: string | null };
 
-export function loadState(storage: KeyValueStorage, now: number = Date.now()): LoadResult {
-  const raw = storage.getItem(STATE_KEY);
+export function loadState(storage: KeyValueStorage, now: number = Date.now(), key: string = STATE_KEY): LoadResult {
+  const raw = storage.getItem(key);
   if (raw === null) return { status: 'empty', state: emptyState() };
   try {
     const parsed = migrateState(JSON.parse(raw));
@@ -28,10 +29,10 @@ export function loadState(storage: KeyValueStorage, now: number = Date.now()): L
   } catch {
     // fall through to preserve the raw value
   }
-  const key = `${CORRUPT_KEY_PREFIX}${now}`;
+  const preserved = `${CORRUPT_KEY_PREFIX}${now}`;
   try {
-    storage.setItem(key, raw);
-    return { status: 'corrupt', state: emptyState(), preserved_key: key };
+    storage.setItem(preserved, raw);
+    return { status: 'corrupt', state: emptyState(), preserved_key: preserved };
   } catch {
     return { status: 'corrupt', state: emptyState(), preserved_key: null };
   }
@@ -39,10 +40,10 @@ export function loadState(storage: KeyValueStorage, now: number = Date.now()): L
 
 export type SaveResult = { ok: true; size_bytes: number; near_limit: boolean } | { ok: false };
 
-export function saveState(storage: KeyValueStorage, state: AppState): SaveResult {
+export function saveState(storage: KeyValueStorage, state: AppState, key: string = STATE_KEY): SaveResult {
   const text = JSON.stringify(state);
   try {
-    storage.setItem(STATE_KEY, text);
+    storage.setItem(key, text);
   } catch {
     return { ok: false };
   }

@@ -4,19 +4,8 @@ import { activeSession, completeSet, runningSession, startSession } from '../dom
 import { t, unwrap } from '../domain/test-helpers';
 import { emptyState } from '../domain/types';
 import sampleBackupV1 from '../../data/sample/sample-backup-v1.json?raw';
-import { CORRUPT_KEY_PREFIX, type KeyValueStorage, loadState, STATE_KEY, saveState } from './local-store';
-
-class MemoryStorage implements KeyValueStorage {
-  data = new Map<string, string>();
-  failWrites = false;
-  getItem(key: string) {
-    return this.data.get(key) ?? null;
-  }
-  setItem(key: string, value: string) {
-    if (this.failWrites) throw new Error('QuotaExceededError');
-    this.data.set(key, value);
-  }
-}
+import { CORRUPT_KEY_PREFIX, loadState, STATE_KEY, saveState } from './local-store';
+import { MemoryStorage } from './test-storage';
 
 describe('Requirement: Immediate persistence', () => {
   test('Scenario: Reload during workout', () => {

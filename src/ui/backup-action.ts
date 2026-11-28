@@ -6,7 +6,7 @@ import type { Store } from './store';
 export function saveBackup(store: Store): Promise<SaveOutcome> {
   const now = Date.now();
   const text = serializeBackup(createBackup(store.getState(), now));
-  return saveTextFile(backupFileName(now), text).then((outcome) => {
+  return saveTextFile(backupFileName(now, store.backupLabel), text).then((outcome) => {
     if (outcome !== 'cancelled') store.run((s) => markBackedUp(s, now));
     return outcome;
   });

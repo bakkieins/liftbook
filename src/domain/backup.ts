@@ -20,10 +20,18 @@ export function serializeBackup(backup: Backup): string {
 }
 
 /** File name with the device's local date, e.g. liftbook-backup-2026-11-28.json */
-export function backupFileName(now: number): string {
+/** With a profile label (two or more profiles, design P6) the name tells whose backup it is. */
+export function backupFileName(now: number, profileLabel: string | null = null): string {
   const d = new Date(now);
   const pad = (n: number) => String(n).padStart(2, '0');
-  return `liftbook-backup-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`;
+  const slug = profileLabel
+    ?.normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  const label = slug ? `${slug}-` : '';
+  return `liftbook-backup-${label}${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`;
 }
 
 export function markBackedUp(state: AppState, now: number): AppState {

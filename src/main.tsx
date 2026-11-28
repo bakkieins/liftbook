@@ -1,5 +1,5 @@
 import './ui/styles.css';
 import { render } from 'preact';
-import { App } from './ui/App';
+import { Root } from './ui/Root';
 
-render(<App />, document.getElementById('app')!);
+render(<Root />, document.getElementById('app')!);

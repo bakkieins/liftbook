@@ -95,7 +95,10 @@ export type ErrorCode =
   | 'confirm_required'
   | 'invalid_backup'
   | 'invalid_time'
-  | 'reopen_expired';
+  | 'reopen_expired'
+  | 'name_taken'
+  | 'profile_active'
+  | 'switch_blocked';
 
 export type Result<T = AppState> = { ok: true; value: T } | { ok: false; error: ErrorCode };
 

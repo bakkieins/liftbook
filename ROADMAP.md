@@ -9,7 +9,7 @@ Each milestone is one OpenSpec change (`openspec/changes/<name>`). It is done wh
 |---|---|---|---|---|
 | 0 | `setup-openspec` | none (tooling) | OpenSpec initialized, constitution in `openspec/config.yaml`, decisions 0001 and 0002 recorded | done |
 | 1 | `add-workout-mvp` | training-plan, workout-session, rest-timer, data-safety, app-shell | Plan, session, rest timer, backup work on the iPhone; gym feedback (groups 12, 13) shipped; iPhone checklist 9.1 done; archived | doing |
-| 2 | `add-workout-history` | workout-history | Past workouts listed and openable; "Workout done" can be undone; sets, times and exercises editable afterwards with times re-estimated from usual rest and set durations; exercise renamed for this session only during a workout (gym feedback 15, 19, 20, 21, 22) | todo |
+| 2 | `add-workout-history` | workout-history, workout-session | History tab; sets and start/end times of past workouts editable, sets completed afterwards get estimated times; delete; undo finish on the summary; rename an exercise for today (gym feedback 15, 19, 20, 21, 22) | proposed |
 | 3 | `add-progress-charts` | progress | Weight per exercise and volume per day over time; tapping an exercise opens its chart (feedback 18) | todo |
 | 4 | `add-android-support` | app-shell | App installs and works on Android Chrome; platform-specific texts | todo |
 | 5 | `add-weight-units` | training-plan, workout-session | kg/lbs switch with conversion (feedback 16) | todo |
@@ -18,11 +18,12 @@ Each milestone is one OpenSpec change (`openspec/changes/<name>`). It is done wh
 | 8 | `add-exercise-swap` | exercise-swap | Replace an exercise in two taps during a session, choice: this session or plan too | todo |
 | 9 | `add-google-health-handoff` | health-handoff | Starting a session reminds to start strength training in Google Health (link/deep link if available) | todo |
 
-Status values: `todo`, `doing`, `done`, `dropped`.
+Status values: `todo`, `proposed`, `doing`, `done`, `dropped`.
 
 ## Later
 - Spike: write strength sessions via Google Health API (`googlehealth.activity_and_fitness.writeonly`); unknown whether personal use works without Google's restricted-scope review.
 - CSV export of sets for the personal dashboard (`data/manifest.json`).
+- Add a past workout that was done without the app (backfill).
 - Automatic off-device backup (Google Drive appDataFolder or CloudKit), after research.
 - Lock-screen rest alarm / live notification: not possible for iPhone web apps (no Live Activities, notifications need a push server); depends on Spike 0 (Shortcuts timer) (feedback 9).
 - German UI locale.

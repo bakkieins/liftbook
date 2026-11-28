@@ -105,13 +105,18 @@ The user SHALL be able to add any number of sets to an exercise in the session a
 - **THEN** the exercise has one set with empty weight and reps
 
 ### Requirement: Reorder exercises for today
-The user SHALL be able to reorder the exercises of the running session by drag and drop. The new order SHALL apply to this session only; the plan order stays unchanged and is used for the next session.
+The user SHALL be able to reorder the exercises of the running session by drag and drop. The new order SHALL apply to this session only; the plan order stays unchanged and is used for the next session. Dragging SHALL start only after the user briefly holds the exercise's drag handle; a swipe that scrolls the page SHALL never reorder exercises.
 
 #### Scenario: Machine taken
 - **GIVEN** a session with "Bench press", "Incline dumbbell press", "Cable fly"
 - **WHEN** the user drags "Cable fly" to the first position
 - **THEN** the session shows "Cable fly", "Bench press", "Incline dumbbell press"
 - **AND** the next session of that day starts in plan order
+
+#### Scenario: Scrolling does not reorder
+- **GIVEN** a running session
+- **WHEN** the user swipes over an exercise's drag handle to scroll without holding it first
+- **THEN** the page scrolls and the exercise order is unchanged
 
 ### Requirement: Total workout timer
 The system SHALL show the elapsed time since the session started while it is running, computed from timestamps so that it stays correct after the app was in the background or closed.

@@ -36,6 +36,14 @@ The system SHALL let the user add, rename, delete and reorder exercises within a
 - **WHEN** the user tries to save an exercise with an empty or whitespace-only name
 - **THEN** the system does not save it and indicates that a name is required
 
+### Requirement: Deliberate reordering
+Reordering days and exercises in the plan SHALL start only after the user briefly holds the item's drag handle; a swipe that scrolls the page SHALL never reorder the plan.
+
+#### Scenario: Scrolling the plan does not reorder
+- **GIVEN** the days "Push A", "Pull A", "Legs A"
+- **WHEN** the user swipes over the drag handle of "Pull A" to scroll without holding it first
+- **THEN** the page scrolls and the order stays "Push A", "Pull A", "Legs A"
+
 ### Requirement: Exercise rest time and starting sets
 Each exercise SHALL have a rest time in seconds and a starting number of sets used when the exercise has no history. Defaults are 90 seconds and 3 sets. A starting weight is optional. Target reps are optional and SHALL be either a single number or a range from a lower to an upper bound, entered as "from" and "to".
 

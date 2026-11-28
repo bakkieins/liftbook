@@ -65,7 +65,7 @@ AppState
 - Average interval = mean of the differences between consecutive completion times, sorted.
 
 ### D6 Drag and drop
-SortableJS with a drag handle per exercise row. On drop, the DOM move is reverted and a reorder action is dispatched, so Preact stays the only owner of the DOM. The same component reorders days and exercises in the plan editor. Alternatives: native HTML5 drag and drop (unreliable with touch on iOS), custom pointer handling (more code, more edge cases), up/down buttons (not what the user asked for; kept as fallback if dragging fails on the device).
+SortableJS with a drag handle per exercise row, placed at the right edge of the card header (scrolling thumbs mostly rest on the left; first gym test showed accidental drags with a left handle). On touch, dragging starts after a 300 ms hold (`delay: 300`, `delayOnTouchOnly: true`, `touchStartThreshold: 5`), so a scroll swipe that starts on the handle cancels the drag. On drop, the DOM move is reverted and a reorder action is dispatched, so Preact stays the only owner of the DOM. The same component reorders days and exercises in the plan editor. Alternatives: native HTML5 drag and drop (unreliable with touch on iOS), custom pointer handling (more code, more edge cases), up/down buttons (not what the user asked for; kept as fallback if dragging fails on the device).
 
 ### D7 Rest signal
 - Visual: the rest bar turns into a full-width "Rest over" state with the overrun time.

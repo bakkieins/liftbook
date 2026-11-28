@@ -55,7 +55,7 @@
 
 - [x] 8.1 Add the GitHub Actions workflow for GitHub Pages (build, upload, deploy on push to main); verify it is valid YAML and the build step runs locally
 - [x] 8.2 Run the privacy-review agent on the repository; verify it reports no secrets or personal data
-- [ ] 8.3 After the user's explicit go: create the public repo `liftbook`, push, enable Pages; verify the app loads from the Pages URL on the iPhone (deployed 2026-11-28 to https://bakkieins.github.io/liftbook/, HTTP checks green; iPhone load pending)
+- [x] 8.3 After the user's explicit go: create the public repo `liftbook`, push, enable Pages; verify the app loads from the Pages URL on the iPhone (deployed 2026-11-28 to https://bakkieins.github.io/liftbook/, HTTP checks green; iPhone load confirmed by the user training with it)
 
 ## 9. Device verification on iPhone Safari (integration)
 
@@ -75,6 +75,11 @@
 - [x] 11.3 Write failing tests for "No history with a rep range" and "Target shown with values from last session", then pre-fill the lower bound and copy the target into the session; verify the tests pass
 - [x] 11.4 Show "from" and "to" fields in the plan editor and the target with the rest time on the exercise card; verify in the browser at 390 px width (done: schema 1 sample upgraded in the browser, 6–10 saved, "to" 4 rejected, card shows "6–10 reps · Rest 3:00")
 - [x] 11.5 Update the user's private plan file with the rep ranges from the source plan; deploy and verify the new version is served; verify `npm test`, `npm run typecheck` and `openspec validate add-workout-mvp --strict` are green (done 2026-11-28: private plan has all 30 ranges and parses as a backup; live bundle index-o-IU2jxD.js contains the change and is precached)
+
+## 12. Deliberate reordering (gym feedback; spec: workout-session, training-plan)
+
+- [ ] 12.1 Move the drag handles to the right edge of exercise cards, plan days and plan exercises, and require a 300 ms hold on touch before dragging; verify in the browser at 390 px with touch emulation that a quick swipe on the handle does not reorder and a hold-and-drag does ("Scrolling does not reorder", "Scrolling the plan does not reorder", "Machine taken")
+- [ ] 12.2 Deploy and verify the new version is served; verify `npm test`, `npm run typecheck` and `openspec validate add-workout-mvp --strict` are green
 
 ## Workflow follow-up
 

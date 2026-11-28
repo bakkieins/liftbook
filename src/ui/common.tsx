@@ -51,9 +51,10 @@ export function Field({ value, onCommit, inputMode = 'text', placeholder, class:
   const [invalid, setInvalid] = useState(false);
   useEffect(() => setDraft(value), [value]);
 
-  const commit = () => {
-    if (draft === value) return;
-    if (onCommit(draft)) return;
+  // Reads the input's own value: state may not be rendered yet when blur follows input immediately.
+  const commit = (text: string) => {
+    if (text === value) return;
+    if (onCommit(text)) return;
     setDraft(value);
     setInvalid(true);
     setTimeout(() => setInvalid(false), 1200);
@@ -75,7 +76,7 @@ export function Field({ value, onCommit, inputMode = 'text', placeholder, class:
         setTimeout(() => input.select(), 0);
       }}
       onInput={(e) => setDraft((e.target as HTMLInputElement).value)}
-      onBlur={commit}
+      onBlur={(e) => commit((e.target as HTMLInputElement).value)}
       onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()}
     />
   );

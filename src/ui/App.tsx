@@ -55,7 +55,10 @@ export function App() {
             onWorkoutStart={() => void requestPersistence().then(setStatus)}
           />}
         {tab === 'plan' && <PlanScreen store={store} confirm={setRequest} />}
-        {tab === 'history' && <HistoryScreen store={store} confirm={setRequest} />}
+        {/* Kept mounted so an unsaved edit survives a tab switch (design H8). */}
+        <div hidden={tab !== 'history'}>
+          <HistoryScreen store={store} confirm={setRequest} />
+        </div>
         {tab === 'data' && <DataScreen store={store} status={status} confirm={setRequest} />}
       </main>
 

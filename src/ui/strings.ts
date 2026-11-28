@@ -33,6 +33,8 @@ export const strings = {
     finishEmptyText: 'This workout will be discarded.',
     finishEmptyConfirm: 'Discard workout',
     removeSet: 'Remove set',
+    done: 'Completed',
+    notDone: 'Not completed',
     renameForToday: 'Rename for today (plan stays unchanged)',
     dragHandle: 'Drag to reorder',
     autoEnded: 'Ended automatically after 10 minutes without a set. Complete a set to continue.',
@@ -86,6 +88,12 @@ export const strings = {
     delete: 'Delete workout',
     deleteTitle: 'Delete this workout?',
     deleteText: 'This cannot be undone. Older backups still contain it.',
+    edit: 'Edit',
+    save: 'Save',
+    cancel: 'Cancel',
+    discardTitle: 'Discard changes?',
+    discardText: 'Your changes to this workout will be lost.',
+    discard: 'Discard',
   },
 
   data: {

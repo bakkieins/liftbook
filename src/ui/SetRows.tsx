@@ -14,7 +14,36 @@ export interface SetHandlers {
   add: () => void;
 }
 
-export function SetRows({ exercise, currentSetId, on }: { exercise: SessionExercise; currentSetId?: string | null; on: SetHandlers }) {
+export function SetRows({
+  exercise,
+  currentSetId,
+  on,
+  readOnly = false,
+}: {
+  exercise: SessionExercise;
+  currentSetId?: string | null;
+  on: SetHandlers;
+  readOnly?: boolean;
+}) {
+  if (readOnly) {
+    return (
+      <div class="sets">
+        {exercise.sets.map((set, index) => (
+          <div key={set.id} class={`set-row read-only ${set.completed_at ? 'done' : ''}`}>
+            <span class="set-index">{index + 1}</span>
+            <span class="value reps">{set.reps ?? '–'}</span>
+            <span class="times">×</span>
+            <span class="value weight">{set.weight_kg === null ? '–' : formatWeightKg(set.weight_kg)}</span>
+            <span class="unit">{W.kg}</span>
+            <span class={`check ${set.completed_at ? 'checked' : ''}`} aria-label={set.completed_at ? W.done : W.notDone}>
+              ✓
+            </span>
+            <span />
+          </div>
+        ))}
+      </div>
+    );
+  }
   return (
     <>
       <div class="sets">

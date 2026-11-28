@@ -7,6 +7,7 @@ import {
   finishedSessions,
   removePastSet,
   renameSessionExercise,
+  saveSessionEdit,
   reopenSession,
   setSessionTimes,
   uncompletePastSet,
@@ -274,5 +275,31 @@ describe('Requirement: Rename an exercise for today', () => {
   test('Scenario: Empty name rejected', () => {
     const state = running();
     expectError(renameSessionExercise(state, activeSession(state)!.exercises[0]!.exercise_id, '   '), 'name_required');
+  });
+});
+
+describe('Requirement: Explicit edit mode', () => {
+  const base = () => workout(plan({ 'Push A': [{ name: 'Bench press', start_sets: 1 }] }), 'Push A', { 'Bench press': [[80, 8, '18:05']] }, t('18:00'), t('18:43'));
+
+  test('Scenario: Save applies all changes', () => {
+    const state = base();
+    const original = lastSession(state);
+    const e = ex(original, 'Bench press');
+    // edits run against a draft state; only the resulting session is kept
+    let draftState = unwrap(updatePastSet(state, original.id, e.exercise_id, e.sets[0]!.id, { weight_kg: '82.5' }));
+    draftState = unwrap(setSessionTimes(draftState, original.id, t('18:00'), t('18:50')));
+    const draft = lastSession(draftState);
+    expect(lastSession(state)).toBe(original); // nothing stored yet
+    const saved = unwrap(saveSessionEdit(state, draft));
+    expect(ex(lastSession(saved), 'Bench press').sets[0]!.weight_kg).toBe(82.5);
+    expect(lastSession(saved).ended_at).toBe(iso(t('18:50')));
+  });
+
+  test('Save rejects a deleted or running workout and an end before the start', () => {
+    const state = base();
+    const session = lastSession(state);
+    expectError(saveSessionEdit(state, { ...session, id: 'gone' }), 'not_found');
+    expectError(saveSessionEdit(state, { ...session, ended_at: null }), 'not_found');
+    expectError(saveSessionEdit(state, { ...session, ended_at: iso(t('17:00')) }), 'invalid_time');
   });
 });

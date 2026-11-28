@@ -129,6 +129,14 @@ export function deleteSession(state: AppState, sessionId: Id, confirmed: boolean
   });
 }
 
+/** Store an edited copy of a finished workout (design H8). */
+export function saveSessionEdit(state: AppState, draft: Session): Result {
+  const stored = state.sessions.find((s) => s.id === draft.id);
+  if (!stored || stored.ended_at === null || draft.ended_at === null) return fail('not_found');
+  if (ms(draft.ended_at) <= ms(draft.started_at)) return fail('invalid_time');
+  return ok(replaceSession(state, draft));
+}
+
 // ---- undo finish, rename for today (spec: workout-session) ----
 
 function lastCompletion(session: Session): number | null {

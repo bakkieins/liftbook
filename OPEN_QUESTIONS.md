@@ -7,7 +7,7 @@ Questions Claude asked that are still unanswered. Resurfaced automatically at se
 - [ ] 2026-11-23 · Does Google Health allow writing exercise sessions for personal use without the restricted-scope review? · decides whether a Google Health API integration is feasible later
 - [ ] 2026-11-28 · Spike 0: does `shortcuts://run-shortcut?name=...` started from the home-screen web app run a native Clock timer, and does it return to the app? · decides the locked-phone rest alarm
 - [ ] 2026-11-28 · Spike 0: does the Google Health iOS app offer Shortcuts actions to start/stop an exercise? · decides Google Health start/stop
-- [ ] 2026-11-28 · Rename the app ("Simple Lift" / "Simplift")? · new URL means re-adding the home-screen icon and moving data via backup/restore (each iPhone home-screen app has its own storage); name availability unchecked
+- [ ] 2026-11-28 · Rename the app ("Simple Lift" / "Simplift")? · researched 2026-11-28: "Liftbook" collides with an identical iPhone app (LiftBook - Workout Log, liftbook.app); "Simple Lift" collides with simpleLift: Workout Tracker (App Store) and SimpleLifts (web) plus a pending US mark; "Simplift" had no app/mark found (simplift.com parked; reads like "simplify"); EU/DE registers unchecked. Options: display name only vs. full rename (URL change, backup/restore)
 
 ## Answered
 - [x] 2026-11-23 · Rest time: one or two values per exercise? → one value per exercise, rest between sets; no timer between exercises

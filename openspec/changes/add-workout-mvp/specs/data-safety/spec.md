@@ -19,20 +19,31 @@ Every change to the plan or a session SHALL be stored on the device before the n
 - **THEN** the system shows a persistent error that data is not being saved and suggests creating a backup
 
 ### Requirement: Persistence warnings
-The system SHALL request persistent storage from the browser. It SHALL show a visible warning when it is not running as an installed home-screen app or when persistent storage was not granted.
+The system SHALL request persistent storage on start and again when a workout starts. It SHALL show a visible warning banner only when it is not running as an installed home-screen app. When installed but persistent storage was not granted, it SHALL show no banner and instead state on the data screen that data is saved on the device and backups protect against device storage running out.
 
 #### Scenario: Opened in a browser tab
 - **WHEN** the app is opened in a regular browser tab instead of from the home screen
 - **THEN** a warning explains that data may be deleted and how to add the app to the home screen
 
-### Requirement: Backup export
-The system SHALL let the user save a backup file containing the complete plan and all sessions, through the device's share sheet when available and as a file download otherwise. After a session ends, the summary SHALL offer this action. The system SHALL show the date of the last backup.
+#### Scenario: Installed but persistence denied
+- **GIVEN** the app runs from the home screen and the browser did not grant persistent storage
+- **WHEN** the app starts
+- **THEN** no warning banner is shown
+- **AND** the data screen states that data is saved on this device and recommends backups
 
-#### Scenario: Backup after a workout
-- **GIVEN** a session just ended
-- **WHEN** the user taps save backup on the summary
-- **THEN** a backup file named with the current date is offered for saving
-- **AND** the last backup date shows today
+### Requirement: Backup export
+The system SHALL let the user save a backup file containing the complete plan and all sessions, through the device's share sheet when available and as a file download otherwise. Finishing a workout SHALL immediately offer this backup; the summary SHALL keep offering it. The system SHALL show the date of the last backup.
+
+#### Scenario: Backup when finishing a workout
+- **GIVEN** a running session with completed sets
+- **WHEN** the user taps finish workout
+- **THEN** the session ends and a backup file named with the current date is offered for saving right away
+- **AND** after saving, the last backup date shows today
+
+#### Scenario: Backup offer dismissed
+- **GIVEN** the user finished a workout and dismissed the backup offer
+- **WHEN** the summary is shown
+- **THEN** it still offers save backup and the last backup date is unchanged
 
 #### Scenario: Backup content
 - **GIVEN** a plan with six days and ten ended sessions

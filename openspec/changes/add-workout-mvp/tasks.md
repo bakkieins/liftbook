@@ -59,8 +59,14 @@
 
 ## 9. Device verification on iPhone Safari (integration)
 
-- [ ] 9.1 Manual checklist from the home-screen install, each item ticked with its outcome: "Add to home screen", "Gym without reception", "Long rest", "Re-acquire after returning", "Rest over" (sound with silent switch off/on, with YouTube Music playing), "Opened in a browser tab", "Backup after a workout" via share sheet to Files, "Machine taken" drag gesture, "Update available mid-workout"; record the audio outcome in design D7
+- [ ] 9.1 Manual checklist from the home-screen install, each item ticked with its outcome: "Add to home screen", "Gym without reception", "Long rest", "Re-acquire after returning", "Rest over" (sound with silent switch off/on, with YouTube Music playing), "Opened in a browser tab", "Backup when finishing a workout" via share sheet to Files, "Installed but persistence denied" (no banner), "Machine taken" drag gesture, "Update available mid-workout"; record the audio outcome in design D7
 - [x] 9.2 Run `npm test`, `npm run typecheck` and `openspec validate add-workout-mvp --strict`; verify all green
+
+## 10. Revisions after first device feedback (data-safety)
+
+- [ ] 10.1 Implement the banner decision as a pure function with tests "Opened in a browser tab" and "Installed but persistence denied", show the calm status line on the Data screen, and re-request persistence on the workout-start tap; verify tests pass and no banner shows in a simulated standalone/denied state
+- [ ] 10.2 Open the backup share/download directly from the finish tap and keep the summary button, with checks for "Backup when finishing a workout" and "Backup offer dismissed" in the browser (download fallback captured); verify last backup date updates only after saving
+- [ ] 10.3 Deploy and verify on the Pages URL that the new version is served (service worker update); verify `npm test`, `npm run typecheck` and `openspec validate add-workout-mvp --strict` are green
 
 ## Workflow follow-up
 

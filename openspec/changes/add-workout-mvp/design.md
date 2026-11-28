@@ -79,8 +79,9 @@ SortableJS with a drag handle per exercise row. On drop, the DOM move is reverte
 - Wake lock: `navigator.wakeLock.request("screen")` while a session runs and the page is visible, re-requested on `visibilitychange`. Supported in home-screen apps since iOS 18.4 (WebKit bug 254545).
 
 ### D9 Data safety
-- `navigator.storage.persist()` is requested on first start.
-- Standalone mode is detected via `display-mode: standalone` or `navigator.standalone`. If not standalone or persistence was not granted, a warning banner is shown.
+- `navigator.storage.persist()` is requested on start and again on the workout-start tap. WebKit grants persistence by undisclosed heuristics without a prompt; on the user's iPhone it was denied even as a home-screen app ([WebKit storage policy](https://webkit.org/blog/14403/updates-to-storage-policy/)). Home-screen apps are exempt from the 7-day deletion cap ([WebKit tracking prevention](https://webkit.org/tracking-prevention/)), so a denial there only leaves eviction under device storage pressure.
+- Standalone mode is detected via `display-mode: standalone` or `navigator.standalone`. Only a non-standalone launch shows the warning banner; standalone with persistence denied shows a calm status line on the Data screen. The decision is a pure function, unit-tested.
+- Finish opens the share sheet with the backup in the same tap handler, so the browser's user-activation requirement for `navigator.share` is met; an auto-ended session has no tap and relies on the summary button.
 - Backup: JSON `{ format: "liftbook-backup", schema_version, exported_at, data }`, file name `liftbook-backup-YYYY-MM-DD.json`, shared with `navigator.share({ files })` when `canShare` allows it, otherwise downloaded.
 - Restore: file input, then a hand-written structural validator (no schema library), then an in-app confirmation, then replace. A failed write shows a persistent error banner.
 

@@ -69,6 +69,11 @@ export function Field({ value, onCommit, inputMode = 'text', placeholder, class:
       placeholder={placeholder}
       aria-label={ariaLabel}
       value={draft}
+      onFocus={(e) => {
+        // Select the value so typing replaces it; deferred because iOS resets the selection after focus.
+        const input = e.target as HTMLInputElement;
+        setTimeout(() => input.select(), 0);
+      }}
       onInput={(e) => setDraft((e.target as HTMLInputElement).value)}
       onBlur={commit}
       onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()}

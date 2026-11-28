@@ -37,9 +37,20 @@ function v1ToV2(doc: Obj): Obj {
   return { ...doc, schema_version: 2, plan, sessions };
 }
 
+/** Schema 3 records the plan's starting sets as `target_sets` in each session exercise. */
+function v2ToV3(doc: Obj): Obj {
+  const sessions = mapArray(doc.sessions, (session) =>
+    isObject(session)
+      ? { ...session, exercises: mapArray(session.exercises, (ex) => (isObject(ex) ? { ...ex, target_sets: null } : ex)) }
+      : session,
+  );
+  return { ...doc, schema_version: 3, sessions };
+}
+
 /** Returns the document in the current schema; unknown input is returned unchanged for validation to reject. */
 export function migrateState(raw: unknown): unknown {
-  if (!isObject(raw)) return raw;
-  if (raw.schema_version === 1) return v1ToV2(raw);
-  return raw;
+  let doc = raw;
+  if (isObject(doc) && doc.schema_version === 1) doc = v1ToV2(doc);
+  if (isObject(doc) && doc.schema_version === 2) doc = v2ToV3(doc);
+  return doc;
 }

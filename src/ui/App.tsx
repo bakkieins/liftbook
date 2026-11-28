@@ -1,6 +1,6 @@
 // App frame: tabs, banners, confirm dialog, wake lock and update wiring.
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { runningSession } from '../domain/session';
+import { activeSession, runningSession } from '../domain/session';
 import { requestPersistence, type StorageStatus } from '../platform/environment';
 import { storageNotice } from '../platform/storage-notice';
 import { setupUpdates } from '../platform/updates';
@@ -41,6 +41,12 @@ export function App() {
       </div>
 
       <main class="content">
+        {!(tab === 'workout' && activeSession(store.state)) && (
+          <header class="brand">
+            <img src={`${import.meta.env.BASE_URL}icon-192.png`} alt="" width={28} height={28} />
+            <span>{strings.appName}</span>
+          </header>
+        )}
         {tab === 'workout' && <WorkoutScreen
             store={store}
             confirm={setRequest}

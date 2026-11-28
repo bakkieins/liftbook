@@ -5,6 +5,7 @@ import {
   addSet,
   applyAutoEnd,
   completeSet,
+  currentSet,
   dismissSession,
   elapsedMs,
   finishSession,
@@ -141,6 +142,7 @@ describe('Requirement: Pre-filled sets from the last session', () => {
     const ex = exercise(state, 'Overhead press');
     expect(ex.sets.map((s) => [s.weight_kg, s.reps])).toEqual([[40, 6], [40, 6], [40, 6]]);
     expect([ex.target_reps_min, ex.target_reps_max]).toEqual([6, 10]);
+    expect(ex.target_sets).toBe(3);
   });
 
   test('Scenario: Target shown with values from last session', () => {
@@ -150,6 +152,7 @@ describe('Requirement: Pre-filled sets from the last session', () => {
     const ex = exercise(state, 'Bench press');
     expect(ex.sets.map((s) => [s.weight_kg, s.reps])).toEqual([[80, 9]]);
     expect([ex.target_reps_min, ex.target_reps_max]).toEqual([6, 10]);
+    expect(ex.target_sets).toBe(3);
   });
 
   test('Scenario: Last session of another day is ignored', () => {
@@ -181,6 +184,45 @@ describe('Requirement: Pre-filled sets from the last session', () => {
     state = unwrap(startSession(state, dayId, t('12:00')));
     expect(exercise(state, 'Barbell bench press').sets[0]!.weight_kg).toBe(80);
     expect(state.sessions[0]!.exercises[0]!.name).toBe('Bench press');
+  });
+});
+
+describe('Requirement: Current set', () => {
+  function started(): AppState {
+    const state = plan({ 'Push A': [{ name: 'Bench press', start_sets: 3 }, { name: 'Cable fly', start_sets: 2 }] });
+    return unwrap(startSession(state, dayIdByName(state, 'Push A'), t('18:00')));
+  }
+  const complete = (state: AppState, name: string, index: number, at: string) => {
+    const ex = exercise(state, name);
+    return unwrap(completeSet(state, ex.exercise_id, ex.sets[index]!.id, t(at)));
+  };
+
+  test('Scenario: Next set highlighted', () => {
+    let state = started();
+    state = complete(state, 'Bench press', 0, '18:03');
+    state = complete(state, 'Bench press', 1, '18:06');
+    expect(currentSet(active(state))).toEqual({ exercise_id: exercise(state, 'Bench press').exercise_id, set_id: exercise(state, 'Bench press').sets[2]!.id });
+  });
+
+  test('Scenario: Highlight moves on', () => {
+    let state = started();
+    for (const [i, at] of [[0, '18:03'], [1, '18:06'], [2, '18:09']] as const) state = complete(state, 'Bench press', i, at);
+    expect(currentSet(active(state))).toEqual({ exercise_id: exercise(state, 'Cable fly').exercise_id, set_id: exercise(state, 'Cable fly').sets[0]!.id });
+  });
+
+  test('Today\'s order decides, and an earlier open set wins', () => {
+    let state = started();
+    state = unwrap(reorderExercises(state, 1, 0));
+    expect(currentSet(active(state))!.exercise_id).toBe(exercise(state, 'Cable fly').exercise_id);
+    state = complete(state, 'Cable fly', 1, '18:03');
+    expect(currentSet(active(state))!.set_id).toBe(exercise(state, 'Cable fly').sets[0]!.id);
+  });
+
+  test('Scenario: All sets completed', () => {
+    let state = started();
+    for (const [i, at] of [[0, '18:03'], [1, '18:06'], [2, '18:09']] as const) state = complete(state, 'Bench press', i, at);
+    for (const [i, at] of [[0, '18:12'], [1, '18:15']] as const) state = complete(state, 'Cable fly', i, at);
+    expect(currentSet(active(state))).toBeNull();
   });
 });
 

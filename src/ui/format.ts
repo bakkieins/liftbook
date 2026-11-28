@@ -22,6 +22,11 @@ export function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
 }
 
+/** 24-hour local time, e.g. "18:02" */
+export function formatTime(iso: string): string {
+  return new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+}
+
 export function formatVolume(kg: number): string {
   return `${Math.round(kg).toLocaleString('en-US')} kg`;
 }

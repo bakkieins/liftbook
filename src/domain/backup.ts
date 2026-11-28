@@ -38,7 +38,10 @@ export function parseBackup(text: string): Result<AppState> {
     return fail('invalid_backup');
   }
   if (!isObject(raw) || raw.format !== BACKUP_FORMAT) return fail('invalid_backup');
-  if (raw.schema_version !== 1 && raw.schema_version !== SCHEMA_VERSION) return fail('invalid_backup');
+  const version = raw.schema_version;
+  if (typeof version !== 'number' || !Number.isInteger(version) || version < 1 || version > SCHEMA_VERSION) {
+    return fail('invalid_backup');
+  }
   const data = migrateState(raw.data);
   if (!isAppState(data)) return fail('invalid_backup');
   return ok(data);
@@ -86,6 +89,7 @@ const isSessionExercise = (v: unknown): boolean =>
   isString(v.exercise_id) &&
   isString(v.name) &&
   isWhole(v.rest_s) &&
+  isNullableWhole(v.target_sets) &&
   isRepTarget(v.target_reps_min, v.target_reps_max) &&
   isArrayOf(v.sets, isSet);
 

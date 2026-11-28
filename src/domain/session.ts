@@ -54,6 +54,15 @@ const completedSets = (session: Session): SetEntry[] =>
 
 export const hasCompletedSet = (session: Session): boolean => completedSets(session).length > 0;
 
+/** The set to do next: first open set of the first exercise (today's order) that has one. */
+export function currentSet(session: Session): { exercise_id: Id; set_id: Id } | null {
+  for (const exercise of session.exercises) {
+    const open = exercise.sets.find((s) => s.completed_at === null);
+    if (open) return { exercise_id: exercise.exercise_id, set_id: open.id };
+  }
+  return null;
+}
+
 // ---- helpers ----
 
 function replaceSession(state: AppState, session: Session): AppState {
@@ -76,6 +85,7 @@ function buildExercises(state: AppState, day: TrainingDay, newId: NewId): Sessio
       exercise_id: planned.id,
       name: planned.name,
       rest_s: planned.rest_s,
+      target_sets: planned.start_sets,
       target_reps_min: planned.target_reps_min,
       target_reps_max: planned.target_reps_max,
       sets,

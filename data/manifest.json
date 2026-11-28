@@ -11,10 +11,10 @@
       "contains_personal_data": false,
       "schema": {
         "format": "string, always \"liftbook-backup\"",
-        "schema_version": "integer, currently 2 (1 is upgraded on restore)",
+        "schema_version": "integer, currently 3 (1 and 2 are upgraded on restore)",
         "exported_at": "ISO 8601 timestamp",
         "data.plan.days[]": "id, name, exercises[] (id, name, rest_s, start_sets, target_reps_min, target_reps_max, start_weight_kg)",
-        "data.sessions[]": "id, day_id, day_name, started_at, ended_at, end_reason (user|auto), exercises[] (exercise_id, name, rest_s, target_reps_min, target_reps_max, sets[] (id, weight_kg, reps, completed_at))",
+        "data.sessions[]": "id, day_id, day_name, started_at, ended_at, end_reason (user|auto), exercises[] (exercise_id, name, rest_s, target_sets, target_reps_min, target_reps_max, sets[] (id, weight_kg, reps, completed_at))",
         "data.active_session_id": "string or null",
         "data.rest": "null or { started_at, duration_s }",
         "data.last_backup_at": "ISO 8601 timestamp or null"

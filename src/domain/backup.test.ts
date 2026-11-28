@@ -74,7 +74,7 @@ describe('Requirement: Older data formats are upgraded', () => {
   test('Scenario: Backup from an earlier version', () => {
     const current = unwrap(addDay(emptyState(), 'Current day'));
     const restored = unwrap(restoreBackup(current, sampleBackupV1, true));
-    expect(restored.schema_version).toBe(2);
+    expect(restored.schema_version).toBe(3);
     expect(restored.plan.days.map((d) => d.name)).toEqual(['Push A', 'Pull A']);
     const bench = restored.plan.days[0]!.exercises[0]!;
     expect([bench.target_reps_min, bench.target_reps_max]).toEqual([8, 8]);
@@ -82,9 +82,21 @@ describe('Requirement: Older data formats are upgraded', () => {
     const logged = restored.sessions[0]!.exercises[0]!;
     expect(logged.sets.map((s) => [s.weight_kg, s.reps])).toEqual([[40, 10], [60, 8], [60, 8], [57.5, 7]]);
     expect([logged.target_reps_min, logged.target_reps_max]).toEqual([null, null]);
+    expect(logged.target_sets).toBeNull();
+  });
+
+  test('Backup in schema 2 (rep ranges, no target sets)', () => {
+    const v2 = JSON.parse(sampleBackup);
+    v2.schema_version = 2;
+    v2.data.schema_version = 2;
+    for (const e of v2.data.sessions[0].exercises) delete e.target_sets;
+    const restored = unwrap(restoreBackup(emptyState(), JSON.stringify(v2), true));
+    expect(restored.schema_version).toBe(3);
+    expect(restored.plan.days[0]!.exercises[0]!.target_reps_max).toBe(10);
+    expect(restored.sessions[0]!.exercises.map((e) => e.target_sets)).toEqual([null, null]);
   });
 
   test('New backups are written in the current format', () => {
-    expect(createBackup(emptyState(), t('20:00')).schema_version).toBe(2);
+    expect(createBackup(emptyState(), t('20:00')).schema_version).toBe(3);
   });
 });

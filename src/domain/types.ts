@@ -1,4 +1,4 @@
-// App state document (schema_version 2). See openspec design D4.
+// App state document (schema_version 3). See openspec design D4.
 // Timestamps are ISO 8601 strings; durations carry their unit in the key.
 
 export type Id = string;
@@ -35,6 +35,8 @@ export interface SessionExercise {
   exercise_id: Id;
   name: string;
   rest_s: number;
+  /** Starting sets from the plan at session start (null for sessions before schema 3). */
+  target_sets: number | null;
   /** Target reps from the plan at session start (null for sessions from schema 1). */
   target_reps_min: number | null;
   target_reps_max: number | null;
@@ -58,7 +60,7 @@ export interface RestState {
   duration_s: number;
 }
 
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 export interface AppState {
   schema_version: typeof SCHEMA_VERSION;

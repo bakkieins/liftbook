@@ -212,4 +212,4 @@ After a session ends, the system SHALL show its training day, date with start an
 #### Scenario: Date and time range
 - **GIVEN** a session on Saturday, 28 November 2026 from 18:02 to 18:45
 - **WHEN** the session ends
-- **THEN** the summary shows "Sat 28 Nov 2026 · 18:02–18:45"
+- **THEN** the summary shows "Sat, 28 Nov 2026 · 18:02–18:45"

@@ -16,7 +16,15 @@ export const strings = {
     rest: 'Rest',
     kg: 'kg',
     reps: 'reps',
-    target: (min: number, max: number) => (min === max ? `${min} reps` : `${min}–${max} reps`),
+    /** "3 × 6–10 reps", "3 sets", "8 reps" or null when nothing is planned. */
+    target: (sets: number | null, min: number | null, max: number | null): string | null => {
+      const reps = min === null || max === null ? null : min === max ? `${min}` : `${min}–${max}`;
+      if (sets !== null && reps !== null) return `${sets} × ${reps} reps`;
+      if (reps !== null) return `${reps} reps`;
+      if (sets !== null) return sets === 1 ? '1 set' : `${sets} sets`;
+      return null;
+    },
+    startedAt: (time: string) => `since ${time}`,
     noExercises: 'This day has no exercises. Add some in the plan.',
     switchConfirmTitle: 'Switch training day?',
     switchConfirmText: 'Completed sets of this workout will be discarded.',
@@ -32,7 +40,7 @@ export const strings = {
   restBar: {
     resting: 'Rest',
     over: 'Rest over',
-    skip: 'Skip',
+    skip: 'Go',
     dismiss: 'OK',
   },
 

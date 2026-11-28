@@ -1,24 +1,48 @@
 {
   "format": "liftbook-backup",
-  "schema_version": 2,
+  "schema_version": 3,
   "exported_at": "2026-01-15T20:00:00.000Z",
   "data": {
-    "schema_version": 2,
+    "schema_version": 3,
     "plan": {
       "days": [
         {
           "id": "day-push-a",
           "name": "Push A",
           "exercises": [
-            { "id": "ex-bench", "name": "Bench press", "rest_s": 180, "start_sets": 3, "target_reps_min": 6, "target_reps_max": 10, "start_weight_kg": 60 },
-            { "id": "ex-incline-db", "name": "Incline dumbbell press", "rest_s": 90, "start_sets": 3, "target_reps_min": 10, "target_reps_max": 10, "start_weight_kg": null }
+            {
+              "id": "ex-bench",
+              "name": "Bench press",
+              "rest_s": 180,
+              "start_sets": 3,
+              "target_reps_min": 6,
+              "target_reps_max": 10,
+              "start_weight_kg": 60
+            },
+            {
+              "id": "ex-incline-db",
+              "name": "Incline dumbbell press",
+              "rest_s": 90,
+              "start_sets": 3,
+              "target_reps_min": 10,
+              "target_reps_max": 10,
+              "start_weight_kg": null
+            }
           ]
         },
         {
           "id": "day-pull-a",
           "name": "Pull A",
           "exercises": [
-            { "id": "ex-row", "name": "Barbell row", "rest_s": 120, "start_sets": 4, "target_reps_min": 8, "target_reps_max": 12, "start_weight_kg": 50 }
+            {
+              "id": "ex-row",
+              "name": "Barbell row",
+              "rest_s": 120,
+              "start_sets": 4,
+              "target_reps_min": 8,
+              "target_reps_max": 12,
+              "start_weight_kg": 50
+            }
           ]
         }
       ]
@@ -36,24 +60,56 @@
             "exercise_id": "ex-bench",
             "name": "Bench press",
             "rest_s": 180,
+            "target_sets": 3,
             "target_reps_min": 6,
             "target_reps_max": 10,
             "sets": [
-              { "id": "set-1", "weight_kg": 40, "reps": 10, "completed_at": "2026-01-15T18:04:00.000Z" },
-              { "id": "set-2", "weight_kg": 60, "reps": 8, "completed_at": "2026-01-15T18:08:00.000Z" },
-              { "id": "set-3", "weight_kg": 60, "reps": 8, "completed_at": "2026-01-15T18:12:00.000Z" },
-              { "id": "set-4", "weight_kg": 57.5, "reps": 7, "completed_at": "2026-01-15T18:16:00.000Z" }
+              {
+                "id": "set-1",
+                "weight_kg": 40,
+                "reps": 10,
+                "completed_at": "2026-01-15T18:04:00.000Z"
+              },
+              {
+                "id": "set-2",
+                "weight_kg": 60,
+                "reps": 8,
+                "completed_at": "2026-01-15T18:08:00.000Z"
+              },
+              {
+                "id": "set-3",
+                "weight_kg": 60,
+                "reps": 8,
+                "completed_at": "2026-01-15T18:12:00.000Z"
+              },
+              {
+                "id": "set-4",
+                "weight_kg": 57.5,
+                "reps": 7,
+                "completed_at": "2026-01-15T18:16:00.000Z"
+              }
             ]
           },
           {
             "exercise_id": "ex-incline-db",
             "name": "Incline dumbbell press",
             "rest_s": 90,
+            "target_sets": 3,
             "target_reps_min": 10,
             "target_reps_max": 10,
             "sets": [
-              { "id": "set-5", "weight_kg": 20, "reps": 10, "completed_at": "2026-01-15T18:22:00.000Z" },
-              { "id": "set-6", "weight_kg": 20, "reps": 9, "completed_at": "2026-01-15T18:25:00.000Z" }
+              {
+                "id": "set-5",
+                "weight_kg": 20,
+                "reps": 10,
+                "completed_at": "2026-01-15T18:22:00.000Z"
+              },
+              {
+                "id": "set-6",
+                "weight_kg": 20,
+                "reps": 9,
+                "completed_at": "2026-01-15T18:25:00.000Z"
+              }
             ]
           }
         ]

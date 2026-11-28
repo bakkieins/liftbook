@@ -6,6 +6,7 @@ import {
   activeSession,
   addSet,
   completeSet,
+  currentSet,
   dismissSession,
   elapsedMs,
   finishSession,
@@ -23,7 +24,7 @@ import type { Session, SessionExercise } from '../domain/types';
 import { beep, unlockAudio } from '../platform/audio';
 import { saveBackup } from './backup-action';
 import { type ConfirmRequest, Field } from './common';
-import { formatClock, formatDate, formatDuration, formatVolume } from './format';
+import { formatClock, formatDate, formatDuration, formatTime, formatVolume } from './format';
 import { DragHandle, SortableList } from './SortableList';
 import { type Store, useNow } from './store';
 import { strings } from './strings';
@@ -90,6 +91,27 @@ function SessionView({ store, session, confirm }: { store: Store; session: Sessi
   const { state, run } = store;
   const running = session.ended_at === null;
   const now = useNow(running || state.rest !== null);
+  const current = running ? currentSet(session) : null;
+  const headerRef = useRef<HTMLElement>(null);
+
+  // Opening the app or returning to it: bring the current exercise just below the sticky header.
+  useEffect(() => {
+    if (!running) return;
+    const scrollToCurrent = () => {
+      const live = activeSession(store.getState());
+      const target = live ? currentSet(live) : null;
+      if (!target) return;
+      const card = document.querySelector<HTMLElement>(`[data-exercise-id="${CSS.escape(target.exercise_id)}"]`);
+      if (!card) return;
+      const headerBottom = headerRef.current?.getBoundingClientRect().bottom ?? 0;
+      window.scrollTo({ top: window.scrollY + card.getBoundingClientRect().top - headerBottom - 8 });
+    };
+    scrollToCurrent();
+    const onVisible = () => document.visibilityState === 'visible' && scrollToCurrent();
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+    // Only on mount and on return to the app; not on every set change.
+  }, [running, session.id]);
 
   const onSwitchDay = (dayId: string) => {
     if (dayId === session.day_id) return;
@@ -124,7 +146,7 @@ function SessionView({ store, session, confirm }: { store: Store; session: Sessi
 
   return (
     <section class={`screen session ${state.rest ? 'with-rest' : ''}`}>
-      <header class="session-header">
+      <header class="session-header" ref={headerRef}>
         {running ? (
           <select class="day-select" value={session.day_id} onChange={(e) => onSwitchDay((e.target as HTMLSelectElement).value)}>
             {state.plan.days.map((d) => (
@@ -137,7 +159,10 @@ function SessionView({ store, session, confirm }: { store: Store; session: Sessi
         ) : (
           <h1 class="day-title">{session.day_name}</h1>
         )}
-        <span class="clock">{formatClock(elapsedMs(session, now) / 1000)}</span>
+        <span class="clock-block">
+          <span class="clock">{formatClock(elapsedMs(session, now) / 1000)}</span>
+          <span class="started-at">{W.startedAt(formatTime(session.started_at))}</span>
+        </span>
       </header>
 
       {!running && <Summary store={store} session={session} />}
@@ -146,7 +171,7 @@ function SessionView({ store, session, confirm }: { store: Store; session: Sessi
 
       <SortableList class="session-list" handle="session-handle" onMove={(from, to) => run((s) => reorderExercises(s, from, to))}>
         {session.exercises.map((exercise) => (
-          <ExerciseCard key={exercise.exercise_id} exercise={exercise} store={store} />
+          <ExerciseCard key={exercise.exercise_id} exercise={exercise} store={store} currentSetId={current?.exercise_id === exercise.exercise_id ? current.set_id : null} />
         ))}
       </SortableList>
 
@@ -161,18 +186,17 @@ function SessionView({ store, session, confirm }: { store: Store; session: Sessi
   );
 }
 
-function ExerciseCard({ exercise, store }: { exercise: SessionExercise; store: Store }) {
+function ExerciseCard({ exercise, store, currentSetId }: { exercise: SessionExercise; store: Store; currentSetId: string | null }) {
   const { run } = store;
   const id = exercise.exercise_id;
+  const target = W.target(exercise.target_sets, exercise.target_reps_min, exercise.target_reps_max);
   return (
-    <div class="card exercise-card">
+    <div class="card exercise-card" data-exercise-id={id}>
       <div class="card-header">
         <div class="exercise-title">
           <h2 class="exercise-name">{exercise.name}</h2>
           <span class="rest-label">
-            {exercise.target_reps_min !== null && exercise.target_reps_max !== null
-              ? `${W.target(exercise.target_reps_min, exercise.target_reps_max)} · `
-              : ''}
+            {target ? `${target} · ` : ''}
             {W.rest} {formatClock(exercise.rest_s)}
           </span>
         </div>
@@ -182,8 +206,16 @@ function ExerciseCard({ exercise, store }: { exercise: SessionExercise; store: S
         {exercise.sets.map((set, index) => {
           const done = set.completed_at !== null;
           return (
-            <div key={set.id} class={`set-row ${done ? 'done' : ''}`}>
+            <div key={set.id} class={`set-row ${done ? 'done' : ''} ${set.id === currentSetId ? 'current' : ''}`}>
               <span class="set-index">{index + 1}</span>
+              <Field
+                class="reps"
+                inputMode="numeric"
+                ariaLabel={W.reps}
+                value={set.reps === null ? '' : String(set.reps)}
+                onCommit={(text) => run((s) => updateSet(s, id, set.id, { reps: text })) === null}
+              />
+              <span class="times">×</span>
               <Field
                 class="weight"
                 inputMode="decimal"
@@ -192,14 +224,6 @@ function ExerciseCard({ exercise, store }: { exercise: SessionExercise; store: S
                 onCommit={(text) => run((s) => updateSet(s, id, set.id, { weight_kg: text })) === null}
               />
               <span class="unit">{W.kg}</span>
-              <span class="times">×</span>
-              <Field
-                class="reps"
-                inputMode="numeric"
-                ariaLabel={W.reps}
-                value={set.reps === null ? '' : String(set.reps)}
-                onCommit={(text) => run((s) => updateSet(s, id, set.id, { reps: text })) === null}
-              />
               <button
                 class={`check ${done ? 'checked' : ''}`}
                 aria-pressed={done}
@@ -282,7 +306,9 @@ function Summary({ store, session }: { store: Store; session: Session }) {
   return (
     <div class="card summary">
       <h2>{S.title}</h2>
-      <p class="muted">{formatDate(session.started_at)}</p>
+      <p class="muted">
+        {formatDate(session.started_at)} · {formatTime(session.started_at)}–{session.ended_at ? formatTime(session.ended_at) : ''}
+      </p>
       <div class="stats">
         <div>
           <span class="stat-label">{S.duration}</span>

@@ -24,7 +24,7 @@
 
 - [x] 5.1 Write failing tests for `saveSessionEdit` ("Save applies all changes", rejects a missing or running session and end before start), then implement it; verify tests pass
 - [x] 5.2 Read-only detail with "Edit", draft editing, "Save"/"Cancel", confirm on back with unsaved changes, History kept mounted across tabs ("Read-only by default", "Cancel discards all changes", "Leaving with unsaved changes"); verify in the browser at 390 px (done: read-only by default, cancel keeps 40 kg, back asks "Discard changes?", draft survives a tab switch, typing then tapping Save at once stores the value)
-- [x] 5.3 Fix the time field overflow and add the status-bar backdrop (design H9); verify at 390 px and on the iPhone screenshot spots (done at 390 px: time fields 13 px inside the card; iPhone check in 4.3)
+- [x] 5.3 Fix the time field overflow and add the status-bar backdrop (design H9); verify at 390 px and on the iPhone screenshot spots (done at 390 px: time fields 13 px inside the card; confirmed on the iPhone by the user 2026-11-28: fields inside the card, status bar area stays black, edit workflow fits)
 
 ## 4. Verification
 

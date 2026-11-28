@@ -69,10 +69,11 @@ SortableJS with a drag handle per exercise row, placed at the right edge of the 
 
 ### D7 Rest signal
 - Visual: the rest bar turns into a full-width "Rest over" state with the overrun time.
-- Audio: a short beep generated with the Web Audio API (no audio file). The audio context is unlocked on the user's tap that completes a set.
-- Where available, `navigator.audioSession.type = "transient"` is set to duck rather than stop music.
-- Behavior with the silent switch on and with YouTube Music playing is unverified and is tested on the device (proposal open point); the result is recorded here.
-- Vibration is not used (not available in iOS Safari as far as known; unverified).
+- Audio: a short beep generated with the Web Audio API (no audio file). The audio context is unlocked on the user's taps (start, completing a set).
+- Facts (researched 2026-11-28; WebKit `DOMAudioSession.cpp`, `AudioSessionIOS.mm`, bugs 237322, 264473, 291892): `navigator.audioSession.type` "transient" and "ambient" map to AVAudioSession Ambient, which is muted by the silent switch and mixes with music; "playback" is audible with the silent switch on but interrupts other audio (no mix option). No type does both. Home-screen apps have a known bug where the context stays silent after returning from the background.
+- Decision (user, after first gym session: no sound with silent switch on and with music): sound has priority. The session stays "transient" while idle and switches to "playback" only around the beep, then suspends the context and switches back, so music is interrupted as briefly as possible. Whether music resumes by itself afterwards is unverified (device check in 9.1).
+- Robustness: the context is recreated when "closed"/"interrupted", resumed on every tap, and cycled (suspend/resume) on return to the foreground.
+- Vibration is not available in iOS Safari (caniuse) and not used. No sound while the phone is locked (no background execution for web apps).
 
 ### D8 App shell
 - vite-plugin-pwa with `registerType: "prompt"`: an update is downloaded in the background but applied only when no session is running. This happens on the next app start, or immediately if the app is idle.

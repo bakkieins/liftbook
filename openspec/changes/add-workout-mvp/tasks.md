@@ -55,7 +55,7 @@
 
 - [x] 8.1 Add the GitHub Actions workflow for GitHub Pages (build, upload, deploy on push to main); verify it is valid YAML and the build step runs locally
 - [x] 8.2 Run the privacy-review agent on the repository; verify it reports no secrets or personal data
-- [ ] 8.3 After the user's explicit go: create the public repo `liftbook`, push, enable Pages; verify the app loads from the Pages URL on the iPhone
+- [ ] 8.3 After the user's explicit go: create the public repo `liftbook`, push, enable Pages; verify the app loads from the Pages URL on the iPhone (deployed 2026-11-28 to https://bakkieins.github.io/liftbook/, HTTP checks green; iPhone load pending)
 
 ## 9. Device verification on iPhone Safari (integration)
 

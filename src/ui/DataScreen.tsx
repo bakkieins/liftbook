@@ -1,9 +1,11 @@
 // Data screen (spec: data-safety): backup, restore, storage status.
 import { useState } from 'preact/hooks';
-import { backupFileName, createBackup, markBackedUp, parseBackup, serializeBackup } from '../domain/backup';
+import { parseBackup } from '../domain/backup';
 import { dismissSession } from '../domain/session';
 import type { StorageStatus } from '../platform/environment';
-import { readTextFile, saveTextFile } from '../platform/files';
+import { readTextFile } from '../platform/files';
+import { storageNotice } from '../platform/storage-notice';
+import { saveBackup } from './backup-action';
 import { type ConfirmRequest } from './common';
 import { formatDate } from './format';
 import type { Store } from './store';
@@ -23,11 +25,7 @@ export function DataScreen({
   const { state, run } = store;
   const [message, setMessage] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
 
-  const save = async () => {
-    const now = Date.now();
-    const outcome = await saveTextFile(backupFileName(now), serializeBackup(createBackup(state, now)));
-    if (outcome !== 'cancelled') run((s) => markBackedUp(s, now));
-  };
+  const save = () => void saveBackup(store);
 
   const onFile = async (event: Event) => {
     const input = event.target as HTMLInputElement;
@@ -76,7 +74,7 @@ export function DataScreen({
         <ul class="status-list">
           <li>{D.storageUsed(Math.max(1, Math.round(store.sizeBytes / 1024)))}</li>
           {status && <li>{status.standalone ? D.installed : D.notInstalled}</li>}
-          {status && <li>{status.persisted ? D.persisted : D.notPersisted}</li>}
+          {status && status.standalone && <li>{storageNotice(status) === 'info_not_persisted' ? D.notPersisted : D.persisted}</li>}
         </ul>
       </div>
     </section>

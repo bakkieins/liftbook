@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { runningSession } from '../domain/session';
 import { requestPersistence, type StorageStatus } from '../platform/environment';
+import { storageNotice } from '../platform/storage-notice';
 import { setupUpdates } from '../platform/updates';
 import { setWakeLockWanted } from '../platform/wake-lock';
 import { Banner, ConfirmDialog, type ConfirmRequest } from './common';
@@ -36,12 +37,16 @@ export function App() {
         {store.saveFailed && <Banner kind="error">{B.saveFailed}</Banner>}
         {store.corrupt && <Banner kind="error">{B.corrupt}</Banner>}
         {store.nearLimit && <Banner kind="warning">{B.nearLimit}</Banner>}
-        {status && !status.standalone && <Banner kind="warning">{B.notInstalled}</Banner>}
-        {status && status.standalone && !status.persisted && <Banner kind="warning">{B.notPersisted}</Banner>}
+        {storageNotice(status) === 'banner_not_installed' && <Banner kind="warning">{B.notInstalled}</Banner>}
       </div>
 
       <main class="content">
-        {tab === 'workout' && <WorkoutScreen store={store} confirm={setRequest} goToPlan={() => setTab('plan')} />}
+        {tab === 'workout' && <WorkoutScreen
+            store={store}
+            confirm={setRequest}
+            goToPlan={() => setTab('plan')}
+            onWorkoutStart={() => void requestPersistence().then(setStatus)}
+          />}
         {tab === 'plan' && <PlanScreen store={store} confirm={setRequest} />}
         {tab === 'data' && <DataScreen store={store} status={status} confirm={setRequest} />}
       </main>

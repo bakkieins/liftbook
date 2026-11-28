@@ -1,6 +1,5 @@
 // Workout screen (specs: workout-session, rest-timer).
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { createBackup, backupFileName, markBackedUp, serializeBackup } from '../domain/backup';
 import { formatWeightKg } from '../domain/parse';
 import { adjustRest, restView, skipRest } from '../domain/rest';
 import {
@@ -22,7 +21,7 @@ import {
 } from '../domain/session';
 import type { Session, SessionExercise } from '../domain/types';
 import { beep, unlockAudio } from '../platform/audio';
-import { saveTextFile } from '../platform/files';
+import { saveBackup } from './backup-action';
 import { type ConfirmRequest, Field } from './common';
 import { formatClock, formatDate, formatDuration, formatVolume } from './format';
 import { DragHandle, SortableList } from './SortableList';
@@ -35,9 +34,10 @@ interface Props {
   store: Store;
   confirm: (request: ConfirmRequest) => void;
   goToPlan: () => void;
+  onWorkoutStart: () => void;
 }
 
-export function WorkoutScreen({ store, confirm, goToPlan }: Props) {
+export function WorkoutScreen({ store, confirm, goToPlan, onWorkoutStart }: Props) {
   const session = activeSession(store.state);
   if (store.state.plan.days.length === 0 && !session) {
     return (
@@ -49,11 +49,11 @@ export function WorkoutScreen({ store, confirm, goToPlan }: Props) {
       </section>
     );
   }
-  if (!session) return <StartView store={store} />;
+  if (!session) return <StartView store={store} onWorkoutStart={onWorkoutStart} />;
   return <SessionView store={store} session={session} confirm={confirm} />;
 }
 
-function StartView({ store }: { store: Store }) {
+function StartView({ store, onWorkoutStart }: { store: Store; onWorkoutStart: () => void }) {
   const { state, run } = store;
   const suggestion = suggestedDayId(state);
   const [dayId, setDayId] = useState(suggestion ?? '');
@@ -75,6 +75,7 @@ function StartView({ store }: { store: Store }) {
           class="btn btn-primary btn-big"
           onClick={() => {
             unlockAudio();
+            onWorkoutStart();
             run((s, now) => startSession(s, dayId, now));
           }}
         >
@@ -106,7 +107,11 @@ function SessionView({ store, session, confirm }: { store: Store; session: Sessi
 
   const onFinish = () => {
     if (hasCompletedSet(session)) {
-      run((s, t) => finishSession(s, t));
+      // Same tap: end the session, then offer the backup (share sheet needs this user activation).
+      if (run((s, t) => finishSession(s, t)) === null) {
+        void saveBackup(store);
+        window.scrollTo({ top: 0 }); // the summary sits at the top
+      }
       return;
     }
     confirm({
@@ -264,17 +269,10 @@ function RestBar({ store, now }: { store: Store; now: number }) {
 function Summary({ store, session }: { store: Store; session: Session }) {
   const { state, run } = store;
   const summary = summarize(session, Date.now());
-  const [saved, setSaved] = useState(false);
   const S = strings.summary;
-
-  const save = async () => {
-    const now = Date.now();
-    const outcome = await saveTextFile(backupFileName(now), serializeBackup(createBackup(state, now)));
-    if (outcome !== 'cancelled') {
-      run((s) => markBackedUp(s, now));
-      setSaved(true);
-    }
-  };
+  // Saved = a backup was taken after this session ended (from the finish tap or this button).
+  const saved = state.last_backup_at !== null && session.ended_at !== null && state.last_backup_at >= session.ended_at;
+  const save = () => void saveBackup(store);
 
   return (
     <div class="card summary">

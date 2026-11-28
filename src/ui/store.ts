@@ -11,6 +11,8 @@ export interface Store {
   state: AppState;
   /** Applies an action and saves. Returns the error code if the action was rejected. */
   run: (action: Action) => ErrorCode | null;
+  /** Latest state, including changes made earlier in the same tap handler. */
+  getState: () => AppState;
   saveFailed: boolean;
   nearLimit: boolean;
   corrupt: boolean;
@@ -81,7 +83,9 @@ export function useStore(): Store {
     setSizeBytes(JSON.stringify(ref.current).length * 2);
   }, []);
 
-  return { state, run, saveFailed, nearLimit, corrupt: boot.corrupt, sizeBytes };
+  const getState = useCallback(() => ref.current, []);
+
+  return { state, run, getState, saveFailed, nearLimit, corrupt: boot.corrupt, sizeBytes };
 }
 
 /** Re-renders every second while `active`. */

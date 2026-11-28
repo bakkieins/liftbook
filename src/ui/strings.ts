@@ -80,7 +80,7 @@ export const strings = {
     installed: 'Running from the home screen',
     notInstalled: 'Running in a browser tab',
     persisted: 'Persistent storage granted',
-    notPersisted: 'Persistent storage not granted',
+    notPersisted: 'Saved on this iPhone. Keep backups in case the iPhone runs out of storage.',
   },
 
   banners: {
@@ -89,7 +89,6 @@ export const strings = {
     nearLimit: 'Storage is almost full. Save a backup.',
     notInstalled:
       'Data may be deleted by Safari in a browser tab. Tap Share, then "Add to Home Screen", and open Liftbook from there.',
-    notPersisted: 'This device did not grant persistent storage. Save a backup after each workout.',
   },
 
   confirm: { cancel: 'Cancel' },

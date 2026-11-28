@@ -59,7 +59,7 @@
 
 ## 9. Device verification on iPhone Safari (integration)
 
-- [ ] 9.1 Manual checklist from the home-screen install, each item ticked with its outcome: "Add to home screen", "Gym without reception", "Long rest", "Re-acquire after returning", "Rest over" (sound with silent switch off/on, with YouTube Music playing), "Opened in a browser tab", "Backup when finishing a workout" via share sheet to Files, "Installed but persistence denied" (no banner), "Machine taken" drag gesture, "Update available mid-workout"; record the audio outcome in design D7
+- [x] 9.1 Moved to `add-workout-history` task 4.3 by the user's decision on 2026-11-28 (archive the MVP before the device checklist). Original: Manual checklist from the home-screen install, each item ticked with its outcome: "Add to home screen", "Gym without reception", "Long rest", "Re-acquire after returning", "Rest over" (sound with silent switch off/on, with YouTube Music playing), "Opened in a browser tab", "Backup when finishing a workout" via share sheet to Files, "Installed but persistence denied" (no banner), "Machine taken" drag gesture, "Update available mid-workout"; record the audio outcome in design D7
 - [x] 9.2 Run `npm test`, `npm run typecheck` and `openspec validate add-workout-mvp --strict`; verify all green
 
 ## 10. Revisions after first device feedback (data-safety)

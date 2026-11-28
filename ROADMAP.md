@@ -8,8 +8,8 @@ Each milestone is one OpenSpec change (`openspec/changes/<name>`). It is done wh
 | # | Milestone (change) | Capabilities | Done when | Status |
 |---|---|---|---|---|
 | 0 | `setup-openspec` | none (tooling) | OpenSpec initialized, constitution in `openspec/config.yaml`, decisions 0001 and 0002 recorded | done |
-| 1 | `add-workout-mvp` | training-plan, workout-session, rest-timer, data-safety, app-shell | Plan, session, rest timer, backup work on the iPhone; gym feedback (groups 12, 13) shipped; iPhone checklist 9.1 done; archived | doing |
-| 2 | `add-workout-history` | workout-history, workout-session | History tab; sets and start/end times of past workouts editable, sets completed afterwards get estimated times; delete; undo finish on the summary; rename an exercise for today (gym feedback 15, 19, 20, 21, 22) | proposed |
+| 1 | `add-workout-mvp` | training-plan, workout-session, rest-timer, data-safety, app-shell | Plan, session, rest timer, backup work on the iPhone; gym feedback (groups 12, 13) shipped; archived 2026-11-28 (iPhone checklist moved to `add-workout-history` 4.3) | done |
+| 2 | `add-workout-history` | workout-history, workout-session | History tab; sets and start/end times of past workouts editable, sets completed afterwards get estimated times; delete; undo finish on the summary; rename an exercise for today (gym feedback 15, 19, 20, 21, 22) | doing |
 | 3 | `add-progress-charts` | progress | Weight per exercise and volume per day over time; tapping an exercise opens its chart (feedback 18) | todo |
 | 4 | `add-android-support` | app-shell | App installs and works on Android Chrome; platform-specific texts | todo |
 | 5 | `add-weight-units` | training-plan, workout-session | kg/lbs switch with conversion (feedback 16) | todo |

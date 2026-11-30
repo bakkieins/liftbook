@@ -1,19 +1,19 @@
-// Rest-over beep via Web Audio (design D7). No audio files, no network.
-// iOS: 'transient'/'ambient' is muted by the silent switch; 'playback' is audible but interrupts music.
-// So the session stays 'transient' while idle and switches to 'playback' only around the beep.
+// Rest-over beep via Web Audio (spec: rest-timer "Signal at the end of rest"; design F3 of
+// fix-startup-and-rest-sound, superseding D7 of add-workout-mvp). No audio files, no network.
+// iOS: the session type stays "transient" (Ambient category), so the beep plays over music without
+// pausing it. Trade-off accepted by the user: the silent switch mutes it. "playback" is never used:
+// it interrupts other audio, and WebKit deactivates without notifying others, so music never resumes.
 
 type AudioSessionNavigator = Navigator & { audioSession?: { type: string } };
 
 const BEEP_TONES = 3;
 const TONE_SPACING_S = 0.28;
-const RELEASE_AFTER_MS = 1200;
 
 let context: AudioContext | null = null;
-let releaseTimer: ReturnType<typeof setTimeout> | null = null;
 
-function setSessionType(type: 'transient' | 'playback'): void {
+function useMixingSession(): void {
   const nav = navigator as AudioSessionNavigator;
-  if (nav.audioSession) nav.audioSession.type = type;
+  if (nav.audioSession && nav.audioSession.type !== 'transient') nav.audioSession.type = 'transient';
 }
 
 /** iOS home-screen apps can leave the context 'interrupted' or silently stuck; recreate it if it is not usable. */
@@ -29,7 +29,7 @@ function ensureContext(): AudioContext {
 /** Call from a user gesture (e.g. the tap that completes a set) so iOS allows playback later. */
 export function unlockAudio(): void {
   try {
-    if (!releaseTimer) setSessionType('transient');
+    useMixingSession();
     const ctx = ensureContext();
     if (ctx.state !== 'running') void ctx.resume();
   } catch (error) {
@@ -51,7 +51,7 @@ if (typeof document !== 'undefined') {
 export function beep(): void {
   if (!context) return;
   try {
-    setSessionType('playback');
+    useMixingSession();
     const ctx = ensureContext();
     void ctx.resume();
     const start = ctx.currentTime + 0.05;
@@ -68,12 +68,6 @@ export function beep(): void {
       osc.start(t0);
       osc.stop(t0 + 0.22);
     }
-    // Hand the audio back so music may continue (whether iOS resumes it is unverified, see D7).
-    if (releaseTimer) clearTimeout(releaseTimer);
-    releaseTimer = setTimeout(() => {
-      releaseTimer = null;
-      void ctx.suspend().then(() => setSessionType('transient'));
-    }, RELEASE_AFTER_MS);
   } catch (error) {
     console.warn('[liftbook] beep failed', error);
   }

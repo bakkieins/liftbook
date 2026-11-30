@@ -34,5 +34,7 @@ export default defineConfig({
   test: {
     include: ['src/**/*.test.ts'],
     environment: 'node',
+    // launch.test.ts reads styles.css as text; Vitest otherwise replaces CSS with an empty module.
+    css: { include: /styles\.css/ },
   },
 });

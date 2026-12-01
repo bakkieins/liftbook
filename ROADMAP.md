@@ -16,7 +16,7 @@ Each milestone is one OpenSpec change (`openspec/changes/<name>`). It is done wh
 | 5 | `add-weight-units` | weight-units | kg/lb setting; all weights and volumes shown and entered in the unit, stored in kg (schema 4) (feedback 16) | doing |
 | 5a | `add-exercise-weight-unit` | weight-units | Tap kg/lb in a set row to switch that exercise's unit; remembered in the plan (schema 6) | doing |
 | 5b | `add-profile-language` | localization | English/German per profile, localized dates and numbers, German Notes summary (schema 7) | doing |
-| 5c | `fix-startup-and-rest-sound` | app-shell, rest-timer | Dark launch (no white screen), updates never reload the open app, rest beep plays over music instead of interrupting it | doing |
+| 5c | `fix-startup-and-rest-sound` | app-shell, rest-timer | Dark launch (no white screen), updates never reload the open app, rest beep plays over music instead of interrupting it | done (music device check pending) |
 | 6 | `add-user-profiles` | profiles | Profiles with separate data and accent color; switch on the start screen; add/rename/delete on the Data screen (feedback 17) | doing |
 | 7 | `add-notes-export` | workout-export | "Share summary" on the summary and in History opens the share sheet with Notes-ready text; copy fallback works | doing |
 | 8 | `add-exercise-swap` | exercise-swap | Swap an exercise in two taps during a workout (today only or also in plan); completed sets stay; targets and last weights carried over | doing |

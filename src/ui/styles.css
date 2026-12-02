@@ -28,6 +28,8 @@ h1 { font-size: 22px; }
 h2 { font-size: 18px; }
 
 .app { min-height: 100dvh; display: flex; flex-direction: column; }
+/* Never wider than the screen; clip (not hidden) keeps the sticky header working (fix-workout-header-overflow O2). */
+.app { overflow-x: clip; }
 .content { flex: 1; padding: calc(env(safe-area-inset-top) + 8px) 12px calc(env(safe-area-inset-bottom) + 84px); }
 .screen { display: flex; flex-direction: column; gap: 12px; }
 .screen.session.with-rest { padding-bottom: 88px; }
@@ -90,12 +92,14 @@ h2 { font-size: 18px; }
 .day-select { min-height: 52px; font-size: 20px; font-weight: 700; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); }
 /* Sticky header reaches up over the status bar area (black-translucent status bar overlays the page). */
 .session-header { display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 10; background: var(--bg); margin: calc(-1 * (env(safe-area-inset-top) + 8px)) -12px 0; padding: calc(env(safe-area-inset-top) + 8px) 12px 8px; border-bottom: 1px solid var(--border); }
-.clock-block { display: flex; flex-direction: column; align-items: flex-end; }
+.clock-block { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; }
 .started-at { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 18px; letter-spacing: 0.02em; padding: 4px 0 12px; }
 .brand img { border-radius: 7px; }
-.session-header .day-select { flex: 1; }
-.day-title { flex: 1; }
+/* A select is as wide as its longest option; let it shrink so the clock stays visible (design O1). */
+.session-header .day-select { flex: 1; min-width: 0; text-overflow: ellipsis; }
+.day-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.exercise-name { overflow-wrap: anywhere; }
 .clock { font-variant-numeric: tabular-nums; font-size: 22px; font-weight: 700; }
 .session-list { display: flex; flex-direction: column; gap: 12px; }
 .exercise-title { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 4px 0; }

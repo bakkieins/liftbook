@@ -161,6 +161,17 @@ const en = {
     newName: 'New exercise name',
     use: 'Use',
     noCandidates: 'No other exercises in the plan. Enter a new name.',
+    remove: 'Remove from this workout',
+    removeTitle: (name: string) => `Remove ${name}?`,
+    removeText: (done: number) =>
+      `${done === 1 ? '1 completed set' : `${done} completed sets`} will be deleted from this workout. The plan stays unchanged.`,
+    removeConfirm: 'Remove',
+  },
+
+  addExercise: {
+    button: '+ Exercise',
+    title: 'Add exercise',
+    scope: 'Add for',
   },
 
   profiles: {

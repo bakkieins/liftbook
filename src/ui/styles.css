@@ -213,7 +213,7 @@ h2 { font-size: 18px; }
 .swap-sheet h2 { margin: 0; }
 .swap-list { display: grid; gap: 6px; }
 .swap-list .day-label { margin: 6px 0 4px; }
-.swap-option { width: 100%; justify-content: flex-start; margin-bottom: 6px; }
+.swap-option { width: 100%; justify-content: flex-start; text-align: left; margin-bottom: 6px; }
 
 /* Google Health reminder (spec: health-handoff) */
 .health-notice { display: flex; align-items: center; gap: 10px; border-left-color: var(--accent); }

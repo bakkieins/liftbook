@@ -31,6 +31,8 @@ import { formatClock, formatDate, formatDuration, formatTime, volumeText, weight
 import { SetRows } from './SetRows';
 import { ShareSummary } from './ShareSummary';
 import { SwapSheet } from './SwapSheet';
+import { ExerciseSheet } from './ExerciseSheet';
+import { addExerciseToWorkout, exerciseCandidates, removeExerciseFromWorkout } from '../domain/add-exercise';
 import { startReminderVisible, stopReminderVisible } from '../domain/health';
 import { DragHandle, SortableList } from './SortableList';
 import { type Store, useNow } from './store';
@@ -150,6 +152,23 @@ function SessionView({ store, session, confirm }: { store: Store; session: Sessi
   const current = running ? currentSet(session) : null;
   const headerRef = useRef<HTMLElement>(null);
   const [reminderDismissed, setReminderDismissed] = useState(false);
+  const [adding, setAdding] = useState(false);
+
+  // Remove at once without completed sets, otherwise ask first (design E7 of add-exercise-to-workout).
+  const onRemove = (exercise: SessionExercise) => {
+    const done = exercise.sets.filter((s) => s.completed_at !== null).length;
+    const remove = () => run((s) => removeExerciseFromWorkout(s, exercise.exercise_id));
+    if (done === 0) {
+      remove();
+      return;
+    }
+    confirm({
+      title: strings.swap.removeTitle(exercise.name),
+      text: strings.swap.removeText(done),
+      confirmLabel: strings.swap.removeConfirm,
+      onConfirm: remove,
+    });
+  };
 
   // Opening the app or returning to it: bring the current exercise just below the sticky header.
   useEffect(() => {
@@ -238,9 +257,25 @@ function SessionView({ store, session, confirm }: { store: Store; session: Sessi
         {session.exercises.map((exercise) => (
           <ExerciseCard key={exercise.exercise_id} exercise={exercise} store={store} currentSetId={current?.exercise_id === exercise.exercise_id ? current.set_id : null}
             running={running}
+            onRemove={() => onRemove(exercise)}
           />
         ))}
       </SortableList>
+
+      {running && (
+        <button class="btn add-set add-exercise" onClick={() => setAdding(true)}>
+          {strings.addExercise.button}
+        </button>
+      )}
+      {adding && (
+        <ExerciseSheet
+          title={strings.addExercise.title}
+          scopeLabel={strings.addExercise.scope}
+          candidates={exerciseCandidates(state, session)}
+          onPick={(target, scope) => run((s) => addExerciseToWorkout(s, target, scope))}
+          onClose={() => setAdding(false)}
+        />
+      )}
 
       {running && (
         <button class="btn btn-finish" onClick={onFinish}>
@@ -258,11 +293,13 @@ function ExerciseCard({
   store,
   currentSetId,
   running,
+  onRemove,
 }: {
   exercise: SessionExercise;
   store: Store;
   currentSetId: string | null;
   running: boolean;
+  onRemove: () => void;
 }) {
   const { run } = store;
   const id = exercise.exercise_id;
@@ -316,7 +353,7 @@ function ExerciseCard({
         )}
         <DragHandle label={W.dragHandle} handle="session-handle" />
       </div>
-      {swapping && <SwapSheet store={store} exerciseId={id} name={exercise.name} onClose={() => setSwapping(false)} />}
+      {swapping && <SwapSheet store={store} exerciseId={id} name={exercise.name} onRemove={onRemove} onClose={() => setSwapping(false)} />}
       <SetRows
         exercise={exercise}
         unit={unit}

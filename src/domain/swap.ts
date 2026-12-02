@@ -11,6 +11,7 @@ import {
   ok,
   type PlannedExercise,
   type Result,
+  type Session,
   type SessionExercise,
   type SetEntry,
 } from './types';
@@ -26,7 +27,11 @@ export interface SwapCandidates {
 
 /** Plan exercises not in the running workout, by day in plan order, each name once (case-insensitive). */
 export function swapCandidates(state: AppState): SwapCandidates[] {
-  const session = runningSession(state);
+  return exerciseCandidates(state, runningSession(state));
+}
+
+/** Plan exercises not in `session`, by day in plan order, each name once (case-insensitive; design E1 of add-exercise-to-workout). */
+export function exerciseCandidates(state: AppState, session: Session | null): SwapCandidates[] {
   const inWorkout = new Set(session?.exercises.map((e) => e.exercise_id) ?? []);
   const names = new Set(session?.exercises.map((e) => e.name.trim().toLowerCase()) ?? []);
   const result: SwapCandidates[] = [];
@@ -42,7 +47,7 @@ export function swapCandidates(state: AppState): SwapCandidates[] {
   return result;
 }
 
-function findPlanned(state: AppState, id: Id): PlannedExercise | null {
+export function findPlanned(state: AppState, id: Id): PlannedExercise | null {
   for (const day of state.plan.days) {
     const found = day.exercises.find((e) => e.id === id);
     if (found) return found;
@@ -51,7 +56,7 @@ function findPlanned(state: AppState, id: Id): PlannedExercise | null {
 }
 
 /** Completed sets of the most recent finished workout containing the exercise (design W3). */
-function lastLogged(state: AppState, exerciseId: Id): SetEntry[] {
+export function lastLogged(state: AppState, exerciseId: Id): SetEntry[] {
   for (const session of finishedSessions(state)) {
     const done = session.exercises.find((e) => e.exercise_id === exerciseId)?.sets.filter((s) => s.completed_at !== null);
     if (done?.length) return done;

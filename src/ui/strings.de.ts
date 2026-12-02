@@ -154,6 +154,17 @@ export const de: Strings = {
     newName: 'Name der neuen Übung',
     use: 'Übernehmen',
     noCandidates: 'Keine anderen Übungen im Plan. Gib einen neuen Namen ein.',
+    remove: 'Aus diesem Training entfernen',
+    removeTitle: (name: string) => `${name} entfernen?`,
+    removeText: (done: number) =>
+      `${done === 1 ? '1 abgehakter Satz wird' : `${done} abgehakte Sätze werden`} aus diesem Training gelöscht. Der Plan bleibt unverändert.`,
+    removeConfirm: 'Entfernen',
+  },
+
+  addExercise: {
+    button: '+ Übung',
+    title: 'Übung hinzufügen',
+    scope: 'Hinzufügen für',
   },
 
   profiles: {

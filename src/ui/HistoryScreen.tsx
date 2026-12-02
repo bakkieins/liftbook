@@ -14,7 +14,9 @@ import {
 import { exerciseUnit, fromKg, toKg } from '../domain/units';
 import { exercisesByDay, exerciseProgress, workoutVolumes } from '../domain/progress';
 import { replaceSession, summarize } from '../domain/session';
-import { type AppState, ms, type Result, type Session } from '../domain/types';
+import { type AppState, type ErrorCode, ms, type Result, type Session } from '../domain/types';
+import { addExerciseToPastWorkout, exerciseCandidates } from '../domain/add-exercise';
+import { ExerciseSheet } from './ExerciseSheet';
 import { ColumnChart, DAY_COLORS, FALLBACK_COLOR, LineChart } from './charts/charts';
 import type { ConfirmRequest } from './common';
 import { formatClock, formatDate, formatDuration, formatShortDate, formatTime, volumeText, weightText } from './format';
@@ -229,15 +231,17 @@ function WorkoutDetail({
   const isDirty = () => draftRef.current !== null && draftRef.current !== editStart;
   const summary = summarize(shown, Date.now());
 
-  /** Apply a domain edit to the draft only (design H8). Returns true when accepted. */
-  const apply = (fn: (state: AppState) => Result): boolean => {
+  /** Apply a domain edit to the draft only (design H8). Returns the error, or null when accepted. */
+  const applyEdit = (fn: (state: AppState) => Result): ErrorCode | null => {
     const current = draftRef.current;
-    if (!current) return false;
+    if (!current) return 'not_found';
     const result = fn(replaceSession(store.getState(), current));
-    if (!result.ok) return false;
+    if (!result.ok) return result.error;
     setDraft(result.value.sessions.find((s) => s.id === current.id) ?? current);
-    return true;
+    return null;
   };
+  const apply = (fn: (state: AppState) => Result): boolean => applyEdit(fn) === null;
+  const [adding, setAdding] = useState(false);
 
   const startEdit = () => {
     setDraft(session);
@@ -245,6 +249,7 @@ function WorkoutDetail({
     setTimeError(false);
   };
   const stopEdit = () => {
+    setAdding(false);
     setDraft(null);
     setEditStart(null);
     setTimeError(false);
@@ -359,6 +364,21 @@ function WorkoutDetail({
           </div>
         );
       })}
+
+      {editing && (
+        <button class="btn add-set add-exercise" onClick={() => setAdding(true)}>
+          {strings.addExercise.button}
+        </button>
+      )}
+      {editing && adding && (
+        <ExerciseSheet
+          title={strings.addExercise.title}
+          scopeLabel={null}
+          candidates={exerciseCandidates(store.state, shown)}
+          onPick={(target) => applyEdit((s) => addExerciseToPastWorkout(s, shown.id, target))}
+          onClose={() => setAdding(false)}
+        />
+      )}
 
       {editing ? (
         <div class="action-bar">

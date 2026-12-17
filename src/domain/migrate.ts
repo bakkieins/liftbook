@@ -76,6 +76,12 @@ function v6ToV7(doc: Obj): Obj {
   return { ...doc, schema_version: 7, settings: { ...settings, language: 'en' } };
 }
 
+/** Schema 8 adds shortcut export per profile (default off). */
+function v7ToV8(doc: Obj): Obj {
+  const settings = isObject(doc.settings) ? doc.settings : {};
+  return { ...doc, schema_version: 8, settings: { ...settings, export_shortcut: null } };
+}
+
 /** Returns the document in the current schema; unknown input is returned unchanged for validation to reject. */
 export function migrateState(raw: unknown): unknown {
   let doc = raw;
@@ -85,5 +91,6 @@ export function migrateState(raw: unknown): unknown {
   if (isObject(doc) && doc.schema_version === 4) doc = v4ToV5(doc);
   if (isObject(doc) && doc.schema_version === 5) doc = v5ToV6(doc);
   if (isObject(doc) && doc.schema_version === 6) doc = v6ToV7(doc);
+  if (isObject(doc) && doc.schema_version === 7) doc = v7ToV8(doc);
   return doc;
 }

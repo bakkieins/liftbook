@@ -121,7 +121,8 @@ const isRest = (v: unknown): boolean =>
 const isSettings = (v: unknown): boolean =>
   isObject(v) && (v.weight_unit === 'kg' || v.weight_unit === 'lb') &&
   typeof v.health_reminder === 'boolean' &&
-  (v.language === 'en' || v.language === 'de');
+  (v.language === 'en' || v.language === 'de') &&
+  (v.export_shortcut === null || (typeof v.export_shortcut === 'string' && v.export_shortcut.trim() !== ''));
 
 export function isAppState(v: unknown): v is AppState {
   return (

@@ -25,9 +25,10 @@ import {
 import type { Session, SessionExercise } from '../domain/types';
 import { beep, unlockAudio } from '../platform/audio';
 import { vibrateRestOver } from '../platform/vibrate';
-import { saveBackup } from './backup-action';
+import { activeShortcut, exportViaShortcut, saveBackup } from './backup-action';
+import { workoutSummaryText } from '../domain/export';
 import type { ConfirmRequest } from './common';
-import { formatClock, formatDate, formatDuration, formatTime, volumeText, weightText } from './format';
+import { formatClock, formatDate, formatDuration, formatTime, summaryFormatters, volumeText, weightText } from './format';
 import { SetRows } from './SetRows';
 import { ShareSummary } from './ShareSummary';
 import { SwapSheet } from './SwapSheet';
@@ -153,6 +154,7 @@ function SessionView({ store, session, confirm }: { store: Store; session: Sessi
   const headerRef = useRef<HTMLElement>(null);
   const [reminderDismissed, setReminderDismissed] = useState(false);
   const [adding, setAdding] = useState(false);
+  const [shortcutFailed, setShortcutFailed] = useState(false);
 
   // Remove at once without completed sets, otherwise ask first (design E7 of add-exercise-to-workout).
   const onRemove = (exercise: SessionExercise) => {
@@ -205,9 +207,19 @@ function SessionView({ store, session, confirm }: { store: Store; session: Sessi
 
   const onFinish = () => {
     if (hasCompletedSet(session)) {
-      // Same tap: end the session, then offer the backup (share sheet needs this user activation).
+      // Same tap: end the session, then export (share sheet and clipboard need this user activation).
       if (run((s, t) => finishSession(s, t)) === null) {
-        void saveBackup(store);
+        setShortcutFailed(false);
+        const latest = store.getState();
+        const shortcut = activeShortcut(latest);
+        const ended = latest.sessions.find((s) => s.id === session.id);
+        if (shortcut && ended) {
+          // With shortcut export on, the shortcut replaces the backup share sheet (spec: data-safety).
+          const text = workoutSummaryText(ended, latest.settings.weight_unit, summaryFormatters());
+          void exportViaShortcut(store, shortcut, text).then((outcome) => setShortcutFailed(outcome !== 'opened'));
+        } else {
+          void saveBackup(store);
+        }
         window.scrollTo({ top: 0 }); // the summary sits at the top
       }
       return;
@@ -241,7 +253,7 @@ function SessionView({ store, session, confirm }: { store: Store; session: Sessi
         </span>
       </header>
 
-      {!running && <Summary store={store} session={session} />}
+      {!running && <Summary store={store} session={session} shortcutFailed={shortcutFailed} />}
       {startReminderVisible(state, session) && !reminderDismissed && (
         <div class="notice health-notice" role="status">
           <span class="grow">{strings.health.start}</span>
@@ -421,7 +433,7 @@ function RestBar({ store, now }: { store: Store; now: number }) {
   );
 }
 
-function Summary({ store, session }: { store: Store; session: Session }) {
+function Summary({ store, session, shortcutFailed }: { store: Store; session: Session; shortcutFailed: boolean }) {
   const { state, run } = store;
   const summary = summarize(session, Date.now());
   const S = strings.summary;
@@ -455,6 +467,7 @@ function Summary({ store, session }: { store: Store; session: Session }) {
           {S.continueWorkout}
         </button>
       )}
+      {shortcutFailed && !saved && <p class="error-text">{S.shortcutFailed}</p>}
       <div class="row">
         <button class="btn btn-primary grow" onClick={save}>
           {saved ? `${S.backupSaved} ✓` : S.saveBackup}

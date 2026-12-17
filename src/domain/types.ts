@@ -77,11 +77,13 @@ export interface Settings {
   health_reminder: boolean;
   /** Display language of this profile (spec: localization). */
   language: Language;
+  /** Name of the iOS Shortcut that receives the export on finish; null = off (spec: data-safety, design S4). */
+  export_shortcut: string | null;
 }
 
-export const DEFAULT_SETTINGS: Settings = { weight_unit: 'kg', health_reminder: false, language: 'en' };
+export const DEFAULT_SETTINGS: Settings = { weight_unit: 'kg', health_reminder: false, language: 'en', export_shortcut: null };
 
-export const SCHEMA_VERSION = 7;
+export const SCHEMA_VERSION = 8;
 
 export interface AppState {
   schema_version: typeof SCHEMA_VERSION;

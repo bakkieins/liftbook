@@ -1,6 +1,7 @@
 // App store: holds the state, saves synchronously after every change (design D3), exposes `run`.
 import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
 import { applyAutoEnd } from '../domain/session';
+import { deviceLanguage } from '../domain/language';
 import { type AppState, emptyState, type ErrorCode, type Result } from '../domain/types';
 import { browserStorage } from '../platform/environment';
 import { loadState, saveState } from '../storage/local-store';
@@ -24,7 +25,8 @@ export interface Store {
 function initial(key: string) {
   const storage = browserStorage();
   if (!storage) return { storage, state: emptyState(), corrupt: false };
-  const loaded = loadState(storage, Date.now(), key);
+  const preferred = typeof navigator === 'undefined' ? [] : navigator.languages?.length ? navigator.languages : [navigator.language];
+  const loaded = loadState(storage, Date.now(), key, deviceLanguage(preferred));
   return { storage, state: loaded.state, corrupt: loaded.status === 'corrupt' };
 }
 

@@ -238,3 +238,5 @@ h2 { font-size: 18px; }
 .set-row .unit-btn:active { color: var(--accent); }
 .steps { margin: 6px 0 10px; padding-left: 22px; display: grid; gap: 6px; line-height: 1.4; }
 .card > .toggle-row:first-child { margin-top: 0; }
+
+.template-hint { margin: 0; text-align: center; max-width: 340px; }

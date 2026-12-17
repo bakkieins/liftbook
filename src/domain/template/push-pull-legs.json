@@ -1,0 +1,313 @@
+{
+ "id": "push-pull-legs",
+ "days": [
+  {
+   "name_de": "Push A – Brust",
+   "name_en": "Push A – Chest",
+   "exercises": [
+    {
+     "name_de": "Bankdrücken Langhantel",
+     "name_en": "Barbell bench press",
+     "rest_s": 180,
+     "start_sets": 3,
+     "target_reps_min": 6,
+     "target_reps_max": 8
+    },
+    {
+     "name_de": "Schrägbankdrücken Kurzhantel (30°)",
+     "name_en": "Incline dumbbell press (30°)",
+     "rest_s": 150,
+     "start_sets": 3,
+     "target_reps_min": 8,
+     "target_reps_max": 12
+    },
+    {
+     "name_de": "Kabel-Fliegende (Kabel auf Schulterhöhe)",
+     "name_en": "Cable fly (cables at shoulder height)",
+     "rest_s": 90,
+     "start_sets": 2,
+     "target_reps_min": 10,
+     "target_reps_max": 15
+    },
+    {
+     "name_de": "Seitheben am Kabel (hinter dem Körper)",
+     "name_en": "Cable lateral raise (cable behind the body)",
+     "rest_s": 75,
+     "start_sets": 4,
+     "target_reps_min": 12,
+     "target_reps_max": 20
+    },
+    {
+     "name_de": "Trizeps-Überkopfstrecken am Kabel",
+     "name_en": "Cable overhead triceps extension",
+     "rest_s": 90,
+     "start_sets": 3,
+     "target_reps_min": 10,
+     "target_reps_max": 15
+    }
+   ]
+  },
+  {
+   "name_de": "Pull A – Latbreite",
+   "name_en": "Pull A – Lat width",
+   "exercises": [
+    {
+     "name_de": "Klimmzüge (ggf. mit Zusatzgewicht) oder Latzug",
+     "name_en": "Pull-ups (weighted if possible) or lat pulldown",
+     "rest_s": 180,
+     "start_sets": 3,
+     "target_reps_min": 6,
+     "target_reps_max": 10
+    },
+    {
+     "name_de": "Brustgestütztes Rudern (T-Bar oder Maschine)",
+     "name_en": "Chest-supported row (T-bar or machine)",
+     "rest_s": 150,
+     "start_sets": 3,
+     "target_reps_min": 8,
+     "target_reps_max": 12
+    },
+    {
+     "name_de": "Kabel-Pullover (gestreckte Arme)",
+     "name_en": "Straight-arm cable pulldown",
+     "rest_s": 90,
+     "start_sets": 2,
+     "target_reps_min": 10,
+     "target_reps_max": 15
+    },
+    {
+     "name_de": "Reverse Flys (Maschine oder Kabel)",
+     "name_en": "Reverse fly (machine or cable)",
+     "rest_s": 75,
+     "start_sets": 3,
+     "target_reps_min": 12,
+     "target_reps_max": 20
+    },
+    {
+     "name_de": "Schrägbank-Curls Kurzhantel",
+     "name_en": "Incline dumbbell curl",
+     "rest_s": 90,
+     "start_sets": 3,
+     "target_reps_min": 8,
+     "target_reps_max": 12
+    },
+    {
+     "name_de": "Hammer Curls",
+     "name_en": "Hammer curl",
+     "rest_s": 75,
+     "start_sets": 2,
+     "target_reps_min": 10,
+     "target_reps_max": 15
+    }
+   ]
+  },
+  {
+   "name_de": "Beine A – Quadrizeps",
+   "name_en": "Legs A – Quads",
+   "exercises": [
+    {
+     "name_de": "Kniebeuge Langhantel oder Hackenschmidt",
+     "name_en": "Barbell squat or hack squat",
+     "rest_s": 180,
+     "start_sets": 3,
+     "target_reps_min": 6,
+     "target_reps_max": 10
+    },
+    {
+     "name_de": "Beinpresse",
+     "name_en": "Leg press",
+     "rest_s": 150,
+     "start_sets": 3,
+     "target_reps_min": 10,
+     "target_reps_max": 12
+    },
+    {
+     "name_de": "Beinstrecker",
+     "name_en": "Leg extension",
+     "rest_s": 90,
+     "start_sets": 3,
+     "target_reps_min": 12,
+     "target_reps_max": 15
+    },
+    {
+     "name_de": "Beinbeuger sitzend",
+     "name_en": "Seated leg curl",
+     "rest_s": 90,
+     "start_sets": 3,
+     "target_reps_min": 10,
+     "target_reps_max": 12
+    },
+    {
+     "name_de": "Wadenheben stehend",
+     "name_en": "Standing calf raise",
+     "rest_s": 75,
+     "start_sets": 4,
+     "target_reps_min": 10,
+     "target_reps_max": 15
+    },
+    {
+     "name_de": "Kabel-Crunch",
+     "name_en": "Cable crunch",
+     "rest_s": 60,
+     "start_sets": 3,
+     "target_reps_min": 10,
+     "target_reps_max": 15
+    }
+   ]
+  },
+  {
+   "name_de": "Push B – Schultern und Trizeps",
+   "name_en": "Push B – Shoulders and triceps",
+   "exercises": [
+    {
+     "name_de": "Schulterdrücken Kurzhantel sitzend",
+     "name_en": "Seated dumbbell shoulder press",
+     "rest_s": 150,
+     "start_sets": 3,
+     "target_reps_min": 6,
+     "target_reps_max": 10
+    },
+    {
+     "name_de": "Brustpresse Maschine oder Dips",
+     "name_en": "Chest press machine or dips",
+     "rest_s": 150,
+     "start_sets": 3,
+     "target_reps_min": 8,
+     "target_reps_max": 12
+    },
+    {
+     "name_de": "Butterfly (Pec-Deck)",
+     "name_en": "Pec deck",
+     "rest_s": 90,
+     "start_sets": 3,
+     "target_reps_min": 12,
+     "target_reps_max": 15
+    },
+    {
+     "name_de": "Seitheben Kurzhantel",
+     "name_en": "Dumbbell lateral raise",
+     "rest_s": 75,
+     "start_sets": 4,
+     "target_reps_min": 12,
+     "target_reps_max": 20
+    },
+    {
+     "name_de": "French Press SZ-Stange (Schrägbank)",
+     "name_en": "EZ-bar skull crusher (incline bench)",
+     "rest_s": 120,
+     "start_sets": 3,
+     "target_reps_min": 8,
+     "target_reps_max": 12
+    },
+    {
+     "name_de": "Trizeps-Pushdown am Kabel",
+     "name_en": "Triceps pushdown",
+     "rest_s": 75,
+     "start_sets": 2,
+     "target_reps_min": 12,
+     "target_reps_max": 15
+    }
+   ]
+  },
+  {
+   "name_de": "Pull B – Rudern und Rückenmitte",
+   "name_en": "Pull B – Rows and mid back",
+   "exercises": [
+    {
+     "name_de": "Kabelrudern sitzend, enger Griff",
+     "name_en": "Seated cable row, close grip",
+     "rest_s": 150,
+     "start_sets": 3,
+     "target_reps_min": 8,
+     "target_reps_max": 12
+    },
+    {
+     "name_de": "Kurzhantelrudern einarmig",
+     "name_en": "One-arm dumbbell row",
+     "rest_s": 120,
+     "start_sets": 3,
+     "target_reps_min": 8,
+     "target_reps_max": 12
+    },
+    {
+     "name_de": "Latzug neutraler Griff",
+     "name_en": "Neutral-grip lat pulldown",
+     "rest_s": 120,
+     "start_sets": 3,
+     "target_reps_min": 10,
+     "target_reps_max": 12
+    },
+    {
+     "name_de": "Face Pulls am Kabel",
+     "name_en": "Face pull",
+     "rest_s": 75,
+     "start_sets": 3,
+     "target_reps_min": 12,
+     "target_reps_max": 20
+    },
+    {
+     "name_de": "Bayesian Curls am Kabel (Kabel hinter dir)",
+     "name_en": "Bayesian cable curl (cable behind you)",
+     "rest_s": 90,
+     "start_sets": 3,
+     "target_reps_min": 10,
+     "target_reps_max": 15
+    }
+   ]
+  },
+  {
+   "name_de": "Beine B – Beinbeuger und Gesäß",
+   "name_en": "Legs B – Hamstrings and glutes",
+   "exercises": [
+    {
+     "name_de": "Rumänisches Kreuzheben",
+     "name_en": "Romanian deadlift",
+     "rest_s": 180,
+     "start_sets": 3,
+     "target_reps_min": 6,
+     "target_reps_max": 10
+    },
+    {
+     "name_de": "Bulgarian Split Squat (je Seite)",
+     "name_en": "Bulgarian split squat (per side)",
+     "rest_s": 120,
+     "start_sets": 3,
+     "target_reps_min": 8,
+     "target_reps_max": 12
+    },
+    {
+     "name_de": "Beinbeuger sitzend",
+     "name_en": "Seated leg curl",
+     "rest_s": 90,
+     "start_sets": 3,
+     "target_reps_min": 10,
+     "target_reps_max": 15
+    },
+    {
+     "name_de": "Beinstrecker",
+     "name_en": "Leg extension",
+     "rest_s": 90,
+     "start_sets": 2,
+     "target_reps_min": 12,
+     "target_reps_max": 15
+    },
+    {
+     "name_de": "Wadenheben stehend oder an der Beinpresse",
+     "name_en": "Standing calf raise or on the leg press",
+     "rest_s": 75,
+     "start_sets": 4,
+     "target_reps_min": 10,
+     "target_reps_max": 15
+    },
+    {
+     "name_de": "Hängendes Beinheben",
+     "name_en": "Hanging leg raise",
+     "rest_s": 60,
+     "start_sets": 3,
+     "target_reps_min": 10,
+     "target_reps_max": 15
+    }
+   ]
+  }
+ ]
+}

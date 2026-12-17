@@ -21,6 +21,7 @@ Each milestone is one OpenSpec change (`openspec/changes/<name>`). It is done wh
 | 5e | `fix-workout-header-overflow` | app-shell | Long day names no longer push the workout clock off screen or let the page pan sideways | doing (iPhone check pending) |
 | 5f | `add-shortcut-export` | data-safety | Opt-in: finishing hands summary and backup to an iOS Shortcut (note in Notes, file in Downloads) | doing (iPhone check pending) |
 | 5g | `add-exercise-guide` | exercise-guide | Tap an exercise: 3D demonstration (own GIFs, device only), muscles, alternatives that rename it | doing (iPhone check pending) |
+| 5h | `add-template-plan` | training-plan | Empty plan: one tap gives the push/pull/legs template (DE/EN names, no weights); fresh app starts in the device language | doing (iPhone check with Mark pending) |
 | 6 | `add-user-profiles` | profiles | Profiles with separate data and accent color; switch on the start screen; add/rename/delete on the Data screen (feedback 17) | doing |
 | 7 | `add-notes-export` | workout-export | "Share summary" on the summary and in History opens the share sheet with Notes-ready text; copy fallback works | doing |
 | 8 | `add-exercise-swap` | exercise-swap | Swap an exercise in two taps during a workout (today only or also in plan); completed sets stay; targets and last weights carried over | doing |

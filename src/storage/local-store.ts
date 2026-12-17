@@ -1,7 +1,7 @@
 // Persists the app state document synchronously (design D3). Never silently drops data.
 import { isAppState } from '../domain/backup';
 import { migrateState } from '../domain/migrate';
-import { type AppState, emptyState } from '../domain/types';
+import { type AppState, emptyState, type Language } from '../domain/types';
 
 export interface KeyValueStorage {
   getItem(key: string): string | null;
@@ -20,9 +20,18 @@ export type LoadResult =
   /** Stored data was unreadable; it was copied to `preserved_key` and an empty state is used. */
   | { status: 'corrupt'; state: AppState; preserved_key: string | null };
 
-export function loadState(storage: KeyValueStorage, now: number = Date.now(), key: string = STATE_KEY): LoadResult {
+/** `language` is used only when nothing is saved under `key` yet (new installation or new profile). */
+export function loadState(
+  storage: KeyValueStorage,
+  now: number = Date.now(),
+  key: string = STATE_KEY,
+  language: Language = 'en',
+): LoadResult {
   const raw = storage.getItem(key);
-  if (raw === null) return { status: 'empty', state: emptyState() };
+  if (raw === null) {
+    const empty = emptyState();
+    return { status: 'empty', state: { ...empty, settings: { ...empty.settings, language } } };
+  }
   try {
     const parsed = migrateState(JSON.parse(raw));
     if (isAppState(parsed)) return { status: 'loaded', state: parsed };

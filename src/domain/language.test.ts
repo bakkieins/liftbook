@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { createBackup, restoreBackup } from './backup';
-import { setLanguage } from './language';
+import { deviceLanguage, setLanguage } from './language';
 import { buildPlan, expectError, t, unwrap } from './test-helpers';
 import { emptyState } from './types';
 import { formatVolume, formatWeight } from './units';
@@ -35,5 +35,19 @@ describe('Requirement: Localized dates and numbers', () => {
     expect(formatWeight(62.5, 'kg')).toBe('62.5');
     expect(formatVolume(2205, 'kg', 'de-DE')).toBe('2.205 kg');
     expect(formatVolume(2205, 'kg')).toBe('2,205 kg');
+  });
+});
+
+describe('Requirement: Initial language follows the device', () => {
+  test('Scenario: Fresh app on a German iPhone', () => {
+    expect(deviceLanguage(['de-DE', 'en-US'])).toBe('de');
+    expect(deviceLanguage(['de'])).toBe('de');
+    expect(deviceLanguage(['DE-AT'])).toBe('de');
+  });
+
+  test('Scenario: Other device language', () => {
+    expect(deviceLanguage(['fr-FR', 'de-DE'])).toBe('en');
+    expect(deviceLanguage(['en-GB'])).toBe('en');
+    expect(deviceLanguage([])).toBe('en');
   });
 });

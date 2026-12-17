@@ -187,6 +187,11 @@ export const de: Strings = {
     scope: 'Hinzufügen für',
   },
 
+  template: {
+    use: 'Vorlage verwenden: Push/Pull/Legs (6 Tage)',
+    hint: '6 Trainingstage mit Übungen, Pausen, Sätzen und Wiederholungszielen. Startgewichte bleiben leer; danach kannst du alles ändern.',
+  },
+
   guide: {
     open: (name: string) => `Details zu ${name}`,
     primary: 'Hauptmuskel',
@@ -292,5 +297,6 @@ export const de: Strings = {
     profile_active: 'Das aktive Profil kann nicht gelöscht werden. Wechsle zuerst zu einem anderen Profil.',
     switch_blocked: 'Beende das laufende Training, bevor du das Profil wechselst.',
     not_in_plan: 'Diese Übung steht nicht im Plan dieses Tages und kann daher nur für heute getauscht werden.',
+    plan_not_empty: 'Die Vorlage geht nur, solange der Plan keine Trainingstage hat.',
   },
 };

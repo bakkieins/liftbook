@@ -1,5 +1,6 @@
 // Plan editor (spec: training-plan): days in rotation order, exercises with rest and start sets.
 import { useState } from 'preact/hooks';
+import { applyTemplate } from '../domain/template/template';
 import { exerciseUnit, weightInput } from '../domain/units';
 import {
   addDay,
@@ -40,6 +41,17 @@ export function PlanScreen({ store, confirm }: Props) {
 
   return (
     <section class="screen">
+      {state.plan.days.length === 0 && (
+        <div class="card stack template-card">
+          <button class="btn btn-primary" onClick={() => {
+              const code = run((s) => applyTemplate(s));
+              setError(code ? strings.errors[code] : null);
+            }}>
+            {strings.template.use}
+          </button>
+          <p class="muted template-hint">{strings.template.hint}</p>
+        </div>
+      )}
       <SortableList class="day-list" handle="day-handle" onMove={(from, to) => run((s) => moveDay(s, from, to))}>
         {state.plan.days.map((day) => (
           <DayCard

@@ -34,6 +34,7 @@ import { ShareSummary } from './ShareSummary';
 import { SwapSheet } from './SwapSheet';
 import { ExerciseSheet } from './ExerciseSheet';
 import { ExerciseInfoSheet } from './ExerciseInfoSheet';
+import { applyTemplate } from '../domain/template/template';
 import { addExerciseToWorkout, exerciseCandidates, removeExerciseFromWorkout } from '../domain/add-exercise';
 import { startReminderVisible, stopReminderVisible } from '../domain/health';
 import { DragHandle, SortableList } from './SortableList';
@@ -56,7 +57,11 @@ export function WorkoutScreen({ store, confirm, goToPlan, onWorkoutStart, onOpen
     return (
       <section class="screen empty">
         <p>{W.noDays}</p>
-        <button class="btn btn-primary" onClick={goToPlan}>
+        <button class="btn btn-primary" onClick={() => store.run((s) => applyTemplate(s))}>
+          {strings.template.use}
+        </button>
+        <p class="muted template-hint">{strings.template.hint}</p>
+        <button class="btn" onClick={goToPlan}>
           {W.goToPlan}
         </button>
       </section>

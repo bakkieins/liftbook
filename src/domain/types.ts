@@ -117,7 +117,8 @@ export type ErrorCode =
   | 'name_taken'
   | 'profile_active'
   | 'switch_blocked'
-  | 'not_in_plan';
+  | 'not_in_plan'
+  | 'plan_not_empty';
 
 export type Result<T = AppState> = { ok: true; value: T } | { ok: false; error: ErrorCode };
 

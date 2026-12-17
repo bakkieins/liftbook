@@ -68,3 +68,17 @@ describe('Requirement: Older data formats are upgraded', () => {
     expect([bench.target_reps_min, bench.target_reps_max]).toEqual([8, 8]);
   });
 });
+
+describe('Requirement: Initial language follows the device', () => {
+  test('an empty document starts in the given language', () => {
+    const loaded = loadState(new MemoryStorage(), t('18:00'), STATE_KEY, 'de');
+    expect([loaded.status, loaded.state.settings.language]).toEqual(['empty', 'de']);
+  });
+
+  test('Scenario: Saved profile keeps its language', () => {
+    const storage = new MemoryStorage();
+    expect(saveState(storage, emptyState()).ok).toBe(true);
+    const loaded = loadState(storage, t('18:00'), STATE_KEY, 'de');
+    expect([loaded.status, loaded.state.settings.language]).toEqual(['loaded', 'en']);
+  });
+});

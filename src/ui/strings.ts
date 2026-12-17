@@ -194,6 +194,11 @@ const en = {
     scope: 'Add for',
   },
 
+  template: {
+    use: 'Use template: Push/Pull/Legs (6 days)',
+    hint: '6 training days with exercises, rest times, sets and rep targets. Start weights stay empty; you can change everything afterwards.',
+  },
+
   guide: {
     open: (name: string) => `Details for ${name}`,
     primary: 'Main muscle',
@@ -299,6 +304,7 @@ const en = {
     profile_active: 'The active profile cannot be deleted. Switch to another profile first.',
     switch_blocked: 'Finish the running workout before switching profiles.',
     not_in_plan: "This exercise is not in this day's plan, so it can only be swapped for today.",
+    plan_not_empty: 'The template can only be used while the plan has no training days.',
   } satisfies Record<ErrorCode, string>,
 };
 

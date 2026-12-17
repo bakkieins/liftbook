@@ -23,9 +23,12 @@
 ### G1: Catalog source is free-exercise-db metadata, trimmed and curated
 The source is `yuhonas/free-exercise-db`. Its JSON data is released under the Unlicense; the license is re-checked in task 1.1. Its images are not used because their provenance is disputed.
 
-A build-time script (`scripts/make-catalog.mjs`, run by hand like `make-icons.mjs`) reduces the data to gym exercises and keeps these fields: `id`, `name_en`, `primary_muscle`, `secondary_muscles`, `equipment`, `mechanic`.
+The catalog is a curated allow-list, not the whole source. The source's muscle groups are too coarse: "shoulders" mixes front, side and rear delts, so a lateral raise would get a shoulder press as an alternative.
 
-A curated file then adds `name_de` and `aliases` (German and English names, such as "Bankdrücken", "Latzug neutraler Griff"). It also adds entries that free-exercise-db lacks, such as the Bayesian cable curl. The result goes to `src/domain/catalog/catalog.json`, which is imported statically.
+- `scripts/catalog-curated.json` lists about 100 gym exercises. Each entry has an own kebab-case `id`, a `source_id` (or null for own entries such as the Bayesian cable curl), `name_en`, `name_de`, `aliases` (German and English names, such as "Bankdrücken", "Latzug neutraler Griff"), `primary_muscle` and `secondary_muscles` in the app's own groups, and optional `equipment`/`mechanic` overrides.
+- Muscle groups: chest, front_delts, side_delts, rear_delts, lats, upper_back, traps, lower_back, biceps, triceps, forearms, quadriceps, hamstrings, glutes, calves, abs, adductors, abductors.
+- Equipment: barbell, dumbbell, cable, machine, bodyweight, ez_bar, kettlebell, band, other.
+- A build-time script (`scripts/make-catalog.mjs`, run by hand like `make-icons.mjs`) reads the source at a pinned commit, checks every `source_id`, muscle and equipment value, takes equipment and mechanic from the source unless overridden, and writes `src/domain/catalog/catalog.json` (101 entries, about 32 KB), which is imported statically.
 
 - *Alternative:* the Workout Guide manifest (302 entries, CC BY-SA). Rejected because its art is not used and its share-alike data would bind the catalog.
 - *Alternative:* wger. Rejected because its German names are user-contributed and incomplete, and a runtime API conflicts with local-first.
@@ -38,16 +41,15 @@ A curated file then adds `name_de` and `aliases` (German and English names, such
 ### G3: Matching
 `matchCatalog(name)` normalizes the name:
 - lower-case;
-- remove text in brackets;
 - fold ß/umlauts;
-- collapse spaces and hyphens.
+- turn hyphens and punctuation into spaces and collapse spaces.
 
-It then compares against `name_en`, `name_de` and `aliases`. There is no fuzzy matching: a wrong automatic link would show a wrong demonstration, which is worse than no link.
+It then compares against `name_en`, `name_de` and `aliases`, first with the text in brackets kept as words, then without it. So "Bankdrücken (Kurzhantel)" finds the dumbbell entry and "Schrägbankdrücken Kurzhantel (30°)" still finds its alias. A test checks that no normalized name belongs to two entries. There is no fuzzy matching: a wrong automatic link would show a wrong demonstration, which is worse than no link.
 
 ### G4: Alternatives
 `alternatives(entry, excludeIds, max = 5)` picks entries with the same `primary_muscle` and ranks them:
-1. different `equipment`;
-2. same `mechanic`;
+1. same `mechanic` (an isolation exercise is replaced by an isolation exercise where possible);
+2. different `equipment`;
 3. catalog order.
 
 It excludes the entry itself and the catalog ids already in the workout.

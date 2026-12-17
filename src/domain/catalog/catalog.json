@@ -1,0 +1,1514 @@
+{
+ "source_url": "https://github.com/yuhonas/free-exercise-db/tree/1970b4a8326c2e2f65d289aca7f9b7420fddf48e",
+ "source_license": "Unlicense (exercise data only; images are not used)",
+ "retrieved_at": "2026-12-17",
+ "entries": [
+  {
+   "id": "barbell-bench-press",
+   "name_en": "Barbell bench press",
+   "name_de": "Bankdrücken (Langhantel)",
+   "aliases": [
+    "Bankdrücken",
+    "Bankdrücken Langhantel",
+    "Flachbankdrücken",
+    "Bench Press"
+   ],
+   "primary_muscle": "chest",
+   "secondary_muscles": [
+    "triceps",
+    "front_delts"
+   ],
+   "equipment": "barbell",
+   "mechanic": "compound"
+  },
+  {
+   "id": "dumbbell-bench-press",
+   "name_en": "Dumbbell bench press",
+   "name_de": "Bankdrücken (Kurzhantel)",
+   "aliases": [
+    "Bankdrücken Kurzhantel",
+    "Kurzhantel-Bankdrücken",
+    "Kurzhanteldrücken"
+   ],
+   "primary_muscle": "chest",
+   "secondary_muscles": [
+    "triceps",
+    "front_delts"
+   ],
+   "equipment": "dumbbell",
+   "mechanic": "compound"
+  },
+  {
+   "id": "incline-barbell-bench-press",
+   "name_en": "Incline barbell bench press",
+   "name_de": "Schrägbankdrücken (Langhantel)",
+   "aliases": [
+    "Schrägbankdrücken",
+    "Schrägbankdrücken Langhantel",
+    "Incline Bench Press"
+   ],
+   "primary_muscle": "chest",
+   "secondary_muscles": [
+    "front_delts",
+    "triceps"
+   ],
+   "equipment": "barbell",
+   "mechanic": "compound"
+  },
+  {
+   "id": "incline-dumbbell-press",
+   "name_en": "Incline dumbbell press",
+   "name_de": "Schrägbankdrücken (Kurzhantel)",
+   "aliases": [
+    "Schrägbankdrücken Kurzhantel",
+    "Schrägbank Kurzhantel",
+    "Kurzhantel-Schrägbankdrücken"
+   ],
+   "primary_muscle": "chest",
+   "secondary_muscles": [
+    "front_delts",
+    "triceps"
+   ],
+   "equipment": "dumbbell",
+   "mechanic": "compound"
+  },
+  {
+   "id": "decline-bench-press",
+   "name_en": "Decline bench press",
+   "name_de": "Negativbankdrücken",
+   "aliases": [
+    "Negativ-Bankdrücken"
+   ],
+   "primary_muscle": "chest",
+   "secondary_muscles": [
+    "triceps"
+   ],
+   "equipment": "barbell",
+   "mechanic": "compound"
+  },
+  {
+   "id": "chest-press-machine",
+   "name_en": "Chest press machine",
+   "name_de": "Brustpresse (Maschine)",
+   "aliases": [
+    "Brustpresse",
+    "Brustpresse Maschine",
+    "Brustpresse Maschine oder Dips",
+    "Chest Press"
+   ],
+   "primary_muscle": "chest",
+   "secondary_muscles": [
+    "triceps",
+    "front_delts"
+   ],
+   "equipment": "machine",
+   "mechanic": "compound"
+  },
+  {
+   "id": "chest-dips",
+   "name_en": "Chest dips",
+   "name_de": "Dips (Brust)",
+   "aliases": [
+    "Dips",
+    "Barrenstütz"
+   ],
+   "primary_muscle": "chest",
+   "secondary_muscles": [
+    "triceps",
+    "front_delts"
+   ],
+   "equipment": "bodyweight",
+   "mechanic": "compound"
+  },
+  {
+   "id": "push-up",
+   "name_en": "Push-up",
+   "name_de": "Liegestütze",
+   "aliases": [
+    "Liegestütz",
+    "Push-ups",
+    "Pushups"
+   ],
+   "primary_muscle": "chest",
+   "secondary_muscles": [
+    "triceps",
+    "front_delts"
+   ],
+   "equipment": "bodyweight",
+   "mechanic": "compound"
+  },
+  {
+   "id": "cable-fly",
+   "name_en": "Cable fly",
+   "name_de": "Kabel-Fliegende",
+   "aliases": [
+    "Kabelfliegende",
+    "Fliegende am Kabel",
+    "Cable Crossover",
+    "Kabelzug-Crossover"
+   ],
+   "primary_muscle": "chest",
+   "secondary_muscles": [
+    "front_delts"
+   ],
+   "equipment": "cable",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "low-cable-fly",
+   "name_en": "Low-to-high cable fly",
+   "name_de": "Kabel-Fliegende von unten",
+   "aliases": [
+    "Low Cable Crossover"
+   ],
+   "primary_muscle": "chest",
+   "secondary_muscles": [
+    "front_delts"
+   ],
+   "equipment": "cable",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "dumbbell-fly",
+   "name_en": "Dumbbell fly",
+   "name_de": "Fliegende (Kurzhantel)",
+   "aliases": [
+    "Fliegende",
+    "Kurzhantel-Fliegende",
+    "Dumbbell Flyes"
+   ],
+   "primary_muscle": "chest",
+   "secondary_muscles": [
+    "front_delts"
+   ],
+   "equipment": "dumbbell",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "incline-dumbbell-fly",
+   "name_en": "Incline dumbbell fly",
+   "name_de": "Schrägbank-Fliegende",
+   "aliases": [
+    "Schrägbankfliegende",
+    "Fliegende Schrägbank"
+   ],
+   "primary_muscle": "chest",
+   "secondary_muscles": [
+    "front_delts"
+   ],
+   "equipment": "dumbbell",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "pec-deck",
+   "name_en": "Pec deck",
+   "name_de": "Butterfly (Maschine)",
+   "aliases": [
+    "Butterfly",
+    "Butterfly Maschine",
+    "Pec Deck",
+    "Pec-Deck"
+   ],
+   "primary_muscle": "chest",
+   "secondary_muscles": [
+    "front_delts"
+   ],
+   "equipment": "machine",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "dumbbell-shoulder-press",
+   "name_en": "Dumbbell shoulder press",
+   "name_de": "Schulterdrücken (Kurzhantel)",
+   "aliases": [
+    "Schulterdrücken",
+    "Schulterdrücken Kurzhantel",
+    "Schulterdrücken Kurzhantel sitzend",
+    "Kurzhantel-Schulterdrücken"
+   ],
+   "primary_muscle": "front_delts",
+   "secondary_muscles": [
+    "side_delts",
+    "triceps"
+   ],
+   "equipment": "dumbbell",
+   "mechanic": "compound"
+  },
+  {
+   "id": "barbell-shoulder-press",
+   "name_en": "Barbell shoulder press",
+   "name_de": "Schulterdrücken (Langhantel)",
+   "aliases": [
+    "Schulterdrücken Langhantel",
+    "Military Press",
+    "Überkopfdrücken",
+    "Overhead Press"
+   ],
+   "primary_muscle": "front_delts",
+   "secondary_muscles": [
+    "side_delts",
+    "triceps"
+   ],
+   "equipment": "barbell",
+   "mechanic": "compound"
+  },
+  {
+   "id": "machine-shoulder-press",
+   "name_en": "Shoulder press machine",
+   "name_de": "Schulterpresse (Maschine)",
+   "aliases": [
+    "Schulterpresse",
+    "Schulterdrücken Maschine"
+   ],
+   "primary_muscle": "front_delts",
+   "secondary_muscles": [
+    "side_delts",
+    "triceps"
+   ],
+   "equipment": "machine",
+   "mechanic": "compound"
+  },
+  {
+   "id": "arnold-press",
+   "name_en": "Arnold press",
+   "name_de": "Arnold Press",
+   "aliases": [
+    "Arnold-Press",
+    "Arnold Drücken"
+   ],
+   "primary_muscle": "front_delts",
+   "secondary_muscles": [
+    "side_delts",
+    "triceps"
+   ],
+   "equipment": "dumbbell",
+   "mechanic": "compound"
+  },
+  {
+   "id": "front-raise",
+   "name_en": "Dumbbell front raise",
+   "name_de": "Frontheben (Kurzhantel)",
+   "aliases": [
+    "Frontheben",
+    "Front Raise"
+   ],
+   "primary_muscle": "front_delts",
+   "secondary_muscles": [],
+   "equipment": "dumbbell",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "cable-front-raise",
+   "name_en": "Cable front raise",
+   "name_de": "Frontheben am Kabel",
+   "aliases": [
+    "Frontheben Kabel"
+   ],
+   "primary_muscle": "front_delts",
+   "secondary_muscles": [],
+   "equipment": "cable",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "dumbbell-lateral-raise",
+   "name_en": "Dumbbell lateral raise",
+   "name_de": "Seitheben (Kurzhantel)",
+   "aliases": [
+    "Seitheben",
+    "Seitheben Kurzhantel",
+    "Lateral Raise",
+    "Seitheben stehend"
+   ],
+   "primary_muscle": "side_delts",
+   "secondary_muscles": [],
+   "equipment": "dumbbell",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "cable-lateral-raise",
+   "name_en": "Cable lateral raise",
+   "name_de": "Seitheben am Kabel",
+   "aliases": [
+    "Seitheben Kabel",
+    "Kabel-Seitheben",
+    "Cable Lateral Raise"
+   ],
+   "primary_muscle": "side_delts",
+   "secondary_muscles": [],
+   "equipment": "cable",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "seated-lateral-raise",
+   "name_en": "Seated lateral raise",
+   "name_de": "Seitheben sitzend",
+   "aliases": [],
+   "primary_muscle": "side_delts",
+   "secondary_muscles": [],
+   "equipment": "dumbbell",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "machine-lateral-raise",
+   "name_en": "Machine lateral raise",
+   "name_de": "Seitheben an der Maschine",
+   "aliases": [
+    "Seitheben Maschine"
+   ],
+   "primary_muscle": "side_delts",
+   "secondary_muscles": [],
+   "equipment": "machine",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "upright-row",
+   "name_en": "Upright row",
+   "name_de": "Aufrechtes Rudern",
+   "aliases": [
+    "Upright Row",
+    "Aufrechtrudern"
+   ],
+   "primary_muscle": "side_delts",
+   "secondary_muscles": [
+    "traps"
+   ],
+   "equipment": "barbell",
+   "mechanic": "compound"
+  },
+  {
+   "id": "face-pull",
+   "name_en": "Face pull",
+   "name_de": "Face Pulls",
+   "aliases": [
+    "Face Pull",
+    "Face Pulls am Kabel",
+    "Facepulls"
+   ],
+   "primary_muscle": "rear_delts",
+   "secondary_muscles": [
+    "upper_back"
+   ],
+   "equipment": "cable",
+   "mechanic": "compound"
+  },
+  {
+   "id": "reverse-pec-deck",
+   "name_en": "Reverse pec deck",
+   "name_de": "Reverse Butterfly (Maschine)",
+   "aliases": [
+    "Reverse Butterfly",
+    "Reverse Flys",
+    "Reverse Flys Maschine",
+    "Reverse Flyes"
+   ],
+   "primary_muscle": "rear_delts",
+   "secondary_muscles": [
+    "upper_back"
+   ],
+   "equipment": "machine",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "dumbbell-reverse-fly",
+   "name_en": "Dumbbell reverse fly",
+   "name_de": "Reverse Flys (Kurzhantel)",
+   "aliases": [
+    "Reverse Flys Kurzhantel",
+    "Vorgebeugtes Seitheben"
+   ],
+   "primary_muscle": "rear_delts",
+   "secondary_muscles": [
+    "upper_back"
+   ],
+   "equipment": "dumbbell",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "cable-reverse-fly",
+   "name_en": "Cable reverse fly",
+   "name_de": "Reverse Flys am Kabel",
+   "aliases": [
+    "Reverse Flys Kabel"
+   ],
+   "primary_muscle": "rear_delts",
+   "secondary_muscles": [
+    "upper_back"
+   ],
+   "equipment": "cable",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "pull-up",
+   "name_en": "Pull-up",
+   "name_de": "Klimmzüge",
+   "aliases": [
+    "Klimmzug",
+    "Klimmzüge oder Latzug",
+    "Pull-ups",
+    "Pullups"
+   ],
+   "primary_muscle": "lats",
+   "secondary_muscles": [
+    "biceps",
+    "upper_back"
+   ],
+   "equipment": "bodyweight",
+   "mechanic": "compound"
+  },
+  {
+   "id": "chin-up",
+   "name_en": "Chin-up",
+   "name_de": "Klimmzüge (Untergriff)",
+   "aliases": [
+    "Klimmzüge Untergriff",
+    "Chin-ups"
+   ],
+   "primary_muscle": "lats",
+   "secondary_muscles": [
+    "biceps"
+   ],
+   "equipment": "bodyweight",
+   "mechanic": "compound"
+  },
+  {
+   "id": "assisted-pull-up",
+   "name_en": "Assisted pull-up machine",
+   "name_de": "Klimmzüge an der Maschine (unterstützt)",
+   "aliases": [
+    "Klimmzugmaschine",
+    "Klimmzüge Maschine",
+    "Assisted Pull-up"
+   ],
+   "primary_muscle": "lats",
+   "secondary_muscles": [
+    "biceps",
+    "upper_back"
+   ],
+   "equipment": "machine",
+   "mechanic": "compound"
+  },
+  {
+   "id": "lat-pulldown",
+   "name_en": "Lat pulldown",
+   "name_de": "Latzug",
+   "aliases": [
+    "Latziehen",
+    "Latzug breit",
+    "Lat Pulldown"
+   ],
+   "primary_muscle": "lats",
+   "secondary_muscles": [
+    "biceps",
+    "upper_back"
+   ],
+   "equipment": "cable",
+   "mechanic": "compound"
+  },
+  {
+   "id": "neutral-grip-pulldown",
+   "name_en": "Neutral-grip lat pulldown",
+   "name_de": "Latzug (neutraler Griff)",
+   "aliases": [
+    "Latzug neutraler Griff",
+    "Latzug eng",
+    "Latzug enger Griff"
+   ],
+   "primary_muscle": "lats",
+   "secondary_muscles": [
+    "biceps",
+    "upper_back"
+   ],
+   "equipment": "cable",
+   "mechanic": "compound"
+  },
+  {
+   "id": "underhand-pulldown",
+   "name_en": "Underhand lat pulldown",
+   "name_de": "Latzug (Untergriff)",
+   "aliases": [
+    "Latzug Untergriff"
+   ],
+   "primary_muscle": "lats",
+   "secondary_muscles": [
+    "biceps"
+   ],
+   "equipment": "cable",
+   "mechanic": "compound"
+  },
+  {
+   "id": "straight-arm-pulldown",
+   "name_en": "Straight-arm cable pulldown",
+   "name_de": "Kabel-Pullover",
+   "aliases": [
+    "Kabelpullover",
+    "Überzüge am Kabel",
+    "Straight Arm Pulldown",
+    "Lat-Pullover"
+   ],
+   "primary_muscle": "lats",
+   "secondary_muscles": [],
+   "equipment": "cable",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "dumbbell-pullover",
+   "name_en": "Dumbbell pullover",
+   "name_de": "Überzüge (Kurzhantel)",
+   "aliases": [
+    "Überzüge",
+    "Pullover Kurzhantel",
+    "Kurzhantel-Pullover"
+   ],
+   "primary_muscle": "lats",
+   "secondary_muscles": [
+    "chest"
+   ],
+   "equipment": "dumbbell",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "seated-cable-row",
+   "name_en": "Seated cable row",
+   "name_de": "Kabelrudern sitzend",
+   "aliases": [
+    "Kabelrudern",
+    "Rudern am Kabel",
+    "Kabelrudern sitzend enger Griff",
+    "Seated Cable Row"
+   ],
+   "primary_muscle": "upper_back",
+   "secondary_muscles": [
+    "lats",
+    "biceps"
+   ],
+   "equipment": "cable",
+   "mechanic": "compound"
+  },
+  {
+   "id": "one-arm-dumbbell-row",
+   "name_en": "One-arm dumbbell row",
+   "name_de": "Kurzhantelrudern einarmig",
+   "aliases": [
+    "Kurzhantelrudern",
+    "Einarmiges Kurzhantelrudern",
+    "Dumbbell Row"
+   ],
+   "primary_muscle": "upper_back",
+   "secondary_muscles": [
+    "lats",
+    "biceps"
+   ],
+   "equipment": "dumbbell",
+   "mechanic": "compound"
+  },
+  {
+   "id": "barbell-row",
+   "name_en": "Bent-over barbell row",
+   "name_de": "Langhantelrudern vorgebeugt",
+   "aliases": [
+    "Langhantelrudern",
+    "Vorgebeugtes Rudern",
+    "Barbell Row"
+   ],
+   "primary_muscle": "upper_back",
+   "secondary_muscles": [
+    "lats",
+    "biceps",
+    "lower_back"
+   ],
+   "equipment": "barbell",
+   "mechanic": "compound"
+  },
+  {
+   "id": "t-bar-row",
+   "name_en": "T-bar row",
+   "name_de": "T-Bar-Rudern",
+   "aliases": [
+    "T-Bar Rudern",
+    "T-Bar Row"
+   ],
+   "primary_muscle": "upper_back",
+   "secondary_muscles": [
+    "lats",
+    "biceps"
+   ],
+   "equipment": "barbell",
+   "mechanic": "compound"
+  },
+  {
+   "id": "chest-supported-row",
+   "name_en": "Chest-supported row machine",
+   "name_de": "Brustgestütztes Rudern (Maschine)",
+   "aliases": [
+    "Brustgestütztes Rudern",
+    "Rudermaschine",
+    "Rudern Maschine"
+   ],
+   "primary_muscle": "upper_back",
+   "secondary_muscles": [
+    "lats",
+    "biceps"
+   ],
+   "equipment": "machine",
+   "mechanic": "compound"
+  },
+  {
+   "id": "incline-dumbbell-row",
+   "name_en": "Incline dumbbell row",
+   "name_de": "Brustgestütztes Rudern (Kurzhantel)",
+   "aliases": [
+    "Kurzhantelrudern Schrägbank",
+    "Schrägbankrudern"
+   ],
+   "primary_muscle": "upper_back",
+   "secondary_muscles": [
+    "lats",
+    "biceps"
+   ],
+   "equipment": "dumbbell",
+   "mechanic": "compound"
+  },
+  {
+   "id": "inverted-row",
+   "name_en": "Inverted row",
+   "name_de": "Rudern im Hang",
+   "aliases": [
+    "Australian Pull-ups",
+    "Inverted Row"
+   ],
+   "primary_muscle": "upper_back",
+   "secondary_muscles": [
+    "lats",
+    "biceps"
+   ],
+   "equipment": "bodyweight",
+   "mechanic": "compound"
+  },
+  {
+   "id": "barbell-shrug",
+   "name_en": "Barbell shrug",
+   "name_de": "Shrugs (Langhantel)",
+   "aliases": [
+    "Shrugs",
+    "Schulterheben",
+    "Shrugs Langhantel"
+   ],
+   "primary_muscle": "traps",
+   "secondary_muscles": [],
+   "equipment": "barbell",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "dumbbell-shrug",
+   "name_en": "Dumbbell shrug",
+   "name_de": "Shrugs (Kurzhantel)",
+   "aliases": [
+    "Shrugs Kurzhantel"
+   ],
+   "primary_muscle": "traps",
+   "secondary_muscles": [],
+   "equipment": "dumbbell",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "cable-shrug",
+   "name_en": "Cable shrug",
+   "name_de": "Shrugs am Kabel",
+   "aliases": [],
+   "primary_muscle": "traps",
+   "secondary_muscles": [],
+   "equipment": "cable",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "deadlift",
+   "name_en": "Deadlift",
+   "name_de": "Kreuzheben",
+   "aliases": [
+    "Kreuzheben Langhantel",
+    "Deadlift"
+   ],
+   "primary_muscle": "lower_back",
+   "secondary_muscles": [
+    "glutes",
+    "hamstrings",
+    "quadriceps"
+   ],
+   "equipment": "barbell",
+   "mechanic": "compound"
+  },
+  {
+   "id": "back-extension",
+   "name_en": "Back extension",
+   "name_de": "Rückenstrecken (Hyperextensions)",
+   "aliases": [
+    "Hyperextensions",
+    "Rückenstrecker",
+    "Rückenstrecken"
+   ],
+   "primary_muscle": "lower_back",
+   "secondary_muscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "equipment": "other",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "good-morning",
+   "name_en": "Good morning",
+   "name_de": "Good Mornings",
+   "aliases": [
+    "Good Morning"
+   ],
+   "primary_muscle": "lower_back",
+   "secondary_muscles": [
+    "hamstrings",
+    "glutes"
+   ],
+   "equipment": "barbell",
+   "mechanic": "compound"
+  },
+  {
+   "id": "barbell-curl",
+   "name_en": "Barbell curl",
+   "name_de": "Langhantel-Curls",
+   "aliases": [
+    "Langhantelcurls",
+    "Bizepscurls Langhantel",
+    "Barbell Curl"
+   ],
+   "primary_muscle": "biceps",
+   "secondary_muscles": [
+    "forearms"
+   ],
+   "equipment": "barbell",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "ez-bar-curl",
+   "name_en": "EZ-bar curl",
+   "name_de": "SZ-Curls",
+   "aliases": [
+    "SZ Curls",
+    "SZ-Stangen-Curls",
+    "Curls SZ-Stange"
+   ],
+   "primary_muscle": "biceps",
+   "secondary_muscles": [
+    "forearms"
+   ],
+   "equipment": "ez_bar",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "dumbbell-curl",
+   "name_en": "Dumbbell curl",
+   "name_de": "Kurzhantel-Curls",
+   "aliases": [
+    "Kurzhantelcurls",
+    "Bizepscurls",
+    "Bizeps-Curls",
+    "Bicep Curls"
+   ],
+   "primary_muscle": "biceps",
+   "secondary_muscles": [
+    "forearms"
+   ],
+   "equipment": "dumbbell",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "incline-dumbbell-curl",
+   "name_en": "Incline dumbbell curl",
+   "name_de": "Schrägbank-Curls (Kurzhantel)",
+   "aliases": [
+    "Schrägbank-Curls",
+    "Schrägbank-Curls Kurzhantel",
+    "Schrägbankcurls",
+    "Incline Curls"
+   ],
+   "primary_muscle": "biceps",
+   "secondary_muscles": [],
+   "equipment": "dumbbell",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "hammer-curl",
+   "name_en": "Hammer curl",
+   "name_de": "Hammer Curls",
+   "aliases": [
+    "Hammercurls",
+    "Hammer-Curls"
+   ],
+   "primary_muscle": "biceps",
+   "secondary_muscles": [
+    "forearms"
+   ],
+   "equipment": "dumbbell",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "cable-curl",
+   "name_en": "Cable curl",
+   "name_de": "Bizepscurls am Kabel",
+   "aliases": [
+    "Kabelcurls",
+    "Kabel-Curls",
+    "Cable Curls"
+   ],
+   "primary_muscle": "biceps",
+   "secondary_muscles": [
+    "forearms"
+   ],
+   "equipment": "cable",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "bayesian-cable-curl",
+   "name_en": "Bayesian cable curl",
+   "name_de": "Bayesian Curls am Kabel",
+   "aliases": [
+    "Bayesian Curls",
+    "Bayesian Curl"
+   ],
+   "primary_muscle": "biceps",
+   "secondary_muscles": [
+    "forearms"
+   ],
+   "equipment": "cable",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "preacher-curl",
+   "name_en": "Preacher curl",
+   "name_de": "Scottcurls",
+   "aliases": [
+    "Scott-Curls",
+    "Preacher Curls"
+   ],
+   "primary_muscle": "biceps",
+   "secondary_muscles": [],
+   "equipment": "barbell",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "machine-curl",
+   "name_en": "Biceps curl machine",
+   "name_de": "Bizepsmaschine",
+   "aliases": [
+    "Bizepscurls Maschine"
+   ],
+   "primary_muscle": "biceps",
+   "secondary_muscles": [],
+   "equipment": "machine",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "concentration-curl",
+   "name_en": "Concentration curl",
+   "name_de": "Konzentrationscurls",
+   "aliases": [
+    "Konzentrations-Curls"
+   ],
+   "primary_muscle": "biceps",
+   "secondary_muscles": [],
+   "equipment": "dumbbell",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "triceps-pushdown",
+   "name_en": "Triceps pushdown",
+   "name_de": "Trizepsdrücken am Kabel",
+   "aliases": [
+    "Trizeps-Pushdown",
+    "Trizeps-Pushdown am Kabel",
+    "Trizepsdrücken Kabel",
+    "Pushdown"
+   ],
+   "primary_muscle": "triceps",
+   "secondary_muscles": [],
+   "equipment": "cable",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "rope-pushdown",
+   "name_en": "Rope triceps pushdown",
+   "name_de": "Trizeps-Pushdown mit Seil",
+   "aliases": [
+    "Trizepsdrücken Seil",
+    "Rope Pushdown"
+   ],
+   "primary_muscle": "triceps",
+   "secondary_muscles": [],
+   "equipment": "cable",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "cable-overhead-extension",
+   "name_en": "Cable overhead triceps extension",
+   "name_de": "Trizeps-Überkopfstrecken am Kabel",
+   "aliases": [
+    "Überkopfstrecken Kabel",
+    "Trizeps Überkopf Kabel",
+    "Overhead Triceps Extension"
+   ],
+   "primary_muscle": "triceps",
+   "secondary_muscles": [],
+   "equipment": "cable",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "dumbbell-overhead-extension",
+   "name_en": "Dumbbell overhead triceps extension",
+   "name_de": "Trizeps-Überkopfstrecken (Kurzhantel)",
+   "aliases": [
+    "Überkopfstrecken Kurzhantel",
+    "Nackendrücken"
+   ],
+   "primary_muscle": "triceps",
+   "secondary_muscles": [],
+   "equipment": "dumbbell",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "skull-crusher",
+   "name_en": "EZ-bar skull crusher",
+   "name_de": "French Press (SZ-Stange)",
+   "aliases": [
+    "French Press",
+    "French Press SZ-Stange",
+    "Stirndrücken",
+    "Skullcrusher",
+    "Skull Crusher"
+   ],
+   "primary_muscle": "triceps",
+   "secondary_muscles": [],
+   "equipment": "ez_bar",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "close-grip-bench-press",
+   "name_en": "Close-grip bench press",
+   "name_de": "Enges Bankdrücken",
+   "aliases": [
+    "Bankdrücken eng"
+   ],
+   "primary_muscle": "triceps",
+   "secondary_muscles": [
+    "chest",
+    "front_delts"
+   ],
+   "equipment": "barbell",
+   "mechanic": "compound"
+  },
+  {
+   "id": "triceps-dips",
+   "name_en": "Triceps dips",
+   "name_de": "Dips (Trizeps)",
+   "aliases": [
+    "Trizeps-Dips"
+   ],
+   "primary_muscle": "triceps",
+   "secondary_muscles": [
+    "chest",
+    "front_delts"
+   ],
+   "equipment": "bodyweight",
+   "mechanic": "compound"
+  },
+  {
+   "id": "dip-machine",
+   "name_en": "Dip machine",
+   "name_de": "Dipmaschine",
+   "aliases": [
+    "Dips Maschine"
+   ],
+   "primary_muscle": "triceps",
+   "secondary_muscles": [
+    "chest"
+   ],
+   "equipment": "machine",
+   "mechanic": "compound"
+  },
+  {
+   "id": "triceps-kickback",
+   "name_en": "Dumbbell triceps kickback",
+   "name_de": "Trizeps-Kickbacks",
+   "aliases": [
+    "Kickbacks"
+   ],
+   "primary_muscle": "triceps",
+   "secondary_muscles": [],
+   "equipment": "dumbbell",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "barbell-squat",
+   "name_en": "Barbell squat",
+   "name_de": "Kniebeuge (Langhantel)",
+   "aliases": [
+    "Kniebeuge",
+    "Kniebeugen",
+    "Kniebeuge Langhantel",
+    "Kniebeuge Langhantel oder Hackenschmidt",
+    "Squat",
+    "Squats"
+   ],
+   "primary_muscle": "quadriceps",
+   "secondary_muscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "equipment": "barbell",
+   "mechanic": "compound"
+  },
+  {
+   "id": "front-squat",
+   "name_en": "Front squat",
+   "name_de": "Frontkniebeuge",
+   "aliases": [
+    "Front Squat"
+   ],
+   "primary_muscle": "quadriceps",
+   "secondary_muscles": [
+    "glutes"
+   ],
+   "equipment": "barbell",
+   "mechanic": "compound"
+  },
+  {
+   "id": "hack-squat",
+   "name_en": "Hack squat machine",
+   "name_de": "Hackenschmidt-Kniebeuge (Maschine)",
+   "aliases": [
+    "Hackenschmidt",
+    "Hack Squat",
+    "Hackenschmidt Kniebeuge"
+   ],
+   "primary_muscle": "quadriceps",
+   "secondary_muscles": [
+    "glutes"
+   ],
+   "equipment": "machine",
+   "mechanic": "compound"
+  },
+  {
+   "id": "smith-machine-squat",
+   "name_en": "Smith machine squat",
+   "name_de": "Kniebeuge an der Multipresse",
+   "aliases": [
+    "Multipresse Kniebeuge"
+   ],
+   "primary_muscle": "quadriceps",
+   "secondary_muscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "equipment": "machine",
+   "mechanic": "compound"
+  },
+  {
+   "id": "goblet-squat",
+   "name_en": "Goblet squat",
+   "name_de": "Goblet Squat",
+   "aliases": [
+    "Goblet-Kniebeuge"
+   ],
+   "primary_muscle": "quadriceps",
+   "secondary_muscles": [
+    "glutes"
+   ],
+   "equipment": "kettlebell",
+   "mechanic": "compound"
+  },
+  {
+   "id": "leg-press",
+   "name_en": "Leg press",
+   "name_de": "Beinpresse",
+   "aliases": [
+    "Beinpressen",
+    "Leg Press"
+   ],
+   "primary_muscle": "quadriceps",
+   "secondary_muscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "equipment": "machine",
+   "mechanic": "compound"
+  },
+  {
+   "id": "leg-extension",
+   "name_en": "Leg extension",
+   "name_de": "Beinstrecker",
+   "aliases": [
+    "Beinstrecken",
+    "Beinstrecker Maschine",
+    "Leg Extensions"
+   ],
+   "primary_muscle": "quadriceps",
+   "secondary_muscles": [],
+   "equipment": "machine",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "bulgarian-split-squat",
+   "name_en": "Bulgarian split squat",
+   "name_de": "Bulgarian Split Squat",
+   "aliases": [
+    "Bulgarische Kniebeuge",
+    "Bulgarian Split Squats"
+   ],
+   "primary_muscle": "quadriceps",
+   "secondary_muscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "equipment": "dumbbell",
+   "mechanic": "compound"
+  },
+  {
+   "id": "split-squat",
+   "name_en": "Dumbbell split squat",
+   "name_de": "Split Squat (Kurzhantel)",
+   "aliases": [
+    "Split Squat"
+   ],
+   "primary_muscle": "quadriceps",
+   "secondary_muscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "equipment": "dumbbell",
+   "mechanic": "compound"
+  },
+  {
+   "id": "dumbbell-lunge",
+   "name_en": "Dumbbell lunge",
+   "name_de": "Ausfallschritte (Kurzhantel)",
+   "aliases": [
+    "Ausfallschritte",
+    "Lunges"
+   ],
+   "primary_muscle": "quadriceps",
+   "secondary_muscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "equipment": "dumbbell",
+   "mechanic": "compound"
+  },
+  {
+   "id": "barbell-lunge",
+   "name_en": "Barbell lunge",
+   "name_de": "Ausfallschritte (Langhantel)",
+   "aliases": [],
+   "primary_muscle": "quadriceps",
+   "secondary_muscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "equipment": "barbell",
+   "mechanic": "compound"
+  },
+  {
+   "id": "romanian-deadlift",
+   "name_en": "Romanian deadlift",
+   "name_de": "Rumänisches Kreuzheben",
+   "aliases": [
+    "RDL",
+    "Rumänisches Kreuzheben Langhantel",
+    "Romanian Deadlift"
+   ],
+   "primary_muscle": "hamstrings",
+   "secondary_muscles": [
+    "glutes",
+    "lower_back"
+   ],
+   "equipment": "barbell",
+   "mechanic": "compound"
+  },
+  {
+   "id": "dumbbell-romanian-deadlift",
+   "name_en": "Dumbbell Romanian deadlift",
+   "name_de": "Rumänisches Kreuzheben (Kurzhantel)",
+   "aliases": [
+    "Rumänisches Kreuzheben Kurzhantel"
+   ],
+   "primary_muscle": "hamstrings",
+   "secondary_muscles": [
+    "glutes",
+    "lower_back"
+   ],
+   "equipment": "dumbbell",
+   "mechanic": "compound"
+  },
+  {
+   "id": "seated-leg-curl",
+   "name_en": "Seated leg curl",
+   "name_de": "Beinbeuger sitzend",
+   "aliases": [
+    "Beinbeuger",
+    "Beincurls sitzend",
+    "Leg Curl"
+   ],
+   "primary_muscle": "hamstrings",
+   "secondary_muscles": [],
+   "equipment": "machine",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "lying-leg-curl",
+   "name_en": "Lying leg curl",
+   "name_de": "Beinbeuger liegend",
+   "aliases": [
+    "Beincurls liegend"
+   ],
+   "primary_muscle": "hamstrings",
+   "secondary_muscles": [],
+   "equipment": "machine",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "standing-leg-curl",
+   "name_en": "Standing leg curl",
+   "name_de": "Beinbeuger stehend",
+   "aliases": [],
+   "primary_muscle": "hamstrings",
+   "secondary_muscles": [],
+   "equipment": "machine",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "glute-ham-raise",
+   "name_en": "Glute-ham raise",
+   "name_de": "Glute-Ham Raise",
+   "aliases": [
+    "GHR"
+   ],
+   "primary_muscle": "hamstrings",
+   "secondary_muscles": [
+    "glutes"
+   ],
+   "equipment": "machine",
+   "mechanic": "compound"
+  },
+  {
+   "id": "hip-thrust",
+   "name_en": "Barbell hip thrust",
+   "name_de": "Hip Thrust (Langhantel)",
+   "aliases": [
+    "Hip Thrust",
+    "Hip Thrusts"
+   ],
+   "primary_muscle": "glutes",
+   "secondary_muscles": [
+    "hamstrings"
+   ],
+   "equipment": "barbell",
+   "mechanic": "compound"
+  },
+  {
+   "id": "glute-bridge",
+   "name_en": "Barbell glute bridge",
+   "name_de": "Glute Bridge (Langhantel)",
+   "aliases": [
+    "Glute Bridge",
+    "Beckenheben"
+   ],
+   "primary_muscle": "glutes",
+   "secondary_muscles": [
+    "hamstrings"
+   ],
+   "equipment": "barbell",
+   "mechanic": "compound"
+  },
+  {
+   "id": "cable-glute-kickback",
+   "name_en": "Cable glute kickback",
+   "name_de": "Kickbacks am Kabel (Gesäß)",
+   "aliases": [
+    "Glute Kickbacks Kabel"
+   ],
+   "primary_muscle": "glutes",
+   "secondary_muscles": [
+    "hamstrings"
+   ],
+   "equipment": "cable",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "standing-calf-raise",
+   "name_en": "Standing calf raise",
+   "name_de": "Wadenheben stehend",
+   "aliases": [
+    "Wadenheben",
+    "Wadenheben stehend oder an der Beinpresse",
+    "Calf Raises"
+   ],
+   "primary_muscle": "calves",
+   "secondary_muscles": [],
+   "equipment": "machine",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "seated-calf-raise",
+   "name_en": "Seated calf raise",
+   "name_de": "Wadenheben sitzend",
+   "aliases": [],
+   "primary_muscle": "calves",
+   "secondary_muscles": [],
+   "equipment": "machine",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "leg-press-calf-raise",
+   "name_en": "Calf press on the leg press",
+   "name_de": "Wadenheben an der Beinpresse",
+   "aliases": [
+    "Wadendrücken Beinpresse",
+    "Wadenheben Beinpresse"
+   ],
+   "primary_muscle": "calves",
+   "secondary_muscles": [],
+   "equipment": "machine",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "dumbbell-calf-raise",
+   "name_en": "Dumbbell calf raise",
+   "name_de": "Wadenheben (Kurzhantel)",
+   "aliases": [
+    "Wadenheben Kurzhantel"
+   ],
+   "primary_muscle": "calves",
+   "secondary_muscles": [],
+   "equipment": "dumbbell",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "cable-crunch",
+   "name_en": "Cable crunch",
+   "name_de": "Kabel-Crunch",
+   "aliases": [
+    "Kabelcrunch",
+    "Crunch am Kabel",
+    "Cable Crunches"
+   ],
+   "primary_muscle": "abs",
+   "secondary_muscles": [],
+   "equipment": "cable",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "crunch",
+   "name_en": "Crunch",
+   "name_de": "Crunches",
+   "aliases": [
+    "Crunch",
+    "Bauchpressen"
+   ],
+   "primary_muscle": "abs",
+   "secondary_muscles": [],
+   "equipment": "bodyweight",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "ab-crunch-machine",
+   "name_en": "Ab crunch machine",
+   "name_de": "Bauchmaschine",
+   "aliases": [
+    "Crunch Maschine",
+    "Bauchpresse Maschine"
+   ],
+   "primary_muscle": "abs",
+   "secondary_muscles": [],
+   "equipment": "machine",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "hanging-leg-raise",
+   "name_en": "Hanging leg raise",
+   "name_de": "Hängendes Beinheben",
+   "aliases": [
+    "Beinheben hängend",
+    "Beinheben",
+    "Hanging Leg Raises"
+   ],
+   "primary_muscle": "abs",
+   "secondary_muscles": [],
+   "equipment": "bodyweight",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "captains-chair-knee-raise",
+   "name_en": "Knee raise on parallel bars",
+   "name_de": "Knieheben im Stütz",
+   "aliases": [
+    "Knieheben",
+    "Beinheben im Stütz"
+   ],
+   "primary_muscle": "abs",
+   "secondary_muscles": [],
+   "equipment": "bodyweight",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "ab-wheel",
+   "name_en": "Ab wheel rollout",
+   "name_de": "Ab-Roller",
+   "aliases": [
+    "Bauchroller",
+    "Ab Wheel"
+   ],
+   "primary_muscle": "abs",
+   "secondary_muscles": [
+    "lower_back"
+   ],
+   "equipment": "other",
+   "mechanic": "compound"
+  },
+  {
+   "id": "plank",
+   "name_en": "Plank",
+   "name_de": "Unterarmstütz (Plank)",
+   "aliases": [
+    "Plank",
+    "Unterarmstütz"
+   ],
+   "primary_muscle": "abs",
+   "secondary_muscles": [],
+   "equipment": "bodyweight",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "hip-adduction-machine",
+   "name_en": "Hip adduction machine",
+   "name_de": "Adduktorenmaschine",
+   "aliases": [
+    "Adduktoren",
+    "Adduktoren Maschine"
+   ],
+   "primary_muscle": "adductors",
+   "secondary_muscles": [],
+   "equipment": "machine",
+   "mechanic": "isolation"
+  },
+  {
+   "id": "hip-abduction-machine",
+   "name_en": "Hip abduction machine",
+   "name_de": "Abduktorenmaschine",
+   "aliases": [
+    "Abduktoren",
+    "Abduktoren Maschine"
+   ],
+   "primary_muscle": "abductors",
+   "secondary_muscles": [
+    "glutes"
+   ],
+   "equipment": "machine",
+   "mechanic": "isolation"
+  }
+ ]
+}

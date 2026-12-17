@@ -1,6 +1,7 @@
 // Finished workouts: list, edit, times, delete; undo finish and rename for today (specs: workout-history, workout-session).
 // Pure functions; time is injected. Past-workout edits never touch the rest timer or auto-end.
 import { cleanName } from './plan';
+import { matchCatalog } from './catalog/catalog';
 import { activeSession, applySetInput, editExercise, replaceSession, runningSession, type SetInput } from './session';
 import {
   type AppState,
@@ -165,7 +166,9 @@ export function renameSessionExercise(state: AppState, exerciseId: Id, name: str
   return ok(
     replaceSession(state, {
       ...session,
-      exercises: session.exercises.map((e) => (e.exercise_id === exerciseId ? { ...e, name: clean } : e)),
+      exercises: session.exercises.map((e) =>
+        e.exercise_id === exerciseId ? { ...e, name: clean, catalog_id: matchCatalog(clean) ?? e.catalog_id } : e,
+      ),
     }),
   );
 }

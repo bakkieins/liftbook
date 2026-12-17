@@ -14,6 +14,8 @@ export interface PlannedExercise {
   start_weight_kg: number | null;
   /** Own display unit of this exercise; null follows the app unit (design X1 of add-exercise-weight-unit). */
   weight_unit: WeightUnit | null;
+  /** Link to an exercise catalog entry; null = not linked (spec: exercise-guide, design G2). */
+  catalog_id: string | null;
 }
 
 export interface TrainingDay {
@@ -44,6 +46,8 @@ export interface SessionExercise {
   target_reps_max: number | null;
   /** Snapshot of the plan exercise's unit; null follows the app unit. */
   weight_unit: WeightUnit | null;
+  /** Snapshot of the catalog link; null = not linked. */
+  catalog_id: string | null;
   sets: SetEntry[];
 }
 
@@ -83,7 +87,7 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = { weight_unit: 'kg', health_reminder: false, language: 'en', export_shortcut: null };
 
-export const SCHEMA_VERSION = 8;
+export const SCHEMA_VERSION = 9;
 
 export interface AppState {
   schema_version: typeof SCHEMA_VERSION;

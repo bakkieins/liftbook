@@ -1,4 +1,5 @@
 // Training plan operations (spec: training-plan). Pure functions.
+import { matchCatalog } from './catalog/catalog';
 import { parseWeightKg, parseWholeOrNull } from './parse';
 import {
   type AppState,
@@ -82,6 +83,8 @@ function applyExerciseInput(base: PlannedExercise, input: ExerciseInput): Result
   if (input.name !== undefined) {
     const clean = cleanName(input.name);
     if (!clean) return fail('name_required');
+    // A known name relinks; an unknown one keeps the current link (design G2).
+    if (clean !== base.name) next.catalog_id = matchCatalog(clean) ?? base.catalog_id;
     next.name = clean;
   }
   if (input.rest_s !== undefined) {
@@ -135,6 +138,7 @@ export function addExercise(state: AppState, dayId: Id, input: ExerciseInput, ne
     target_reps_max: null,
     start_weight_kg: null,
     weight_unit: null,
+    catalog_id: null,
   };
   const built = applyExerciseInput(base, { ...input, name: input.name ?? '' });
   if (!built.ok) return built;

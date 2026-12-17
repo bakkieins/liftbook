@@ -1,5 +1,6 @@
 // Upgrades stored documents and backups from earlier schema versions (spec: data-safety, design D4).
 // Works on untrusted JSON; validation of the result is done by isAppState.
+import { matchCatalog } from './catalog/catalog';
 
 type Obj = Record<string, unknown>;
 const isObject = (v: unknown): v is Obj => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -82,6 +83,18 @@ function v7ToV8(doc: Obj): Obj {
   return { ...doc, schema_version: 8, settings: { ...settings, export_shortcut: null } };
 }
 
+/** Schema 9 links plan and session exercises to the exercise catalog by name (null when unknown). */
+function v8ToV9(doc: Obj): Obj {
+  const link = (ex: unknown) => (isObject(ex) ? { ...ex, catalog_id: typeof ex.name === 'string' ? matchCatalog(ex.name) : null } : ex);
+  const plan = isObject(doc.plan)
+    ? { ...doc.plan, days: mapArray(doc.plan.days, (day) => (isObject(day) ? { ...day, exercises: mapArray(day.exercises, link) } : day)) }
+    : doc.plan;
+  const sessions = mapArray(doc.sessions, (session) =>
+    isObject(session) ? { ...session, exercises: mapArray(session.exercises, link) } : session,
+  );
+  return { ...doc, schema_version: 9, plan, sessions };
+}
+
 /** Returns the document in the current schema; unknown input is returned unchanged for validation to reject. */
 export function migrateState(raw: unknown): unknown {
   let doc = raw;
@@ -92,5 +105,6 @@ export function migrateState(raw: unknown): unknown {
   if (isObject(doc) && doc.schema_version === 5) doc = v5ToV6(doc);
   if (isObject(doc) && doc.schema_version === 6) doc = v6ToV7(doc);
   if (isObject(doc) && doc.schema_version === 7) doc = v7ToV8(doc);
+  if (isObject(doc) && doc.schema_version === 8) doc = v8ToV9(doc);
   return doc;
 }

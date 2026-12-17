@@ -19,12 +19,17 @@ Tapping an exercise name on the workout screen SHALL open a sheet for that exerc
 - **THEN** the sheet offers "Choose exercise type" and shows no muscles or alternatives
 
 ### Requirement: Alternatives
-The alternatives of a linked exercise SHALL be up to 5 catalog entries with the same primary muscle, excluding the entry itself and exercises already in the workout. Entries with different equipment SHALL come first, then entries of the same movement type. Names SHALL be shown in the profile language.
+The alternatives of a linked exercise SHALL be up to 5 catalog entries with the same primary muscle, excluding the entry itself and exercises already in the workout. Entries of the same movement type (compound or isolation) SHALL come first; within that, entries with different equipment SHALL come first. Names SHALL be shown in the profile language.
 
 #### Scenario: Face pull alternatives
-- **GIVEN** "Face Pulls am Kabel" is linked to "Face pull" (cable, upper back)
+- **GIVEN** "Face Pulls am Kabel" is linked to "Face pull" (cable, rear delts)
 - **WHEN** the sheet lists alternatives
-- **THEN** at most 5 entries are listed, all with the primary muscle upper back, none of them "Face pull", and entries without cable come first
+- **THEN** at most 5 entries are listed, all with the primary muscle rear delts, none of them "Face pull", and among entries of the same movement type those without cable come first
+
+#### Scenario: Isolation exercise
+- **GIVEN** "Beinbeuger sitzend" is linked to "Seated leg curl" (machine, isolation)
+- **WHEN** the sheet lists alternatives
+- **THEN** the other leg curls come before compound exercises such as the Romanian deadlift
 
 #### Scenario: Muscle with few entries
 - **GIVEN** a linked exercise whose primary muscle has only one other catalog entry

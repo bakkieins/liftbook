@@ -1,6 +1,7 @@
 // Add an exercise to a running or past workout, and remove one from a running workout
 // (specs: workout-session, workout-history; design E1-E4, E7 of add-exercise-to-workout). Pure.
 import { cleanName } from './plan';
+import { matchCatalog } from './catalog/catalog';
 import { replaceSession, runningSession } from './session';
 import { exerciseCandidates, findPlanned, lastLogged, type SwapScope, type SwapTarget } from './swap';
 import {
@@ -57,6 +58,7 @@ function build(state: AppState, id: Id, name: string, planned: PlannedExercise |
       target_reps_min: null,
       target_reps_max: null,
       weight_unit: null,
+      catalog_id: matchCatalog(name),
       sets: [{ id: newId(), weight_kg: null, reps: null, completed_at: null }],
     };
   }
@@ -74,6 +76,7 @@ function build(state: AppState, id: Id, name: string, planned: PlannedExercise |
     target_reps_min: planned.target_reps_min,
     target_reps_max: planned.target_reps_max,
     weight_unit: planned.weight_unit,
+    catalog_id: planned.catalog_id,
     sets,
   };
 }
@@ -110,6 +113,7 @@ export function addExerciseToWorkout(state: AppState, target: AddTarget, scope: 
         target_reps_max: null,
         start_weight_kg: null,
         weight_unit: null,
+        catalog_id: matchCatalog(name),
       };
   // A copy is prefilled from the original's history; a new name gets one open set (no history).
   const next = append(state, session, build(state, planned.id, name, planned, source?.id ?? null, newId));

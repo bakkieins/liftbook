@@ -1,4 +1,5 @@
 // Swap an exercise during a running workout (spec: exercise-swap, design W1-W4). Pure.
+import { matchCatalog } from './catalog/catalog';
 import { finishedSessions } from './history';
 import { cleanName } from './plan';
 import { replaceSession, runningSession } from './session';
@@ -106,6 +107,7 @@ export function swapExercise(
         target_reps_max: original.target_reps_max,
         start_weight_kg: null,
         weight_unit: original.weight_unit,
+        catalog_id: matchCatalog(newName!),
       };
 
   const logged = source ? lastLogged(state, source.id) : [];
@@ -125,6 +127,7 @@ export function swapExercise(
     target_reps_min: planned.target_reps_min,
     target_reps_max: planned.target_reps_max,
     weight_unit: planned.weight_unit,
+    catalog_id: planned.catalog_id,
     sets,
   };
 

@@ -1,6 +1,6 @@
 # Roadmap: liftbook
 
-Last updated: 2026-12-01 (5d proposed; native iOS app deferred)
+Last updated: 2026-12-17 (5g proposed)
 
 Each milestone is one OpenSpec change (`openspec/changes/<name>`). It is done when the change is archived and its specs are in `openspec/specs/`.
 
@@ -19,6 +19,8 @@ Each milestone is one OpenSpec change (`openspec/changes/<name>`). It is done wh
 | 5c | `fix-startup-and-rest-sound` | app-shell, rest-timer | Dark launch (no white screen), updates never reload the open app, rest beep plays over music instead of interrupting it | done (music device check pending) |
 | 5d | `add-exercise-to-workout` | workout-session, workout-history | "+ Exercise" in a running workout (today only or also in plan) and in History edit mode; typed names matching a plan exercise reuse it so charts stay correct; remove an exercise from a running workout | doing (iPhone check pending) |
 | 5e | `fix-workout-header-overflow` | app-shell | Long day names no longer push the workout clock off screen or let the page pan sideways | doing (iPhone check pending) |
+| 5f | `add-shortcut-export` | data-safety | Opt-in: finishing hands summary and backup to an iOS Shortcut (note in Notes, file in Downloads) | doing (iPhone check pending) |
+| 5g | `add-exercise-guide` | exercise-guide | Tap an exercise: 3D demonstration (own GIFs, device only), muscles, alternatives that rename it | proposed |
 | 6 | `add-user-profiles` | profiles | Profiles with separate data and accent color; switch on the start screen; add/rename/delete on the Data screen (feedback 17) | doing |
 | 7 | `add-notes-export` | workout-export | "Share summary" on the summary and in History opens the share sheet with Notes-ready text; copy fallback works | doing |
 | 8 | `add-exercise-swap` | exercise-swap | Swap an exercise in two taps during a workout (today only or also in plan); completed sets stay; targets and last weights carried over | doing |

@@ -36,6 +36,7 @@ export const de: Strings = {
     finishEmptyText: 'Dieses Training wird verworfen.',
     finishEmptyConfirm: 'Training verwerfen',
     removeSet: 'Satz entfernen',
+    removeSetTitle: (n: number) => `Erledigten Satz ${n} entfernen?`,
     done: 'Erledigt',
     notDone: 'Nicht erledigt',
     renameForToday: 'Nur für heute umbenennen (Plan bleibt gleich)',
@@ -46,7 +47,7 @@ export const de: Strings = {
   restBar: {
     resting: 'Pause',
     over: 'Pause vorbei',
-    skip: 'Los',
+    skip: 'Weiter',
     dismiss: 'OK',
   },
 
@@ -173,6 +174,7 @@ export const de: Strings = {
     scopes: { today: 'Nur heute', plan: 'Auch im Plan' },
     newName: 'Name der neuen Übung',
     use: 'Übernehmen',
+    sameMuscle: 'Gleicher Muskel',
     noCandidates: 'Keine anderen Übungen im Plan. Gib einen neuen Namen ein.',
     remove: 'Aus diesem Training entfernen',
     removeTitle: (name: string) => `${name} entfernen?`,
@@ -217,7 +219,7 @@ export const de: Strings = {
       ios: 'In einem Browser-Tab kann Safari Daten löschen. Tippe auf Teilen, dann „Zum Home-Bildschirm“, und öffne Liftbook von dort.',
       android_prompt: 'In einem Tab kann der Browser Daten löschen. Installiere Liftbook und öffne es vom Home-Bildschirm.',
       android_menu:
-        'In einem Tab kann der Browser Daten löschen. Öffne das Browser-Menü (⋮), tippe auf „App installieren“ oder „Zum Startbildschirm hinzufügen“, und öffne Liftbook von dort.',
+        'In einem Tab kann der Browser Daten löschen. Öffne das Browser-Menü (⋮), tippe auf „Install and create shortcut“ (Installieren) oder „Zum Startbildschirm hinzufügen“ und öffne Liftbook von dort. Kein solcher Eintrag? Nimm Firefox.',
       other: 'In einem Tab kann der Browser Daten löschen. Installiere Liftbook über das Browser-Menü und öffne es als App.',
     },
     install: 'Installieren',

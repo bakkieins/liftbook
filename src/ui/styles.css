@@ -209,11 +209,13 @@ h2 { font-size: 18px; }
 
 /* Exercise swap (spec: exercise-swap) */
 .swap-btn { font-size: 20px; }
-.swap-sheet { display: grid; gap: 12px; max-height: 85vh; overflow-y: auto; }
+.swap-sheet { display: flex; flex-direction: column; gap: 12px; max-height: 85vh; }
+.swap-sheet > * { flex: none; }
+.swap-sheet > .sheet-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 12px; }
 .swap-sheet h2 { margin: 0; }
 .swap-list { display: grid; gap: 6px; }
 .swap-list .day-label { margin: 6px 0 4px; }
-.swap-option { width: 100%; justify-content: flex-start; text-align: left; margin-bottom: 6px; }
+.swap-option { width: 100%; padding-block: 8px; justify-content: flex-start; text-align: left; margin-bottom: 6px; }
 
 /* Google Health reminder (spec: health-handoff) */
 .health-notice { display: flex; align-items: center; gap: 10px; border-left-color: var(--accent); }

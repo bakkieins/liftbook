@@ -1,5 +1,5 @@
 // Swap an exercise during a running workout (spec: exercise-swap, design W1-W4). Pure.
-import { matchCatalog } from './catalog/catalog';
+import { findEntry, matchCatalog } from './catalog/catalog';
 import { finishedSessions } from './history';
 import { cleanName } from './plan';
 import { replaceSession, runningSession } from './session';
@@ -26,9 +26,23 @@ export interface SwapCandidates {
   exercises: Array<{ id: Id; name: string }>;
 }
 
-/** Plan exercises not in the running workout, by day in plan order, each name once (case-insensitive). */
-export function swapCandidates(state: AppState): SwapCandidates[] {
-  return exerciseCandidates(state, runningSession(state));
+export interface SwapTargets {
+  /** Same main muscle as the exercise to swap; empty when that muscle is unknown. */
+  same_muscle: SwapCandidates['exercises'];
+  days: SwapCandidates[];
+}
+
+/** Targets for swapping `exerciseId` in the running workout: same main muscle first, the rest by day (design P2 of polish-ui). */
+export function swapCandidates(state: AppState, exerciseId: Id): SwapTargets {
+  const session = runningSession(state);
+  const days = exerciseCandidates(state, session);
+  const muscle = findEntry(session?.exercises.find((e) => e.exercise_id === exerciseId)?.catalog_id)?.primary_muscle;
+  if (!muscle) return { same_muscle: [], days };
+  const isSame = (e: { id: Id }) => findEntry(findPlanned(state, e.id)?.catalog_id)?.primary_muscle === muscle;
+  return {
+    same_muscle: days.flatMap((d) => d.exercises.filter(isSame)),
+    days: days.map((d) => ({ ...d, exercises: d.exercises.filter((e) => !isSame(e)) })).filter((d) => d.exercises.length > 0),
+  };
 }
 
 /** Plan exercises not in `session`, by day in plan order, each name once (case-insensitive; design E1 of add-exercise-to-workout). */

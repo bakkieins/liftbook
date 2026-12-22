@@ -20,11 +20,13 @@ export function SwapSheet({
   onClose: () => void;
 }) {
   const X = strings.swap;
+  const { same_muscle, days } = swapCandidates(store.state, exerciseId);
   return (
     <ExerciseSheet
       title={X.title(name)}
       scopeLabel={X.scope}
-      candidates={swapCandidates(store.state)}
+      sameMuscle={same_muscle}
+      candidates={days}
       onPick={(target, scope) => store.run((s) => swapExercise(s, exerciseId, target, scope))}
       remove={{ label: X.remove, onRemove }}
       onClose={onClose}

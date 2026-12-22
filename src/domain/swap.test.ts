@@ -22,7 +22,32 @@ const workout = (state: AppState) => activeSession(state)!.exercises.map((e) => 
 describe('Requirement: Swap targets', () => {
   test("Scenario: Targets exclude the workout's exercises", () => {
     const state = start(plan());
-    expect(swapCandidates(state).map((d) => [d.day_name, d.exercises.map((e) => e.name)])).toEqual([['Push B', ['Incline press']]]);
+    const { same_muscle, days } = swapCandidates(state, ex(state, 'Bench press').id);
+    expect([...same_muscle, ...days.flatMap((d) => d.exercises)].map((e) => e.name)).toEqual(['Incline press']);
+  });
+
+  const mixed = () =>
+    start(
+      buildPlan({
+        'Push A': [{ name: 'Barbell bench press' }, { name: 'Mein Spezialzug' }],
+        'Pull A': [{ name: 'Face pull' }, { name: 'Unbekannte Übung' }],
+        'Push B': [{ name: 'Dumbbell bench press' }],
+      }),
+    );
+  const listed = (state: AppState, name: string) => {
+    const { same_muscle, days } = swapCandidates(state, ex(state, name).id);
+    return [same_muscle.map((e) => e.name), days.map((d) => [d.day_name, d.exercises.map((e) => e.name)])];
+  };
+
+  test('Scenario: Same muscle first (no duplicates, no empty days)', () => {
+    expect(listed(mixed(), 'Barbell bench press')).toEqual([['Dumbbell bench press'], [['Pull A', ['Face pull', 'Unbekannte Übung']]]]);
+  });
+
+  test('Scenario: Unknown exercise', () => {
+    expect(listed(mixed(), 'Mein Spezialzug')).toEqual([
+      [],
+      [['Pull A', ['Face pull', 'Unbekannte Übung']], ['Push B', ['Dumbbell bench press']]],
+    ]);
   });
 });
 

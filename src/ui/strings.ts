@@ -43,6 +43,7 @@ const en = {
     finishEmptyText: 'This workout will be discarded.',
     finishEmptyConfirm: 'Discard workout',
     removeSet: 'Remove set',
+    removeSetTitle: (n: number) => `Remove completed set ${n}?`,
     done: 'Completed',
     notDone: 'Not completed',
     renameForToday: 'Rename for today (plan stays unchanged)',
@@ -53,7 +54,7 @@ const en = {
   restBar: {
     resting: 'Rest',
     over: 'Rest over',
-    skip: 'Go',
+    skip: 'Skip',
     dismiss: 'OK',
   },
 
@@ -180,6 +181,7 @@ const en = {
     scopes: { today: 'Today only', plan: 'Also in plan' },
     newName: 'New exercise name',
     use: 'Use',
+    sameMuscle: 'Same muscle',
     noCandidates: 'No other exercises in the plan. Enter a new name.',
     remove: 'Remove from this workout',
     removeTitle: (name: string) => `Remove ${name}?`,
@@ -224,7 +226,7 @@ const en = {
       ios: 'Data may be deleted by Safari in a browser tab. Tap Share, then "Add to Home Screen", and open Liftbook from there.',
       android_prompt: 'Data may be deleted by the browser in a tab. Install Liftbook and open it from the home screen.',
       android_menu:
-        'Data may be deleted by the browser in a tab. Open the browser menu (⋮), tap "Install app" or "Add to Home screen", and open Liftbook from there.',
+        'Data may be deleted by the browser in a tab. Open the browser menu (⋮), tap "Install and create shortcut" or "Add to Home screen", and open Liftbook from there. No such entry? Use Firefox.',
       other: 'Data may be deleted by the browser in a tab. Install Liftbook from the browser menu and open it as an app.',
     },
     install: 'Install',

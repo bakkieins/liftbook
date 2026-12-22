@@ -275,6 +275,7 @@ function SessionView({ store, session, confirm }: { store: Store; session: Sessi
           <ExerciseCard key={exercise.exercise_id} exercise={exercise} store={store} currentSetId={current?.exercise_id === exercise.exercise_id ? current.set_id : null}
             running={running}
             onRemove={() => onRemove(exercise)}
+            confirm={confirm}
           />
         ))}
       </SortableList>
@@ -311,12 +312,14 @@ function ExerciseCard({
   currentSetId,
   running,
   onRemove,
+  confirm,
 }: {
   exercise: SessionExercise;
   store: Store;
   currentSetId: string | null;
   running: boolean;
   onRemove: () => void;
+  confirm: (r: ConfirmRequest) => void;
 }) {
   const { run } = store;
   const id = exercise.exercise_id;
@@ -325,6 +328,23 @@ function ExerciseCard({
   const [renameInvalid, setRenameInvalid] = useState(false);
   const [swapping, setSwapping] = useState(false);
   const unit = exerciseUnit(exercise.weight_unit, store.state.settings);
+
+  // A completed set is only removed after a question; its ✕ sits next to the check (design P1 of polish-ui).
+  const removeOrAsk = (setId: string) => {
+    const remove = () => run((s) => removeSet(s, id, setId));
+    const index = exercise.sets.findIndex((s) => s.id === setId);
+    const set = exercise.sets[index];
+    if (!set?.completed_at) {
+      remove();
+      return;
+    }
+    confirm({
+      title: W.removeSetTitle(index + 1),
+      text: `${exercise.name}: ${set.reps ?? '–'} × ${set.weight_kg === null ? '–' : weightText(set.weight_kg, unit)} ${unit}`,
+      confirmLabel: strings.swap.removeConfirm,
+      onConfirm: remove,
+    });
+  };
 
   const commitRename = (input: HTMLInputElement) => {
     const name = input.value;
@@ -382,7 +402,7 @@ function ExerciseCard({
             unlockAudio();
             run((s, now) => (done ? uncompleteSet(s, id, setId) : completeSet(s, id, setId, now)));
           },
-          remove: (setId) => run((s) => removeSet(s, id, setId)),
+          remove: removeOrAsk,
           add: () => run((s, now) => addSet(s, id, now)),
         }}
       />

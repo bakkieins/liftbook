@@ -9,6 +9,8 @@ export interface ExerciseSheetProps {
   title: string;
   /** Label of the scope switch; no switch when null (past workouts). */
   scopeLabel: string | null;
+  /** Exercises for the same main muscle, listed first (swap only). */
+  sameMuscle?: SwapCandidates['exercises'];
   candidates: SwapCandidates[];
   /** Returns an error code, or null when the pick was applied. */
   onPick: (target: SwapTarget, scope: SwapScope) => ErrorCode | null;
@@ -17,7 +19,7 @@ export interface ExerciseSheetProps {
   onClose: () => void;
 }
 
-export function ExerciseSheet({ title, scopeLabel, candidates, onPick, remove, onClose }: ExerciseSheetProps) {
+export function ExerciseSheet({ title, scopeLabel, sameMuscle = [], candidates, onPick, remove, onClose }: ExerciseSheetProps) {
   const X = strings.swap;
   const [scope, setScope] = useState<SwapScope>('today');
   const [newName, setNewName] = useState('');
@@ -28,6 +30,17 @@ export function ExerciseSheet({ title, scopeLabel, candidates, onPick, remove, o
     if (code) setError(strings.errors[code]);
     else onClose();
   };
+
+  const group = (key: string, heading: string, exercises: SwapCandidates['exercises']) => (
+    <div key={key}>
+      <p class="muted day-label">{heading}</p>
+      {exercises.map((e) => (
+        <button key={e.id} class="btn swap-option" onClick={() => pick({ kind: 'planned', exercise_id: e.id })}>
+          {e.name}
+        </button>
+      ))}
+    </div>
+  );
 
   return (
     <div class="modal-backdrop" onClick={onClose}>
@@ -42,46 +55,41 @@ export function ExerciseSheet({ title, scopeLabel, candidates, onPick, remove, o
             ))}
           </div>
         )}
-        <div class="swap-list">
-          {candidates.map((day) => (
-            <div key={day.day_id}>
-              <p class="muted day-label">{day.day_name}</p>
-              {day.exercises.map((e) => (
-                <button key={e.id} class="btn swap-option" onClick={() => pick({ kind: 'planned', exercise_id: e.id })}>
-                  {e.name}
-                </button>
-              ))}
-            </div>
-          ))}
-          {candidates.length === 0 && <p class="muted">{X.noCandidates}</p>}
+        {/* Only this part scrolls, so title, scope and cancel stay visible (design P3 of polish-ui). */}
+        <div class="sheet-body">
+          <div class="swap-list">
+            {sameMuscle.length > 0 && group('same-muscle', X.sameMuscle, sameMuscle)}
+            {candidates.map((day) => group(day.day_id, day.day_name, day.exercises))}
+            {candidates.length === 0 && sameMuscle.length === 0 && <p class="muted">{X.noCandidates}</p>}
+          </div>
+          <div class="row">
+            <input
+              class="field grow"
+              type="text"
+              autoComplete="off"
+              placeholder={X.newName}
+              aria-label={X.newName}
+              value={newName}
+              onInput={(e) => setNewName((e.target as HTMLInputElement).value)}
+              onKeyDown={(e) => e.key === 'Enter' && pick({ kind: 'new', name: newName })}
+            />
+            <button class="btn" onClick={() => pick({ kind: 'new', name: newName })}>
+              {X.use}
+            </button>
+          </div>
+          {error && <p class="error-text">{error}</p>}
+          {remove && (
+            <button
+              class="btn btn-danger-outline"
+              onClick={() => {
+                onClose();
+                remove.onRemove();
+              }}
+            >
+              {remove.label}
+            </button>
+          )}
         </div>
-        <div class="row">
-          <input
-            class="field grow"
-            type="text"
-            autoComplete="off"
-            placeholder={X.newName}
-            aria-label={X.newName}
-            value={newName}
-            onInput={(e) => setNewName((e.target as HTMLInputElement).value)}
-            onKeyDown={(e) => e.key === 'Enter' && pick({ kind: 'new', name: newName })}
-          />
-          <button class="btn" onClick={() => pick({ kind: 'new', name: newName })}>
-            {X.use}
-          </button>
-        </div>
-        {error && <p class="error-text">{error}</p>}
-        {remove && (
-          <button
-            class="btn btn-danger-outline"
-            onClick={() => {
-              onClose();
-              remove.onRemove();
-            }}
-          >
-            {remove.label}
-          </button>
-        )}
         <button class="btn btn-ghost" onClick={onClose}>
           {strings.confirm.cancel}
         </button>

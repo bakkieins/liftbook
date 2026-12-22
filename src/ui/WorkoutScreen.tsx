@@ -33,7 +33,6 @@ import { SetRows } from './SetRows';
 import { ShareSummary } from './ShareSummary';
 import { SwapSheet } from './SwapSheet';
 import { ExerciseSheet } from './ExerciseSheet';
-import { ExerciseInfoSheet } from './ExerciseInfoSheet';
 import { applyTemplate } from '../domain/template/template';
 import { addExerciseToWorkout, exerciseCandidates, removeExerciseFromWorkout } from '../domain/add-exercise';
 import { startReminderVisible, stopReminderVisible } from '../domain/health';
@@ -325,11 +324,7 @@ function ExerciseCard({
   const [renaming, setRenaming] = useState(false);
   const [renameInvalid, setRenameInvalid] = useState(false);
   const [swapping, setSwapping] = useState(false);
-  const [info, setInfo] = useState(false);
   const unit = exerciseUnit(exercise.weight_unit, store.state.settings);
-  const session = activeSession(store.state);
-  // In a finished workout the sheet only shows the demonstration and muscles, so it needs a link (design G8).
-  const canOpen = running || exercise.catalog_id !== null;
 
   const commitRename = (input: HTMLInputElement) => {
     const name = input.value;
@@ -355,14 +350,12 @@ function ExerciseCard({
               onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()}
             />
           ) : (
-            <h2 class={`exercise-name ${renameInvalid ? 'invalid-text' : ''}`}>
-              {canOpen ? (
-                <button class="name-btn" aria-label={strings.guide.open(exercise.name)} onClick={() => setInfo(true)}>
-                  {exercise.name}
-                </button>
-              ) : (
-                exercise.name
-              )}
+            <h2
+              class={`exercise-name ${running ? 'renamable' : ''} ${renameInvalid ? 'invalid-text' : ''}`}
+              onClick={() => running && setRenaming(true)}
+              title={running ? W.renameForToday : undefined}
+            >
+              {exercise.name}
             </h2>
           )}
           <span class="rest-label">
@@ -377,17 +370,6 @@ function ExerciseCard({
         )}
         <DragHandle label={W.dragHandle} handle="session-handle" />
       </div>
-      {info && session && (
-        <ExerciseInfoSheet
-          store={store}
-          session={session}
-          exercise={exercise}
-          onRename={() => setRenaming(true)}
-          onSwap={() => setSwapping(true)}
-          onRemove={onRemove}
-          onClose={() => setInfo(false)}
-        />
-      )}
       {swapping && <SwapSheet store={store} exerciseId={id} name={exercise.name} onRemove={onRemove} onClose={() => setSwapping(false)} />}
       <SetRows
         exercise={exercise}

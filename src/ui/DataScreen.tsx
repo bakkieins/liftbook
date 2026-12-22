@@ -10,7 +10,6 @@ import { readTextFile } from '../platform/files';
 import { storageNotice } from '../platform/storage-notice';
 import { saveBackup } from './backup-action';
 import { ShortcutCard } from './ShortcutCard';
-import { MediaCard } from './MediaCard';
 import { type ConfirmRequest } from './common';
 import { formatDate } from './format';
 import { ProfilesCard } from './ProfilesCard';
@@ -126,7 +125,6 @@ export function DataScreen({
       </div>
 
       <ShortcutCard store={store} />
-      <MediaCard store={store} confirm={confirm} />
 
       <ProfilesCard profiles={profiles} running={running} confirm={confirm} />
 

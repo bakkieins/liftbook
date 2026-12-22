@@ -1,12 +1,14 @@
 ---
 id: 0004
 title: Exercise demonstration media is imported by the user and stays on the device
-status: accepted
+status: on hold
 date: 2026-12-17
 superseded_by:
 ---
 
 # 0004: Exercise demonstration media is imported by the user and stays on the device
+
+**Update 2026-12-22:** The media import was rolled back with the exercise sheet (user: the menu was clunky). No media feature exists now. If demonstrations come back, this rule applies again.
 
 **Decision:** Liftbook ships no demonstration media. The user imports GIF (or MP4) files into an on-device IndexedDB store (`liftbook_media_v1`), keyed by catalog id. These files never enter git, the build, GitHub Pages or backups. For now the user saves GIFs found through a web search, for private use only. Nothing is bought. Own or licensed animations are decided only if the app is marketed.
 
